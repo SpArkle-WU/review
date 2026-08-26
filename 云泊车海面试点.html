@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云泊车海 — 面试题与项目实战解析</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1a1a2e;
+    --text-sec: #5a5a72;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e5e7eb;
+    --card: #fafafa;
+    --green: #059669;
+    --green-light: #ecfdf5;
+    --orange: #ea580c;
+    --orange-light: #fff7ed;
+    --code-bg: #1e293b;
+    --code-text: #e2e8f0;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+  .header {
+    text-align: center;
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    font-size: 14px;
+    color: var(--text-sec);
+  }
+  .header .tech-tags {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-light);
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+  }
+  .toc h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-sec);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc li {
+    counter-increment: toc;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+  .toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    color: var(--accent);
+    font-weight: 600;
+    margin-right: 12px;
+  }
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--accent); }
+  .toc .bonus {
+    font-size: 11px;
+    color: var(--text-sec);
+    margin-left: 4px;
+  }
+  .topic {
+    margin-bottom: 56px;
+    scroll-margin-top: 24px;
+  }
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .topic-num {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .topic-num.bonus-num {
+    background: var(--text-sec);
+  }
+  .topic-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .topic-header .bonus-tag {
+    font-size: 11px;
+    color: var(--text-sec);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-left: 4px;
+  }
+  .sub-section {
+    margin-bottom: 32px;
+  }
+  .sub-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .label-knowledge { background: var(--accent-light); color: var(--accent); }
+  .label-project { background: var(--green-light); color: var(--green); }
+  .label-interview { background: var(--orange-light); color: var(--orange); }
+  .sub-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .sub-section p {
+    font-size: 14px;
+    color: var(--text-sec);
+    margin-bottom: 12px;
+  }
+  .sub-section ul, .sub-section ol {
+    font-size: 14px;
+    color: var(--text-sec);
+    padding-left: 20px;
+    margin-bottom: 12px;
+  }
+  .sub-section li {
+    margin-bottom: 6px;
+  }
+  .sub-section strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  pre .comment { color: #64748b; }
+  pre .keyword { color: #93c5fd; }
+  pre .string { color: #86efac; }
+  pre .annotation { color: #fcd34d; }
+  pre .number { color: #fbbf24; }
+  .diagram {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .diagram svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .diagram-caption {
+    font-size: 12px;
+    color: var(--text-sec);
+    margin-top: 12px;
+  }
+  .qa-block {
+    border-left: 3px solid var(--orange);
+    padding: 16px 20px;
+    background: var(--orange-light);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 16px;
+  }
+  .qa-block .question {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .qa-block .answer {
+    font-size: 13px;
+    color: var(--text-sec);
+    line-height: 1.8;
+  }
+  .qa-block .answer strong {
+    color: var(--orange);
+  }
+  .proj-block {
+    border-left: 3px solid var(--green);
+    padding: 16px 20px;
+    background: var(--green-light);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 16px;
+  }
+  .proj-block .file-ref {
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 12px;
+    color: var(--green);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .proj-block p, .proj-block ul {
+    font-size: 13px;
+    color: var(--text-sec);
+  }
+  .info-box {
+    background: var(--accent-light);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text-sec);
+  }
+  .info-box strong { color: var(--accent); }
+  .footer {
+    text-align: center;
+    padding: 40px 0 0;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: #999;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<div class="header">
+  <h1>云泊车海 — 面试题与项目实战解析</h1>
+  <div class="subtitle">多维传感智慧停车场系统 · 国家级三等奖</div>
+  <div class="tech-tags">
+    <span class="tag">SpringBoot</span>
+    <span class="tag">MyBatis-Plus</span>
+    <span class="tag">Spring Security + JWT</span>
+    <span class="tag">Redis</span>
+    <span class="tag">Activiti7</span>
+    <span class="tag">WebSocket</span>
+    <span class="tag">Quartz</span>
+  </div>
+</div>
+
+<!-- ========== TOC ========== -->
+<div class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#topic1">架构与数据库优化：MyBatis-Plus 重构与 @TableLogic</a></li>
+    <li><a href="#topic2">硬件接入与实时推送：设备鉴权与 WebSocket 广播</a></li>
+    <li><a href="#topic3">Activiti7 工作流审批：动态部署与多级审批</a></li>
+    <li><a href="#topic4">停车计费与车位状态联动：状态机 + 缓存一致性</a></li>
+    <li><a href="#topic5">补充：Spring Security + JWT 认证授权</a><span class="bonus">（面试常问，简历未单列）</span></li>
+  </ol>
+</div>
+
+<!-- ========== TOPIC 1 ========== -->
+<div class="topic" id="topic1">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <h2>架构与数据库优化：MyBatis-Plus 重构与 @TableLogic</h2>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-knowledge">知识点讲解</span>
+    <h3>从 MyBatis 到 MyBatis-Plus 的核心变化</h3>
+    <p>MyBatis-Plus（简称 MP）在 MyBatis 基础上做了增强但不改变原有行为。核心改进：<strong>BaseMapper 内置 CRUD</strong>（免去手写 XML）、<strong>LambdaQueryWrapper</strong>（类型安全的动态条件拼接）、<strong>@TableLogic</strong>（声明式软删除）。</p>
+
+    <div class="diagram">
+      <svg width="720" height="280" viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="280" height="240" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1"></rect>
+        <text x="160" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">MyBatis（重构前）</text>
+        <text x="40" y="80" font-size="12" fill="#5a5a72">① Mapper 接口 + XML 手写 SQL</text>
+        <text x="40" y="105" font-size="12" fill="#5a5a72">② 字段名硬编码 "sensor_id" 易拼错</text>
+        <text x="40" y="130" font-size="12" fill="#5a5a72">③ 动态条件需 &lt;if&gt; &lt;where&gt; 标签</text>
+        <text x="40" y="155" font-size="12" fill="#5a5a72">④ 软删除需手写 UPDATE + 拦截查询</text>
+        <text x="40" y="180" font-size="12" fill="#5a5a72">⑤ 分页需配置 PageHelper 插件</text>
+        <text x="40" y="205" font-size="12" fill="#5a5a72">⑥ 每张表 4-6 个 XML 方法</text>
+
+        <line x1="310" y1="140" x2="410" y2="140" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"></line>
+        <text x="360" y="130" text-anchor="middle" font-size="11" fill="#2563eb" font-weight="600">重构</text>
+
+        <rect x="420" y="20" width="280" height="240" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"></rect>
+        <text x="560" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">MyBatis-Plus（重构后）</text>
+        <text x="440" y="80" font-size="12" fill="#5a5a72">① BaseMapper&lt;T&gt; 内置 CRUD</text>
+        <text x="440" y="105" font-size="12" fill="#5a5a72">② Lambda 引用 BusSensor::getId 编译检查</text>
+        <text x="440" y="130" font-size="12" fill="#5a5a72">③ Wrapper 链式 .eq().ge().orderByDesc()</text>
+        <text x="440" y="155" font-size="12" fill="#5a5a72">④ @TableLogic 自动追加 del_flag 条件</text>
+        <text x="440" y="180" font-size="12" fill="#5a5a72">⑤ IPage 内置分页，无需额外插件</text>
+        <text x="440" y="205" font-size="12" fill="#5a5a72">⑥ XML 仅保留复杂多表关联查询</text>
+
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2563eb"></polygon>
+          </marker>
+        </defs>
+      </svg>
+      <div class="diagram-caption">图 1-1 MyBatis → MyBatis-Plus 重构对比</div>
+    </div>
+
+    <h3>LambdaQueryWrapper 动态查询链路</h3>
+    <p>传统 MyBatis 中动态查询需要 XML 的 <code>&lt;if&gt;</code> 标签拼接，字段名是字符串硬编码，重构时改实体字段名后 XML 不会报编译错误。LambdaQueryWrapper 通过方法引用（如 <code>BusSensor::getSensorType</code>）让编译器在编译期检查字段名，从根源消除拼写错误风险。</p>
+    <pre><span class="comment">// LambdaQueryWrapper 动态条件拼接示例</span>
+LambdaQueryWrapper&lt;BusSensorData&gt; wrapper = <span class="keyword">new</span> LambdaQueryWrapper&lt;&gt;();
+<span class="comment">// 非空才拼接，等价于 MyBatis 的 &lt;if test="xxx != null"&gt;</span>
+<span class="keyword">if</span> (sensorData.getSensorId() != null) {
+    wrapper.eq(BusSensorData::getSensorId, sensorData.getSensorId());
+}
+<span class="keyword">if</span> (sensorData.getGarageId() != null) {
+    wrapper.eq(BusSensorData::getGarageId, sensorData.getGarageId());
+}
+wrapper.orderByDesc(BusSensorData::getReportTime);
+wrapper.last(<span class="string">"LIMIT 500"</span>);
+<span class="comment">// BaseMapper 内置方法，无需 XML</span>
+<span class="keyword">return</span> list(wrapper);</pre>
+
+    <h3>@TableLogic 软删除原理</h3>
+    <p>在实体类的删除标志字段上标注 <code>@TableLogic</code>，MP 会在所有查询 SQL 中自动追加 <code>WHERE del_flag = '0'</code>，在执行 delete 操作时自动转为 <code>UPDATE SET del_flag = '2'</code>。业务代码无需感知软删除逻辑。</p>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-project">项目应用</span>
+    <div class="proj-block">
+      <span class="file-ref">BusSensorDataServiceImpl.java · BusParkingSpotMapper.java · BusCustomer.java · BusParkingSpot.java</span>
+      <p>项目中 15+ 张业务表全部使用 MP 重构，典型场景如下：</p>
+      <ul>
+        <li><strong>传感器数据查询</strong>（BusSensorDataServiceImpl）：按 sensorId、garageId、sensorType、alarmLevel、reportTime 多条件动态查询，使用 LambdaQueryWrapper 链式拼接，最后 .orderByDesc().last("LIMIT 500") 限制返回量</li>
+        <li><strong>车位/客户/设备 CRUD</strong>：Mapper 接口继承 BaseMapper&lt;T&gt; 即可获得 selectById、insert、updateById、deleteById 等方法，零 XML 配置</li>
+        <li><strong>业务软删除</strong>：结算单、预约单等核心业务表使用 @TableLogic（BusParkingSpot 实体中 <code>@TableLogic(value = "0", delval = "1")</code> 标注在 isDelete 字段上），前台"删除"操作实为更新 del_flag，支持数据恢复与审计追溯</li>
+        <li><strong>数据库表设计</strong>：参与设计车位、车场、区域、订单、传感器、传感器数据、设备、计费规则、结算单、结算明细、预约、客户、请假、巡检工单、套餐审核等 15+ 张业务表，通过外键关联（spot → area → garage、order → spot → billing_rule、statement → appointment）构建完整的停车业务数据模型</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-interview">面试点和话术</span>
+
+    <div class="qa-block">
+      <div class="question">Q1：为什么选择 MyBatis-Plus 而不是直接用 MyBatis 或 JPA？</div>
+      <div class="answer">
+        <strong>话术：</strong>选 MP 主要考虑三点：第一，我们项目有 15+ 张业务表，大部分是标准 CRUD，用 MP 的 BaseMapper 直接省掉了每张表 4-6 个 XML 方法的重复编写；第二，传感器数据查询有多达 5 个可选条件，传统 MyBatis 需要在 XML 里写 &lt;if&gt; 标签，字段名是字符串硬编码，改名后编译不会报错只在运行时炸，LambdaQueryWrapper 用方法引用在编译期就检查字段名，对团队协作更安全；第三，JPA 的优势在对象关联映射，但我们的业务以动态条件查询为主，关联查询少且复杂，MP 保留了 MyBatis 的 SQL 灵活性同时做了增强，比 JPA 更适合这个场景。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q2：LambdaQueryWrapper 的 Lambda 是怎么获取到字段名的？</div>
+      <div class="answer">
+        <strong>话术：</strong>MP 底层利用了 Java 8 的函数式接口（SFunction&lt;T, R&gt;，继承 Function）。当我们传 <code>BusSensor::getSensorId</code> 时，MP 会创建一个代理对象来执行这个方法引用，然后通过反射的 <code>SerializedLambda</code> 机制拿到方法名 <code>getSensorId</code>，再按 camel 转下划线规则推出数据库列名 <code>sensor_id</code>。关键是 SFunction 需要实现 <code>writeReplace</code> 返回 SerializedLambda，所以要求实体类的 getter 方法是标准的。这个过程是启动时缓存列名的，不会每次查询都反射，性能没有问题。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q3：@TableLogic 的实现原理是什么？如果某些查询需要查已删除的数据怎么办？</div>
+      <div class="answer">
+        <strong>话术：</strong>@TableLogic 通过 MP 的 SQL 解析器拦截器实现，它会解析所有生成的 SELECT/UPDATE 语句，自动在 WHERE 条件后追加 del_flag = '0'。执行 delete 时也会改写为 UPDATE ... SET del_flag = '1'。如果需要查已删除数据，有三种方式：一是在 Wrapper 上调用 <code>wrapper.and(w -&gt; w.eq("del_flag","1"))</code> 手动指定；二是用自定义 XML 写原生 SQL 绕过拦截器；三是用 MP 的 <code>@InterceptorIgnore</code> 注解跳过特定方法。我们项目中数据恢复和审计场景用的是第二种，直接 XML 原生查询。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TOPIC 2 ========== -->
+<div class="topic" id="topic2">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <h2>硬件接入与实时推送：设备鉴权与 WebSocket 广播</h2>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-knowledge">知识点讲解</span>
+    <h3>IoT 设备数据接入全链路</h3>
+    <p>物联网场景下，传感器设备（ESP8266/ESP32）通过 HTTP POST 上报数据到后端。与 Web 应用的用户登录鉴权不同，设备鉴权通常使用<strong>设备编码 + API Key</strong>的轻量方案，而非 OAuth/JWT。告警分级是根据传感器类型和阈值配置，动态判断数据是否异常。数据落库后通过 WebSocket 主动推送至前端，形成"硬件感知 → 后端处理 → 前端展示"的全链路实时联动。</p>
+
+    <div class="diagram">
+      <svg width="720" height="460" viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg">
+        <!-- ESP8266 device -->
+        <rect x="20" y="40" width="140" height="60" rx="8" fill="#1e293b"></rect>
+        <text x="90" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">ESP8266 / ESP32</text>
+        <text x="90" y="82" text-anchor="middle" font-size="10" fill="#94a3b8">红外/烟雾/水位传感器</text>
+
+        <!-- Arrow to backend -->
+        <line x1="160" y1="70" x2="240" y2="70" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow2)"></line>
+        <text x="200" y="60" text-anchor="middle" font-size="9" fill="#5a5a72">POST /api/hardware</text>
+        <text x="200" y="88" text-anchor="middle" font-size="9" fill="#5a5a72">/sensor/upload</text>
+
+        <!-- HardwareApiController -->
+        <rect x="240" y="30" width="200" height="80" rx="8" fill="#eff6ff" stroke="#2563eb"></rect>
+        <text x="340" y="55" text-anchor="middle" font-size="12" font-weight="600" fill="#2563eb">HardwareApiController</text>
+        <text x="340" y="73" text-anchor="middle" font-size="10" fill="#5a5a72">① 提取 deviceCode + apiKey</text>
+        <text x="340" y="88" text-anchor="middle" font-size="10" fill="#5a5a72">② permitAll 放行硬件接口</text>
+        <text x="340" y="103" text-anchor="middle" font-size="10" fill="#5a5a72">③ 调用 Service.receiveSensorData()</text>
+
+        <!-- Arrow to service -->
+        <line x1="440" y1="70" x2="500" y2="70" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow2)"></line>
+
+        <!-- Service processing -->
+        <rect x="500" y="20" width="200" height="260" rx="8" fill="#fff7ed" stroke="#ea580c"></rect>
+        <text x="600" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="#ea580c">BusSensorDataServiceImpl</text>
+
+        <text x="510" y="65" font-size="10" fill="#5a5a72">④ 按deviceCode查传感器</text>
+        <text x="510" y="82" font-size="10" fill="#5a5a72">⑤ 校验 apiKey 是否匹配</text>
+        <text x="510" y="100" font-size="10" fill="#5a5a72">⑥ evaluateAlarmLevel()</text>
+
+        <rect x="515" y="110" width="80" height="22" rx="4" fill="#fef2f2" stroke="#dc2626"></rect>
+        <text x="555" y="124" text-anchor="middle" font-size="9" fill="#dc2626">≥ alarm → 紧急</text>
+
+        <rect x="515" y="135" width="80" height="22" rx="4" fill="#fff7ed" stroke="#ea580c"></rect>
+        <text x="555" y="149" text-anchor="middle" font-size="9" fill="#ea580c">≥ warn → 警告</text>
+
+        <rect x="515" y="160" width="80" height="22" rx="4" fill="#ecfdf5" stroke="#059669"></rect>
+        <text x="555" y="174" text-anchor="middle" font-size="9" fill="#059669">&lt; warn → 正常</text>
+
+        <text x="510" y="200" font-size="10" fill="#5a5a72">⑦ INSERT sensor_data 落库</text>
+        <text x="510" y="215" font-size="10" fill="#5a5a72">⑧ UPDATE sensor 上报时间</text>
+        <text x="510" y="230" font-size="10" fill="#5a5a72">⑨ Redis SET TTL=5min</text>
+        <text x="510" y="245" font-size="10" fill="#5a5a72">⑩ 告警→WS推送</text>
+        <text x="510" y="260" font-size="10" fill="#5a5a72">⑪ 红外→更新车位状态</text>
+
+        <!-- WebSocket box -->
+        <rect x="180" y="310" width="360" height="120" rx="8" fill="#eff6ff" stroke="#2563eb"></rect>
+        <text x="360" y="335" text-anchor="middle" font-size="13" font-weight="600" fill="#2563eb">ParkingWebSocketServer</text>
+        <text x="360" y="355" text-anchor="middle" font-size="10" fill="#5a5a72">@ServerEndpoint("/ws/parking") · ConcurrentHashMap SESSION_MAP</text>
+        <text x="360" y="375" text-anchor="middle" font-size="10" fill="#5a5a72">sendSpotStatusChange() · sendSensorAlarm() · sendAvailableCountChange()</text>
+        <text x="360" y="395" text-anchor="middle" font-size="10" fill="#5a5a72">遍历 SESSION_MAP → session.getBasicRemote().sendText(JSON)</text>
+
+        <!-- Arrow from service to WebSocket -->
+        <line x1="500" y1="280" x2="360" y2="310" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow2)"></line>
+
+        <!-- Arrow from WebSocket to frontend -->
+        <line x1="180" y1="370" x2="100" y2="370" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow2)"></line>
+        <rect x="10" y="340" width="90" height="60" rx="6" fill="#ecfdf5" stroke="#059669"></rect>
+        <text x="55" y="360" text-anchor="middle" font-size="11" fill="#059669" font-weight="600">前端大屏</text>
+        <text x="55" y="377" text-anchor="middle" font-size="9" fill="#5a5a72">ws.onmessage</text>
+        <text x="55" y="390" text-anchor="middle" font-size="9" fill="#5a5a72">JSON.parse→更新</text>
+
+        <!-- Arrow from infrared to spot status -->
+        <line x1="500" y1="255" x2="500" y2="280" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow2)"></line>
+        <text x="610" y="275" font-size="9" fill="#5a5a72">⑫ 红外联动→车位状态机</text>
+
+        <defs>
+          <marker id="arrow2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"></polygon>
+          </marker>
+        </defs>
+      </svg>
+      <div class="diagram-caption">图 2-1 传感器数据接入全链路：鉴权 → 落库 → 告警评估 → WebSocket 推送</div>
+    </div>
+
+    <h3>ConcurrentHashMap 线程安全 Session 管理</h3>
+    <p>WebSocket 服务端是单例的（@Component + @ServerEndpoint），但每个客户端连接会创建独立的 Session。多个传感器可能同时触发推送，必须保证 Session 集合的线程安全。使用 ConcurrentHashMap 而非同步 Map，是因为它采用分段锁（JDK 8+ 改为 CAS + synchronized），读操作完全无锁，写操作只锁单个桶，并发性能远优于 Collections.synchronizedMap。</p>
+    <pre><span class="annotation">@Component</span>
+<span class="annotation">@ServerEndpoint</span>(<span class="string">"/ws/parking"</span>)
+<span class="keyword">public class</span> ParkingWebSocketServer {
+    <span class="comment">// 线程安全的 Session 管理</span>
+    <span class="keyword">private static final</span> Map&lt;String, Session&gt; SESSION_MAP = <span class="keyword">new</span> ConcurrentHashMap&lt;&gt;();
+
+    <span class="annotation">@OnOpen</span>
+    <span class="keyword">public void</span> onOpen(Session session) {
+        SESSION_MAP.put(session.getId(), session);
+    }
+
+    <span class="annotation">@OnClose</span>
+    <span class="keyword">public void</span> onClose(Session session) {
+        SESSION_MAP.remove(session.getId());
+    }
+
+    <span class="comment">// 业务 Service 调用，广播给所有客户端</span>
+    <span class="keyword">public static void</span> sendSpotStatusChange(BusParkingSpot spot) {
+        <span class="keyword">if</span> (SESSION_MAP.isEmpty()) <span class="keyword">return</span>;
+        Map&lt;String, Object&gt; data = <span class="keyword">new</span> HashMap&lt;&gt;();
+        data.put(<span class="string">"spotId"</span>, spot.getId());
+        data.put(<span class="string">"status"</span>, spot.getStatus());
+        broadcastPayload(<span class="string">"spotStatusChange"</span>, data);
+    }
+}</pre>
+
+    <h3>告警分级评估逻辑</h3>
+    <p>不同传感器类型的告警判断方式不同：数值型传感器（水位、温度）按阈值比较；布尔型传感器（烟雾探测器）按状态判断。evaluateAlarmLevel() 方法统一处理两种场景。</p>
+    <pre><span class="comment">// BusSensorDataServiceImpl.java — 告警分级核心逻辑</span>
+<span class="keyword">private</span> String evaluateAlarmLevel(BusSensor sensor, String dataValue) {
+    <span class="comment">// 数值型：尝试转为 BigDecimal 做阈值比较</span>
+    BigDecimal value;
+    <span class="keyword">try</span> {
+        value = <span class="keyword">new</span> BigDecimal(dataValue);
+    } <span class="keyword">catch</span> (NumberFormatException e) {
+        <span class="comment">// 布尔型：烟雾探测器 "1"=有烟 → 紧急</span>
+        <span class="keyword">if</span> (BusSensor.TYPE_SMOKE.equals(sensor.getSensorType())) {
+            <span class="keyword">return</span> <span class="string">"1"</span>.equals(dataValue)
+                ? ALARM_EMERGENCY : ALARM_NORMAL;
+        }
+        <span class="keyword">return</span> ALARM_NORMAL;
+    }
+    <span class="comment">// 数值型阈值比较：alarm 阈值 &gt; warn 阈值</span>
+    <span class="keyword">if</span> (value.compareTo(sensor.getThresholdAlarm()) &gt;= <span class="number">0</span>)
+        <span class="keyword">return</span> ALARM_EMERGENCY;   <span class="comment">// 紧急</span>
+    <span class="keyword">if</span> (value.compareTo(sensor.getThresholdWarn()) &gt;= <span class="number">0</span>)
+        <span class="keyword">return</span> ALARM_WARNING;    <span class="comment">// 警告</span>
+    <span class="keyword">return</span> ALARM_NORMAL;            <span class="comment">// 正常</span>
+}</pre>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-project">项目应用</span>
+    <div class="proj-block">
+      <span class="file-ref">HardwareApiController.java · BusSensorDataServiceImpl.java · ParkingWebSocketServer.java · parkingSpot/index.vue</span>
+      <p>完整 IoT 数据接入与实时推送闭环：</p>
+      <ul>
+        <li><strong>设备鉴权</strong>：HardwareApiController 从 HTTP Header 提取 X-Device-Code（设备编码）和 X-Device-Key（API Key），Service 层按 deviceCode 查传感器记录，校验 apiKey 是否匹配。不匹配返回 401，匹配则继续处理。/api/hardware/** 配置 permitAll 放行，与业务接口鉴权隔离</li>
+        <li><strong>数据落库与告警</strong>：创建 BusSensorData 对象，evaluateAlarmLevel() 按传感器类型和阈值判断告警级别（正常/警告/危险/紧急），落库后更新传感器最后上报时间，同时写入 Redis sensor:online:{id} Key（5 分钟 TTL）标记在线状态</li>
+        <li><strong>状态联动</strong>：红外对管传感器（TYPE_INFRARED）value=1 映射为占用、value=0 映射为空闲，调用 BusParkingSpotService.updateSpotStatus() 更新车位状态 → 触发 WebSocket 推送</li>
+        <li><strong>WebSocket 推送</strong>：统一 { type, data, timestamp } 三段式 JSON 消息，前端通过 msg.type 分发处理（spotStatusChange / availableCountChange / sensorAlarm）。ParkingWebSocketServer 提供 sendSpotStatusChange()、sendSensorAlarm()、sendAvailableCountChange() 三种推送方法</li>
+        <li><strong>前端容错</strong>：onmessage 用 try-catch 包裹 JSON.parse 防止异常消息崩溃；onclose 检查 pageDestroyed 标志位决定是否重连；设置最大重连 10 次上限避免后端不可用时无限重连</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-interview">面试点和话术</span>
+
+    <div class="qa-block">
+      <div class="question">Q1：IoT 设备为什么不用 JWT 鉴权而用 API Key？API Key 泄露了怎么办？</div>
+      <div class="answer">
+        <strong>话术：</strong>JWT 需要先登录获取 Token，Token 还有过期时间，但 ESP8266 这种嵌入式设备通常没有登录界面，也不方便管理 Token 刷新。API Key 是静态的长期凭证，设备出厂时烧录进去，每次请求带上就行，实现简单。安全方面做了两层防护：第一，API Key 存在数据库 sensor 表里，和设备编码一一对应，不是全局共享密钥；第二，/api/hardware/** 端点虽然 permitAll 但不是完全开放——Service 层校验 deviceCode + apiKey 匹配。如果 Key 泄露，管理后台可重置该设备 apiKey，设备端重新烧录即可。进一步加固可加 HTTPS 传输加密 + IP 白名单。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q2：为什么用 WebSocket 而不是 SSE 或轮询？ConcurrentHashMap 和 synchronizedMap 有什么区别？</div>
+      <div class="answer">
+        <strong>话术：</strong>轮询每 3 秒发一次 HTTP 请求，车位状态变更后最多 3 秒延迟，大部分请求返回相同数据浪费带宽。SSE 是单向推送，我们未来需要客户端订阅特定车库，需要双向通信。WebSocket 握手后建立持久连接，延迟毫秒级。选 ConcurrentHashMap 是因为场景是"多读少写 + 高并发广播"——每次推送遍历 SESSION_MAP（读），连接建立/断开才 put/remove（写）。synchronizedMap 读写都锁整个 Map，ConcurrentHashMap 读操作完全无锁（volatile 保证可见性），遍历时允许并发写入，不会阻塞新连接建立。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q3：前端页面关闭后还在重连怎么解决？JSON.parse 报错怎么处理？</div>
+      <div class="answer">
+        <strong>话术：</strong>Vue 组件 destroyed() 生命周期里做了三件事：设置 pageDestroyed = true 标志位、clearTimeout 清除已排队的重连定时器、把 ws.onclose 设为 null 后再 close()。设 null 是关键——不设的话 close() 会触发 onclose 回调，回调里又会 setTimeout 重连。onclose 回调里先检查 pageDestroyed，如果已销毁直接 return 不重连。JSON.parse 的问题是因为后端偶尔推送了非 JSON 格式消息，在 onmessage 里用 try-catch 包裹，解析失败打印 warn 后 return。还加了 wsReconnectCount 上限 10 次，连接成功后归零，避免后端宕机时前端无限重连刷日志。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q4：红外传感器检测到车位占用后，数据是怎么从传感器到前端展示的？</div>
+      <div class="answer">
+        <strong>话术：</strong>完整链路：ESP8266 红外对管检测到有车 → POST /api/hardware/sensor/upload 上报 dataValue="1" → HardwareApiController 接收 → BusSensorDataServiceImpl.receiveSensorData() 处理 → evaluateAlarmLevel() 判断告警级别 → INSERT sensor_data 落库 → 检测到是红外类型且 spotId 非空 → handleInfraredSensorData() → busParkingSpotService.updateSpotStatus(spotId, "1") → Service 内部更新数据库车位状态 → 删除余位缓存 → ParkingWebSocketServer.sendSpotStatusChange() → ConcurrentHashMap 遍历所有 Session 广播 → 前端 ws.onmessage → JSON.parse → 更新车位状态 → Vue 响应式渲染。整个链路从传感器到前端展示延迟在秒级以内。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TOPIC 3 ========== -->
+<div class="topic" id="topic3">
+  <div class="topic-header">
+    <div class="topic-num">3</div>
+    <h2>Activiti7 工作流审批：动态部署与多级审批</h2>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-knowledge">知识点讲解</span>
+    <h3>Activiti7 工作流核心概念与审批链路</h3>
+    <p>Activiti7 是轻量级 BPMN 2.0 工作流引擎。核心概念：<strong>BPMN 流程定义</strong>（XML 描述的审批流程图）、<strong>流程实例</strong>（一次具体的审批）、<strong>任务</strong>（当前待办节点）、<strong>历史表</strong>（act_hi_actinst 记录全链路审计轨迹）。</p>
+
+    <div class="diagram">
+      <svg width="720" height="360" viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="10" width="680" height="70" rx="6" fill="#eff6ff" stroke="#bfdbfe"></rect>
+        <text x="360" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">① 流程部署阶段</text>
+        <text x="360" y="52" text-anchor="middle" font-size="11" fill="#5a5a72">前端上传 .bpmn 文件 → 后端 RepositoryService.createDeployment().addInputStream() 解析部署</text>
+        <text x="360" y="70" text-anchor="middle" font-size="11" fill="#5a5a72">写入 act_re_deployment（部署表）+ act_re_procdef（流程定义表）</text>
+
+        <line x1="360" y1="80" x2="360" y2="100" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow3)"></line>
+
+        <rect x="20" y="105" width="680" height="60" rx="6" fill="#ecfdf5" stroke="#a7f3d0"></rect>
+        <text x="360" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">② 启动流程实例</text>
+        <text x="360" y="147" text-anchor="middle" font-size="11" fill="#5a5a72">RuntimeService.startProcessInstanceByKey(processKey, businessKey, variables)</text>
+        <text x="360" y="162" text-anchor="middle" font-size="11" fill="#5a5a72">businessKey 关联业务表 ID → 写入 act_ru_execution（运行时执行表）</text>
+
+        <line x1="360" y1="165" x2="360" y2="185" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow3)"></line>
+
+        <rect x="40" y="190" width="180" height="80" rx="8" fill="#fff7ed" stroke="#fdba74"></rect>
+        <text x="130" y="215" text-anchor="middle" font-size="12" font-weight="600" fill="#ea580c">③a 第一级审批</text>
+        <text x="130" y="235" text-anchor="middle" font-size="10" fill="#5a5a72">部门主管审批</text>
+        <text x="130" y="250" text-anchor="middle" font-size="10" fill="#5a5a72">act_ru_task 表</text>
+        <text x="130" y="265" text-anchor="middle" font-size="10" fill="#5a5a72">candidateGroups=主管</text>
+
+        <line x1="220" y1="230" x2="270" y2="230" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow3)"></line>
+
+        <rect x="270" y="190" width="180" height="80" rx="8" fill="#fff7ed" stroke="#fdba74"></rect>
+        <text x="360" y="215" text-anchor="middle" font-size="12" font-weight="600" fill="#ea580c">③b 第二级审批</text>
+        <text x="360" y="235" text-anchor="middle" font-size="10" fill="#5a5a72">总经理审批</text>
+        <text x="360" y="250" text-anchor="middle" font-size="10" fill="#5a5a72">act_ru_task 表</text>
+        <text x="360" y="265" text-anchor="middle" font-size="10" fill="#5a5a72">candidateGroups=总经理</text>
+
+        <line x1="450" y1="230" x2="500" y2="230" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow3)"></line>
+
+        <rect x="500" y="190" width="180" height="80" rx="8" fill="#ecfdf5" stroke="#a7f3d0"></rect>
+        <text x="590" y="215" text-anchor="middle" font-size="12" font-weight="600" fill="#059669">④ 流程结束</text>
+        <text x="590" y="235" text-anchor="middle" font-size="10" fill="#5a5a72">endEvent</text>
+        <text x="590" y="250" text-anchor="middle" font-size="10" fill="#5a5a72">删除 act_ru_task</text>
+        <text x="590" y="265" text-anchor="middle" font-size="10" fill="#5a5a72">写入 act_hi_actinst</text>
+
+        <line x1="360" y1="270" x2="360" y2="295" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow3)"></line>
+
+        <rect x="20" y="300" width="680" height="55" rx="6" fill="#f8fafc" stroke="#cbd5e1"></rect>
+        <text x="360" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#5a5a72">⑤ 历史溯源</text>
+        <text x="360" y="342" text-anchor="middle" font-size="11" fill="#5a5a72">HistoryService.createHistoricTaskInstanceQuery().processInstanceId(xxx).list() 查询全链路审批记录</text>
+
+        <defs>
+          <marker id="arrow3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"></polygon>
+          </marker>
+        </defs>
+      </svg>
+      <div class="diagram-caption">图 3-1 Activiti7 流程部署 → 实例启动 → 多级审批 → 历史溯源全链路</div>
+    </div>
+
+    <div class="info-box">
+      <strong>核心表说明：</strong>
+      act_re_deployment（部署记录）/ act_re_procdef（流程定义）/ act_ru_execution（运行时执行实例）/ act_ru_task（当前待办任务）/ act_hi_actinst（历史活动节点）/ act_hi_taskinst（历史任务记录）
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-project">项目应用</span>
+    <div class="proj-block">
+      <span class="file-ref">BusBpmnInfoController.java · BusCarPackageAuditController.java · BusSickLeaveController.java · BusInspectionOrderController.java</span>
+      <p>项目中实现了三个工作流审批场景：</p>
+      <ul>
+        <li><strong>套餐审核流程</strong>（carPackageAudit）：养修套餐上架前需多级审核，Controller 提供审核列表查询、待办/已办分流、审批操作（audit）、流程图查看（processShow）、历史任务溯源（historyTaskList）</li>
+        <li><strong>病假审批流程</strong>（sickLeave）：员工提交病假单 → 启动审批流程实例 → 待办人审批 → 已办查询，通过 submitAudit/{id} 接口触发流程启动。请假天数 ≤1 天可直接免审</li>
+        <li><strong>设备巡检工单</strong>（inspectionOrder）：巡检工单提交审核 → 审批通过后自动更新工单状态，支持撤回和流程图查看</li>
+        <li><strong>BPMN 动态部署</strong>（bpmnInfo）：管理员前端上传 .bpmn 文件，后端解析部署到 Activiti 引擎，支持不重启应用更新审批流程。取消部署通过 deleteDeployment() 实现</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-interview">面试点和话术</span>
+
+    <div class="qa-block">
+      <div class="question">Q1：Activiti 的 act_ru_ 表和 act_hi_ 表有什么区别？为什么运行时任务完成后 act_ru_task 里的数据会消失？</div>
+      <div class="answer">
+        <strong>话术：</strong>act_ru_ 前缀是 runtime，存运行时数据，只保存当前活跃的流程实例和待办任务，设计目的是保证查询性能——待办列表查询只扫当前未完成任务，不会被历史数据拖慢。act_hi_ 前缀是 history，存全量历史记录。当一个审批节点完成、流程流转到下一个节点时，Activiti 会把当前 act_ru_task 中的记录删除，同时在 act_hi_taskinst 中插入一条已完成记录。流程结束时 act_ru_execution 中的实例数据也会清除，但 act_hi_actinst 保留了完整的节点流转轨迹。所以我们查待办查 act_ru_task，查审批历史查 act_hi_taskinst，职责分离。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q2：你们是怎么实现 BPMN 动态部署的？不用重启服务就能改审批流程？</div>
+      <div class="answer">
+        <strong>话术：</strong>核心是 Activiti 的 RepositoryService API。前端把 .bpmn 文件通过 multipart 上传到后端，后端调用 RepositoryService.createDeployment().addInputStream(name, inputStream).deploy()，Activiti 会解析 BPMN XML，写入 act_re_deployment 和 act_re_procdef 表。部署后通过 processDefinitionKey 可以启动新版本的流程实例。已运行中的旧实例继续走旧流程，新提交的走新流程，这是 Activiti 的版本管理机制。我们还在 BusBpmnInfo 业务表里存了部署记录的元信息（部署时间、部署人、备注），方便管理。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q3：任务是怎么按角色自动分配的？BusinessKey 的作用是什么？</div>
+      <div class="answer">
+        <strong>话术：</strong>BPMN 流程文件里通过 candidateGroups 属性指定候选人组，比如 userTask id="auditTask" activiti:candidateGroups="manager"。流程流转到这个节点时，Activiti 在 act_ru_task 表中插入任务记录。审批人查询自己的待办时，后端用 TaskService.createTaskQuery().taskCandidateGroup(roleKey).list() 查出所有分配给自己角色的待办。BusinessKey 是业务单据与流程实例的桥梁——启动流程时传入 businessKey = sickLeave.getId()，之后通过 RuntimeService.createProcessInstanceQuery().processInstanceBusinessKey(id) 反查业务单据对应的流程实例，实现审批记录与业务数据双向关联。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TOPIC 4 ========== -->
+<div class="topic" id="topic4">
+  <div class="topic-header">
+    <div class="topic-num">4</div>
+    <h2>停车计费与车位状态联动：状态机 + 缓存一致性</h2>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-knowledge">知识点讲解</span>
+    <h3>车位状态机与计费流程全链路</h3>
+    <p>停车场核心业务围绕<strong>车位状态机</strong>（空闲→占用→维修/预约）和<strong>计费流程</strong>（入场→计费→出场结算）展开。传感器数据上报联动更新车位状态，车位状态变更后同步清除 Redis 余位缓存并通过 WebSocket 推送，订单结算后释放车位——整个链路通过 <strong>@Transactional</strong> 保障软硬件数据一致性。</p>
+
+    <div class="diagram">
+      <svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
+        <!-- State machine section -->
+        <text x="360" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">车位状态机</text>
+
+        <!-- Free state -->
+        <rect x="50" y="40" width="120" height="50" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"></rect>
+        <text x="110" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#059669">空闲 (0)</text>
+        <text x="110" y="80" text-anchor="middle" font-size="10" fill="#5a5a72">STATUS_FREE</text>
+
+        <!-- Arrow: Free → Occupied -->
+        <line x1="170" y1="65" x2="230" y2="65" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow4)"></line>
+        <text x="200" y="55" text-anchor="middle" font-size="9" fill="#ea580c">车辆入场</text>
+        <text x="200" y="83" text-anchor="middle" font-size="9" fill="#5a5a72">createOrder()</text>
+
+        <!-- Occupied state -->
+        <rect x="230" y="40" width="120" height="50" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"></rect>
+        <text x="290" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#ea580c">占用 (1)</text>
+        <text x="290" y="80" text-anchor="middle" font-size="10" fill="#5a5a72">STATUS_OCCUPIED</text>
+
+        <!-- Arrow: Occupied → Free -->
+        <line x1="230" y1="65" x2="170" y2="65" stroke="#059669" stroke-width="2" marker-end="url(#arrow4)" stroke-dasharray="5,3"></line>
+        <text x="200" y="105" text-anchor="middle" font-size="9" fill="#059669">出场结算 exitAndSettle()</text>
+
+        <!-- Maintenance state -->
+        <rect x="410" y="40" width="120" height="50" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"></rect>
+        <text x="470" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#dc2626">维修 (2)</text>
+        <text x="470" y="80" text-anchor="middle" font-size="10" fill="#5a5a72">STATUS_MAINTENANCE</text>
+
+        <line x1="350" y1="55" x2="410" y2="55" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow4)"></line>
+        <text x="380" y="48" text-anchor="middle" font-size="9" fill="#dc2626">报修</text>
+        <line x1="410" y1="75" x2="350" y2="75" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow4)" stroke-dasharray="5,3"></line>
+        <text x="380" y="90" text-anchor="middle" font-size="9" fill="#059669">修复</text>
+
+        <!-- Reserved state -->
+        <rect x="570" y="40" width="120" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"></rect>
+        <text x="630" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#2563eb">预约 (3)</text>
+        <text x="630" y="80" text-anchor="middle" font-size="10" fill="#5a5a72">STATUS_RESERVED</text>
+
+        <line x1="170" y1="55" x2="570" y2="55" stroke="#2563eb" stroke-width="1" marker-end="url(#arrow4)" stroke-dasharray="3,3"></line>
+        <text x="370" y="48" text-anchor="middle" font-size="9" fill="#2563eb">用户预约</text>
+
+        <!-- Billing flow section -->
+        <line x1="50" y1="115" x2="690" y2="115" stroke="#e5e7eb" stroke-width="1"></line>
+        <text x="360" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">计费流程</text>
+
+        <!-- Step 1: Entry -->
+        <rect x="30" y="155" width="140" height="60" rx="8" fill="#eff6ff" stroke="#2563eb"></rect>
+        <text x="100" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#2563eb">① 车辆入场</text>
+        <text x="100" y="195" text-anchor="middle" font-size="10" fill="#5a5a72">createOrder(spotId, plateNo)</text>
+        <text x="100" y="210" text-anchor="middle" font-size="10" fill="#5a5a72">生成订单 + 关联计费规则</text>
+
+        <line x1="170" y1="185" x2="210" y2="185" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow4)"></line>
+
+        <!-- Step 2: Calculate -->
+        <rect x="210" y="155" width="140" height="60" rx="8" fill="#fff7ed" stroke="#ea580c"></rect>
+        <text x="280" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#ea580c">② 计费</text>
+        <text x="280" y="195" text-anchor="middle" font-size="10" fill="#5a5a72">ParkingFeeUtil.calculateFee()</text>
+        <text x="280" y="210" text-anchor="middle" font-size="10" fill="#5a5a72">跨日分段 + 日夜差异化</text>
+
+        <line x1="350" y1="185" x2="390" y2="185" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow4)"></line>
+
+        <!-- Step 3: Settle -->
+        <rect x="390" y="155" width="140" height="60" rx="8" fill="#ecfdf5" stroke="#059669"></rect>
+        <text x="460" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#059669">③ 出场结算</text>
+        <text x="460" y="195" text-anchor="middle" font-size="10" fill="#5a5a72">exitAndSettle(orderId)</text>
+        <text x="460" y="210" text-anchor="middle" font-size="10" fill="#5a5a72">写入费用+时长+支付状态</text>
+
+        <line x1="530" y1="185" x2="570" y2="185" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow4)"></line>
+
+        <!-- Step 4: Release -->
+        <rect x="570" y="155" width="120" height="60" rx="8" fill="#fef2f2" stroke="#dc2626"></rect>
+        <text x="630" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">④ 释放车位</text>
+        <text x="630" y="195" text-anchor="middle" font-size="10" fill="#5a5a72">updateSpotStatus(FREE)</text>
+        <text x="630" y="210" text-anchor="middle" font-size="10" fill="#5a5a72">清缓存+WS推送</text>
+
+        <!-- Cache flow section -->
+        <line x1="50" y1="235" x2="690" y2="235" stroke="#e5e7eb" stroke-width="1"></line>
+        <text x="360" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">缓存一致性策略（旁路缓存模式）</text>
+
+        <!-- Cache boxes -->
+        <rect x="50" y="275" width="180" height="50" rx="6" fill="#ecfdf5" stroke="#059669"></rect>
+        <text x="140" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">读：先查 Redis</text>
+        <text x="140" y="312" text-anchor="middle" font-size="10" fill="#5a5a72">parking:available:{id} TTL=30s</text>
+
+        <rect x="270" y="275" width="180" height="50" rx="6" fill="#fff7ed" stroke="#ea580c"></rect>
+        <text x="360" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#ea580c">未命中 → 查 DB</text>
+        <text x="360" y="312" text-anchor="middle" font-size="10" fill="#5a5a72">统计 total/available/occupied</text>
+
+        <rect x="490" y="275" width="180" height="50" rx="6" fill="#eff6ff" stroke="#2563eb"></rect>
+        <text x="580" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">写：先更新 DB</text>
+        <text x="580" y="312" text-anchor="middle" font-size="10" fill="#5a5a72">再 DELETE 缓存 Key</text>
+
+        <line x1="230" y1="300" x2="270" y2="300" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow4)"></line>
+        <line x1="450" y1="300" x2="490" y2="300" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow4)"></line>
+
+        <!-- TTL strategy -->
+        <rect x="50" y="345" width="620" height="60" rx="6" fill="#f8fafc" stroke="#cbd5e1"></rect>
+        <text x="360" y="367" text-anchor="middle" font-size="12" font-weight="600" fill="#5a5a72">差异化 TTL 策略</text>
+        <text x="80" y="388" font-size="10" fill="#059669">余位缓存 30s</text>
+        <text x="220" y="388" font-size="10" fill="#ea580c">计费规则 10min</text>
+        <text x="370" y="388" font-size="10" fill="#2563eb">传感器在线 5min</text>
+        <text x="520" y="388" font-size="10" fill="#5a5a72">登录Token 20min（滑动续期）</text>
+
+        <defs>
+          <marker id="arrow4" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"></polygon>
+          </marker>
+        </defs>
+      </svg>
+      <div class="diagram-caption">图 4-1 车位状态机 + 计费流程 + 缓存一致性策略</div>
+    </div>
+
+    <h3>跨日分段计费算法</h3>
+    <p>ParkingFeeUtil 封装了完整的停车计费逻辑：先按自然日切分停车时段（<strong>splitByDay</strong>），每段独立计费并叠加日封顶；日夜差异化费率通过 30 分钟为粒度的时段切分（<strong>calculateMixedRate</strong>），按是否落在夜间时段选择 dayRate 或 nightRate。支持免费时长、基础费、按时计费、日封顶、夜间优惠等组合规则。</p>
+    <pre><span class="comment">// ParkingFeeUtil.java — 跨日分段计费核心逻辑</span>
+<span class="keyword">public static</span> FeeResult calculateFee(Date entryTime, Date exitTime, BusBillingRule rule) {
+    <span class="comment">// 1. 计算总停车分钟数</span>
+    <span class="keyword">int</span> totalMinutes = calculateMinutes(entryTime, exitTime);
+
+    <span class="comment">// 2. 免费时长内直接返回 0</span>
+    <span class="keyword">if</span> (totalMinutes &lt;= rule.getFreeMinutes()) {
+        <span class="keyword">return</span> FeeResult.zero(<span class="string">"免费时长内，免收费"</span>);
+    }
+
+    <span class="comment">// 3. 按自然日切分停车时段（跨日关键）</span>
+    List&lt;DaySegment&gt; segments = splitByDay(entryTime, exitTime);
+
+    <span class="comment">// 4. 每段独立计费 + 日封顶</span>
+    BigDecimal totalFee = BigDecimal.ZERO;
+    <span class="keyword">for</span> (DaySegment seg : segments) {
+        BigDecimal dayFee = calculateDayFee(seg, rule);  <span class="comment">// 日夜差异化费率</span>
+        <span class="keyword">if</span> (dayFee.compareTo(rule.getDailyMax()) &gt; <span class="number">0</span>) {
+            dayFee = rule.getDailyMax();  <span class="comment">// 日封顶</span>
+        }
+        totalFee = totalFee.add(dayFee);
+    }
+    <span class="keyword">return</span> <span class="keyword">new</span> FeeResult(totalMinutes, totalFee, detail);
+}</pre>
+
+    <h3>旁路缓存模式与写后失效</h3>
+    <p>车位余位统计采用<strong>旁路缓存模式（Cache-Aside）</strong>：读请求先查 Redis，未命中再查 DB 并回写缓存（TTL 30s）；写请求先更新数据库车位状态，再主动删除缓存 Key。相比写穿透（Write-Through），旁路缓存读多写少场景下性能更优——大部分读请求命中缓存不触达数据库。</p>
+    <pre><span class="comment">// BusParkingSpotServiceImpl.java — 写后主动失效缓存</span>
+<span class="annotation">@Override</span>
+<span class="keyword">public void</span> updateSpotStatus(Long spotId, String status, String plateNo, String operator) {
+    <span class="comment">// 1. 状态机校验：只允许合法状态</span>
+    <span class="keyword">if</span> (!VALID_STATUSES.contains(status)) {
+        <span class="keyword">throw new</span> IllegalArgumentException(<span class="string">"非法车位状态: "</span> + status);
+    }
+
+    <span class="comment">// 2. 更新数据库</span>
+    BusParkingSpot spot = busParkingSpotMapper.selectById(spotId);
+    spot.setStatus(status);
+    <span class="keyword">if</span> (STATUS_OCCUPIED.equals(status)) {
+        spot.setPlateNo(plateNo);
+        spot.setEntryTime(<span class="keyword">new</span> Date());
+    } <span class="keyword">else</span> {
+        spot.setPlateNo(<span class="keyword">null</span>);   <span class="comment">// 释放车位时清除车牌</span>
+        spot.setEntryTime(<span class="keyword">null</span>);
+    }
+    busParkingSpotMapper.updateById(spot);
+
+    <span class="comment">// 3. 删除余位缓存（旁路缓存模式：写后失效）</span>
+    redisCache.deleteObject(AVAILABLE_SPOTS_KEY + spot.getGarageId());
+
+    <span class="comment">// 4. WebSocket 推送车位状态变更</span>
+    ParkingWebSocketServer.sendSpotStatusChange(spot);
+
+    <span class="comment">// 5. 重新统计余位并推送</span>
+    Map&lt;String, Object&gt; countData = getGarageAvailableCount(spot.getGarageId());
+    ParkingWebSocketServer.sendAvailableCountChange(spot.getGarageId(), countData);
+}</pre>
+
+    <div class="info-box">
+      <strong>Redis 缓存 Key 规范（ParkingCacheConstants）：</strong>
+      <code>parking:available:{garageId}</code> 余位统计（TTL 30s）｜
+      <code>parking:rule:{garageId}:{spotType}</code> 计费规则（TTL 10min）｜
+      <code>parking:sensor_online:{sensorId}</code> 传感器在线状态（TTL 5min）｜
+      <code>login_tokens:{uuid}</code> 登录会话（滑动续期 20min）
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-project">项目应用</span>
+    <div class="proj-block">
+      <span class="file-ref">BusParkingOrderServiceImpl.java · ParkingFeeUtil.java · BusParkingSpotServiceImpl.java · BusBillingRuleServiceImpl.java</span>
+      <p>停车计费与车位状态联动完整实现：</p>
+      <ul>
+        <li><strong>车辆入场</strong>（createOrder）：校验车位状态为空闲或预约 → 生成订单号（PK+时间戳+随机数）→ 按车库和车位类型查询计费规则并关联到订单 → 更新车位状态为占用（写入车牌+入场时间）→ 清除余位缓存 + WebSocket 推送</li>
+        <li><strong>出场结算</strong>（exitAndSettle）：调用 calculateExitFee() 计算费用 → 写入出场时间、停车时长（分钟）、总费用、支付状态、支付时间 → 订单状态改为已完成 → 车位状态恢复为空闲（清除车牌+入场时间）→ 清除余位缓存 + WebSocket 推送</li>
+        <li><strong>跨日计费</strong>（ParkingFeeUtil）：splitByDay() 按自然日切分停车时段，每段独立调用 calculateDayFee()，支持基础费（baseFee + baseHours）、按时费率（hourlyRate）、夜间优惠（nightRate + nightStart/nightEnd）、日封顶（dailyMax）等组合规则</li>
+        <li><strong>计费规则缓存</strong>（BusBillingRuleServiceImpl）：getActiveRuleBySpotType() 按 garageId + spotType 查询启用的计费规则，命中缓存直接返回（TTL 10min）；规则新增/修改后调用 clearRuleCache() 清除所有 spotType 的缓存 Key</li>
+        <li><strong>软硬件数据一致性</strong>：BusParkingOrderServiceImpl 标注 @Transactional，createOrder() 中"创建订单 + 更新车位状态"在同一事务内，exitAndSettle() 中"更新订单 + 释放车位"也在同一事务内，保证订单与车位状态不会出现不一致</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-interview">面试点和话术</span>
+
+    <div class="qa-block">
+      <div class="question">Q1：缓存一致性怎么保证？为什么用旁路缓存模式而不是写穿透？</div>
+      <div class="answer">
+        <strong>话术：</strong>我们用的是旁路缓存模式（Cache-Aside），读请求先查 Redis，未命中查 DB 并回写缓存；写请求先更新 DB，再删除缓存 Key。选旁路而不是写穿透主要两个原因：第一，我们场景是"读多写少"——前端大屏每隔几秒查余位统计，但车位状态变更频率远低于查询，旁路缓存大部分读命中缓存不触达 DB，性能更优；第二，写穿透要求每次写操作同步写缓存，如果缓存写失败还要处理不一致，复杂度高。旁路模式"写后删除"简单可靠，即使删除缓存失败，30 秒 TTL 到期后缓存也会自然过期，最坏情况是短暂不一致。车位余位是展示性数据不是交易性数据，最终一致即可。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q2：不同数据的 Redis TTL 策略是怎么设计的？为什么余位 30s 而计费规则 10min？</div>
+      <div class="answer">
+        <strong>话术：</strong>TTL 按数据的变更频率和一致性敏感度差异化设计。车位余位（30s）：车辆进出频繁变更，前端大屏需要近实时展示，30 秒既能挡住大部分查询压力，又能保证过期后重新查 DB 获取最新数据。计费规则（10min）：规则变更频率极低（管理员偶尔修改），10 分钟缓存命中率高，即使修改了规则也有写后主动失效兜底。传感器在线状态（5min）：传感器通常每隔 1-3 分钟上报一次，5 分钟 TTL 表示"超过 5 分钟没上报 = 离线"，这是业务语义决定的不是随便定的。登录 Token（20min 滑动续期）：Token 有效期内剩余不足 20 分钟时自动续期，保证用户操作过程中不会突然掉线。核心原则是：变更越频繁 → TTL 越短，变更越少 → TTL 越长。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q3：跨日计费是怎么实现的？比如车辆第一天 23:00 入场，第二天 08:00 出场，费用怎么算？</div>
+      <div class="answer">
+        <strong>话术：</strong>ParkingFeeUtil 的 calculateFee() 方法先调用 splitByDay() 把停车时段按自然日切分。23:00-08:00 会被切成两段：第一天 23:00-23:59 和第二天 00:00-08:00，每段独立计费。每段的费用计算支持日夜差异化费率——以 30 分钟为粒度切分时段，判断每个时段是否落在夜间时段（比如 22:00-06:00），落在夜间用 nightRate，白天用 dayRate。每段算完后还会和 dailyMax 比较，超过日封顶就取封顶值。最后把各段费用相加得到总费用。这样就实现了跨日分段计费 + 日夜差异化 + 日封顶的组合规则。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q4：订单创建和车位状态更新是怎么保证事务一致性的？如果释放车位时缓存删除失败怎么办？</div>
+      <div class="answer">
+        <strong>话术：</strong>BusParkingOrderServiceImpl 类上标注了 @Transactional，createOrder() 方法里"INSERT 订单 + UPDATE 车位状态"在同一个 Spring 事务内，如果车位更新失败，订单插入也会回滚，不会出现"有订单但车位没更新"的脏数据。exitAndSettle() 同理，"UPDATE 订单结算 + UPDATE 车位释放"在同一事务内。缓存删除失败的问题：我们是在事务提交后才执行 redisCache.deleteObject() 和 WebSocket 推送的，所以缓存删除失败不影响事务的 ACID——DB 数据已经一致，只是缓存暂时是旧数据。30 秒 TTL 到期后缓存自动过期，下一次查询会从 DB 重新加载最新数据。所以最坏情况是 30 秒内前端显示的余位略有偏差，但不会造成业务错误。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TOPIC 5 (补充) ========== -->
+<div class="topic" id="topic5">
+  <div class="topic-header">
+    <div class="topic-num bonus-num">5</div>
+    <h2>补充：Spring Security + JWT 认证授权</h2>
+    <span class="bonus-tag">面试常问</span>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-knowledge">知识点讲解</span>
+    <h3>无状态认证与 RBAC 权限链路</h3>
+    <p>传统 Session 认证在分布式部署时需要处理 Session 共享问题，JWT（JSON Web Token）将用户信息编码在 Token 中，服务端无需保存会话状态，天然支持无状态扩展。RBAC（Role-Based Access Control）通过"用户→角色→权限"三层映射，实现灵活的权限管理。</p>
+
+    <div class="diagram">
+      <svg width="720" height="380" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg">
+        <rect x="250" y="10" width="220" height="50" rx="6" fill="#2563eb"></rect>
+        <text x="360" y="30" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">① 用户登录 POST /login</text>
+        <text x="360" y="48" text-anchor="middle" font-size="11" fill="#bfdbfe">username + password</text>
+
+        <line x1="360" y1="60" x2="360" y2="85" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow5)"></line>
+
+        <rect x="230" y="90" width="260" height="50" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"></rect>
+        <text x="360" y="110" text-anchor="middle" font-size="12" fill="#2563eb" font-weight="600">② AuthenticationManager 鉴权</text>
+        <text x="360" y="128" text-anchor="middle" font-size="11" fill="#5a5a72">UserDetailsService + BCrypt</text>
+
+        <line x1="360" y1="140" x2="360" y2="165" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow5)"></line>
+
+        <rect x="250" y="170" width="220" height="50" rx="6" fill="#059669"></rect>
+        <text x="360" y="190" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">③ 生成 JWT Token</text>
+        <text x="360" y="208" text-anchor="middle" font-size="11" fill="#a7f3d0">Header.Payload(claims).Signature</text>
+
+        <line x1="470" y1="195" x2="560" y2="195" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow5)"></line>
+        <text x="515" y="185" text-anchor="middle" font-size="11" fill="#5a5a72">Token</text>
+
+        <rect x="560" y="170" width="140" height="50" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"></rect>
+        <text x="630" y="190" text-anchor="middle" font-size="12" fill="#ea580c" font-weight="600">④ 后续请求</text>
+        <text x="630" y="208" text-anchor="middle" font-size="11" fill="#5a5a72">Authorization: Bearer xxx</text>
+
+        <line x1="360" y1="220" x2="360" y2="245" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow5)"></line>
+
+        <rect x="200" y="250" width="320" height="50" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"></rect>
+        <text x="360" y="270" text-anchor="middle" font-size="12" fill="#2563eb" font-weight="600">⑤ JwtAuthenticationTokenFilter</text>
+        <text x="360" y="288" text-anchor="middle" font-size="11" fill="#5a5a72">解析 Token → Redis 获取会话 → 设置 SecurityContext</text>
+
+        <line x1="360" y1="300" x2="360" y2="325" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow5)"></line>
+
+        <rect x="80" y="330" width="250" height="44" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"></rect>
+        <text x="205" y="350" text-anchor="middle" font-size="12" fill="#059669" font-weight="600">⑥a 菜单级权限</text>
+        <text x="205" y="367" text-anchor="middle" font-size="10" fill="#5a5a72">后端返回菜单树 → 前端动态注入路由</text>
+
+        <rect x="390" y="330" width="250" height="44" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"></rect>
+        <text x="515" y="350" text-anchor="middle" font-size="12" fill="#059669" font-weight="600">⑥b 接口级权限</text>
+        <text x="515" y="367" text-anchor="middle" font-size="10" fill="#5a5a72">@PreAuthorize 注解校验 perms 权限标识</text>
+
+        <defs>
+          <marker id="arrow5" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"></polygon>
+          </marker>
+        </defs>
+      </svg>
+      <div class="diagram-caption">图 5-1 JWT 认证 + RBAC 双重权限控制链路</div>
+    </div>
+
+    <h3>SecurityFilterChain 过滤器链配置</h3>
+    <p>Spring Security 通过 SecurityFilterChain 定义请求拦截规则。关键点：<strong>permitAll 路径</strong>放行不需要鉴权的端点（登录、静态资源、WebSocket、硬件 API），<strong>anyRequest().authenticated()</strong> 兜底拦截其余所有请求。采用 <strong>STATELESS</strong> 无 Session 模式，JWT 载荷仅携带用户标识，完整会话信息存储于 Redis，实现 Token 滑动续期。</p>
+    <pre><span class="comment">// SecurityConfig.java — 核心过滤器链配置</span>
+<span class="annotation">@Bean</span>
+<span class="keyword">protected</span> SecurityFilterChain filterChain(HttpSecurity httpSecurity) <span class="keyword">throws</span> Exception {
+    <span class="keyword">return</span> httpSecurity
+        .csrf(csrf -&gt; csrf.disable())           <span class="comment">// 无 Session，禁用 CSRF</span>
+        .sessionManagement(session -&gt;
+            session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .authorizeHttpRequests((requests) -&gt; {
+            requests.antMatchers(<span class="string">"/login"</span>, <span class="string">"/captchaImage"</span>).permitAll()
+                .antMatchers(<span class="string">"/api/hardware/**"</span>).permitAll()  <span class="comment">// 物联网设备匿名接入</span>
+                .antMatchers(<span class="string">"/ws/**"</span>).permitAll()             <span class="comment">// WebSocket 握手放行</span>
+                .anyRequest().authenticated();     <span class="comment">// 兜底鉴权</span>
+        })
+        .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+        .build();
+}</pre>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-project">项目应用</span>
+    <div class="proj-block">
+      <span class="file-ref">SecurityConfig.java · JwtAuthenticationTokenFilter.java · TokenService.java · sys_menu / sys_role_menu</span>
+      <p>项目采用 RuoYi 框架的 RBAC 模型，实现菜单级 + 接口级双重权限：</p>
+      <ul>
+        <li><strong>菜单级权限</strong>：sys_menu 表存储菜单树（目录 M / 菜单 C / 按钮 F 三级），sys_role_menu 关联角色与菜单。用户登录后后端按角色查询菜单树返回前端，前端通过 router.addRoutes() 动态注入路由</li>
+        <li><strong>接口级权限</strong>：Controller 方法上标注 @PreAuthorize("@ss.hasPermi('business:parkingSpot:list')")，JWT Filter 解析 Token 后从用户对象获取权限标识列表，在方法调用前校验</li>
+        <li><strong>Token 滑动续期</strong>：TokenService.verifyToken() 在 Token 剩余有效期不足 20 分钟时自动续期，Redis 中的 login_tokens:{uuid} 会刷新过期时间</li>
+        <li><strong>特殊端点隔离</strong>：/api/hardware/** 供 ESP8266 匿名上报传感器数据（使用设备 API Key 鉴权），/ws/** 供浏览器 WebSocket 握手（WebSocket API 无法携带 Authorization 头），两者均配置 permitAll 与业务接口鉴权隔离</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-section">
+    <span class="sub-label label-interview">面试点和话术</span>
+
+    <div class="qa-block">
+      <div class="question">Q1：JWT 相比 Session 有什么优势？有什么缺点？</div>
+      <div class="answer">
+        <strong>话术：</strong>JWT 最大优势是无状态，服务端不需要存 Session，天然支持水平扩展，在多实例场景下不需要 Session 共享方案。Token 携带在请求头中，也适合移动端和前后端分离架构。缺点：第一，Token 签发后无法主动失效（除非维护黑名单），所以我们在退出登录时将 Token 写入 Redis 黑名单；第二，Token 体积比 SessionID 大，每次请求都要传输；第三，Payload 中不要放敏感信息，因为 Base64 只是编码不是加密。所以 JWT 只放用户 ID 即可，完整会话信息存在 Redis。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q2：WebSocket 端点为什么要单独 permitAll？会不会有安全风险？</div>
+      <div class="answer">
+        <strong>话术：</strong>浏览器原生 WebSocket API 不支持自定义 HTTP 请求头，无法在握手时携带 Authorization: Bearer Token。如果不对 /ws/** 放行，Spring Security 会在 HTTP Upgrade 阶段直接返回 401，WebSocket 连建立不起来。安全风险确实存在——任何人都能连接 WebSocket，但我们的 WebSocket 是只推不收的模式，客户端只能被动接收车位状态推送，无法通过 WebSocket 查询或修改业务数据。即使有人恶意连接，也只是多了一个只读推送的客户端，不影响数据安全。
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="question">Q3：菜单级权限和接口级权限有什么区别？为什么需要两套？</div>
+      <div class="answer">
+        <strong>话术：</strong>这是纵深防御的思想。菜单级权限管的是"用户能看到什么"——前端根据后端返回的菜单树渲染侧边栏和路由，用户看不到没有权限的菜单入口。但这只是前端隐藏，懂技术的人可以直接发 HTTP 请求绕过。接口级权限管的是"用户能调用什么"——每个 Controller 方法上有 @PreAuthorize 注解，Spring Security 在 AOP 层拦截，即使直接发请求没有权限标识也会返回 403。两者配合：菜单级负责体验，接口级负责安全底线。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<div class="footer">
+  <p>云泊车海 — 多维传感智慧停车场系统 | 基于项目代码实现生成</p>
+  <p>本文档对齐简历 4 条核心经历 + 1 个补充模块，覆盖架构与数据库优化 / 硬件接入与实时推送 / Activiti7 工作流 / 停车计费与状态联动 / Spring Security + JWT</p>
+</div>
+
+
+</body></html>

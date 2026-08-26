@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云泊车海 — 项目介绍</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1a1a2e;
+    --text-sec: #5a5a72;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --accent-dark: #1d4ed8;
+    --border: #e5e7eb;
+    --card: #fafafa;
+    --green: #059669;
+    --green-light: #ecfdf5;
+    --orange: #ea580c;
+    --orange-light: #fff7ed;
+    --red: #dc2626;
+    --red-light: #fef2f2;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --code-bg: #1e293b;
+    --code-text: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    text-align: center;
+    padding: 64px 0 48px;
+    background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+    border-radius: 16px;
+    margin: 32px 0 48px;
+    border: 1px solid var(--border);
+  }
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero .subtitle {
+    font-size: 16px;
+    color: var(--text-sec);
+    margin-bottom: 20px;
+  }
+  .hero .award {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    background: var(--orange-light);
+    border: 1px solid #fdba74;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--orange);
+  }
+  .hero .tech-tags {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .hero .tag {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--accent);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+  }
+
+  /* ===== Section ===== */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+  }
+
+  /* ===== Tech Stack Grid ===== */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .stack-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .stack-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stack-card .icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .stack-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .stack-card li {
+    font-size: 13px;
+    color: var(--text-sec);
+    padding: 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .stack-card li::before {
+    content: "·";
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .stack-card li strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ===== Diagram ===== */
+  .diagram {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .diagram svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .diagram-caption {
+    font-size: 12px;
+    color: var(--text-sec);
+    margin-top: 12px;
+  }
+
+  /* ===== Module Cards ===== */
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .module-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .module-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .module-card .module-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .module-card .module-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .module-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .module-card p {
+    font-size: 13px;
+    color: var(--text-sec);
+    margin-bottom: 8px;
+  }
+  .module-card .file-list {
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 11px;
+    color: var(--text-sec);
+    background: var(--card);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+
+  /* ===== Highlight Cards ===== */
+  .highlight-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .highlight-card {
+    display: flex;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+  .highlight-card .hl-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .highlight-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .highlight-card p {
+    font-size: 13px;
+    color: var(--text-sec);
+  }
+  .highlight-card p strong {
+    color: var(--text);
+  }
+
+  /* ===== Info Box ===== */
+  .info-box {
+    background: var(--accent-light);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text-sec);
+  }
+  .info-box strong { color: var(--accent); }
+
+  /* ===== Code Block ===== */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  pre .comment { color: #64748b; }
+  pre .keyword { color: #93c5fd; }
+  pre .string { color: #86efac; }
+  pre .annotation { color: #fcd34d; }
+
+  /* ===== Project Structure ===== */
+  .tree-block {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 20px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'SF Mono', Consolas, monospace;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+  .tree-block .dir { color: #93c5fd; font-weight: 600; }
+  .tree-block .file { color: #e2e8f0; }
+  .tree-block .comment { color: #64748b; }
+
+  /* ===== Stat Row ===== */
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-item {
+    flex: 1;
+    min-width: 140px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-item .stat-num {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-item .stat-label {
+    font-size: 12px;
+    color: var(--text-sec);
+    margin-top: 4px;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 40px 0 0;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: #999;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <h1>云泊车海</h1>
+  <div class="subtitle">多维传感智慧停车场系统</div>
+  <div class="award">🏆 2024 全国大学生计算机设计大赛 · 国家级三等奖</div>
+  <div class="tech-tags">
+    <span class="tag">Spring Boot 2.5</span>
+    <span class="tag">MyBatis-Plus</span>
+    <span class="tag">Vue 2 + Element UI</span>
+    <span class="tag">Spring Security + JWT</span>
+    <span class="tag">Redis</span>
+    <span class="tag">Activiti7</span>
+    <span class="tag">WebSocket</span>
+    <span class="tag">Quartz</span>
+    <span class="tag">微信小程序</span>
+  </div>
+</div>
+
+<!-- ===== Stats ===== -->
+<div class="stat-row">
+  <div class="stat-item">
+    <div class="stat-num">7</div>
+    <div class="stat-label">Maven 子模块</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">15+</div>
+    <div class="stat-label">业务数据表</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Controller 接口</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-label">传感器类型</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3</div>
+    <div class="stat-label">审批工作流</div>
+  </div>
+</div>
+
+<!-- ===== 项目概述 ===== -->
+<div class="section">
+  <h2 class="section-title">项目概述</h2>
+  <p style="font-size:14px; color:var(--text-sec); margin-bottom:16px;">
+    <strong>云泊车海</strong>是一套面向物联网时代的智慧停车场管理系统，将传统停车场管理与多维传感器技术深度融合。系统通过红外对管、温湿度、烟雾、水位、热成像等多种传感器设备实时感知车场环境与车位占用状态，基于 WebSocket 实现车位状态秒级推送，结合 Spring Security + JWT 认证授权、Activiti7 工作流审批、Redis 缓存优化等企业级技术，为停车场运营方提供从车辆入场、计费、结算到设备巡检、审批管理的全流程数字化解决方案。
+  </p>
+  <p style="font-size:14px; color:var(--text-sec); margin-bottom:16px;">
+    项目采用前后端分离架构，后端基于 <strong>RuoYi（若依）</strong>框架二次开发，包含管理端 Web 应用与微信小程序两个前端入口。管理端面向车场运营人员，提供车位管理、订单计费、设备监控、审批流转等后台功能；小程序面向车主，提供车位查询、预约、在线支付等 C 端服务。
+  </p>
+</div>
+
+<!-- ===== 技术栈 ===== -->
+<div class="section">
+  <h2 class="section-title">技术栈</h2>
+  <div class="stack-grid">
+    <div class="stack-card">
+      <h3><span class="icon" style="background:var(--green);">BE</span>后端核心</h3>
+      <ul>
+        <li><strong>Spring Boot 2.5.15</strong> — 主框架，内嵌 Tomcat</li>
+        <li><strong>MyBatis-Plus</strong> — ORM 增强，LambdaQueryWrapper + @TableLogic</li>
+        <li><strong>Spring Security + JWT</strong> — 无状态认证，RBAC 双重权限</li>
+        <li><strong>Redis</strong> — 缓存、Token 会话、限流、在线检测</li>
+        <li><strong>Activiti7</strong> — BPMN 2.0 工作流引擎</li>
+        <li><strong>WebSocket (JSR-356)</strong> — 实时双向推送</li>
+        <li><strong>Quartz</strong> — 定时任务调度</li>
+        <li><strong>AOP</strong> — 操作日志、限流、数据源切换</li>
+      </ul>
+    </div>
+    <div class="stack-card">
+      <h3><span class="icon" style="background:var(--orange);">FE</span>前端技术</h3>
+      <ul>
+        <li><strong>Vue 2 + Element UI</strong> — 管理端 SPA</li>
+        <li><strong>Vuex + Vue Router</strong> — 状态管理与动态路由</li>
+        <li><strong>WebSocket Client</strong> — 前端实时消息接收</li>
+        <li><strong>ECharts</strong> — 数据可视化大屏</li>
+        <li><strong>微信小程序</strong> — 车主端入口</li>
+        <li><strong>Axios</strong> — HTTP 请求封装</li>
+      </ul>
+    </div>
+    <div class="stack-card">
+      <h3><span class="icon" style="background:var(--purple);">DB</span>数据与基础设施</h3>
+      <ul>
+        <li><strong>MySQL 8.0</strong> — 主数据库，15+ 业务表</li>
+        <li><strong>Redis 6</strong> — 缓存与会话存储</li>
+        <li><strong>Druid</strong> — 数据库连接池 + SQL 监控</li>
+        <li><strong>Maven</strong> — 多模块项目管理</li>
+        <li><strong>ESP8266/ESP32</strong> — 传感器硬件控制芯片</li>
+        <li><strong>Nginx</strong> — 反向代理 + 静态资源</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 系统架构 ===== -->
+<div class="section">
+  <h2 class="section-title">系统架构</h2>
+  <div class="diagram">
+    <svg width="900" height="520" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
+      <!-- Layer 1: Devices -->
+      <rect x="20" y="10" width="860" height="80" rx="10" fill="#1e293b"></rect>
+      <text x="450" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">IoT 感知层 · ESP8266/ESP32</text>
+      <text x="120" y="65" text-anchor="middle" font-size="11" fill="#94a3b8">红外对管</text>
+      <text x="260" y="65" text-anchor="middle" font-size="11" fill="#94a3b8">温湿度</text>
+      <text x="400" y="65" text-anchor="middle" font-size="11" fill="#94a3b8">烟雾探测</text>
+      <text x="540" y="65" text-anchor="middle" font-size="11" fill="#94a3b8">水位</text>
+      <text x="680" y="65" text-anchor="middle" font-size="11" fill="#94a3b8">热成像</text>
+      <text x="810" y="65" text-anchor="middle" font-size="11" fill="#94a3b8">摄像头</text>
+
+      <!-- Arrow down -->
+      <line x1="450" y1="90" x2="450" y2="115" stroke="#94a3b8" stroke-width="2" marker-end="url(#a1)"></line>
+      <text x="490" y="105" font-size="10" fill="#5a5a72">POST /api/hardware/sensor/upload</text>
+
+      <!-- Layer 2: Backend -->
+      <rect x="20" y="120" width="860" height="280" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"></rect>
+      <text x="450" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">后端服务层 · Spring Boot (Monolithic)</text>
+
+      <!-- Controller row -->
+      <rect x="40" y="160" width="130" height="44" rx="6" fill="#fff" stroke="#2563eb"></rect>
+      <text x="105" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">HardwareApi</text>
+      <text x="105" y="194" text-anchor="middle" font-size="9" fill="#5a5a72">Controller</text>
+
+      <rect x="180" y="160" width="130" height="44" rx="6" fill="#fff" stroke="#2563eb"></rect>
+      <text x="245" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">ParkingSpot</text>
+      <text x="245" y="194" text-anchor="middle" font-size="9" fill="#5a5a72">Controller</text>
+
+      <rect x="320" y="160" width="130" height="44" rx="6" fill="#fff" stroke="#2563eb"></rect>
+      <text x="385" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">ParkingOrder</text>
+      <text x="385" y="194" text-anchor="middle" font-size="9" fill="#5a5a72">Controller</text>
+
+      <rect x="460" y="160" width="130" height="44" rx="6" fill="#fff" stroke="#2563eb"></rect>
+      <text x="525" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">Activiti7</text>
+      <text x="525" y="194" text-anchor="middle" font-size="9" fill="#5a5a72">Controller</text>
+
+      <rect x="600" y="160" width="130" height="44" rx="6" fill="#fff" stroke="#2563eb"></rect>
+      <text x="665" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">System</text>
+      <text x="665" y="194" text-anchor="middle" font-size="9" fill="#5a5a72">Controller</text>
+
+      <rect x="740" y="160" width="120" height="44" rx="6" fill="#fff" stroke="#2563eb"></rect>
+      <text x="800" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">WebSocket</text>
+      <text x="800" y="194" text-anchor="middle" font-size="9" fill="#5a5a72">Server</text>
+
+      <!-- Service layer -->
+      <rect x="40" y="220" width="400" height="50" rx="6" fill="#fff7ed" stroke="#ea580c"></rect>
+      <text x="240" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#ea580c">Service 层 · 业务逻辑</text>
+      <text x="240" y="258" text-anchor="middle" font-size="10" fill="#5a5a72">计费引擎 · 告警分级 · 状态机 · 审批流转 · 缓存策略</text>
+
+      <rect x="460" y="220" width="400" height="50" rx="6" fill="#ecfdf5" stroke="#059669"></rect>
+      <text x="660" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#059669">基础设施层</text>
+      <text x="660" y="258" text-anchor="middle" font-size="10" fill="#5a5a72">Spring Security + JWT · Redis · Quartz · AOP · Druid</text>
+
+      <!-- Data layer -->
+      <rect x="40" y="290" width="400" height="44" rx="6" fill="#f5f3ff" stroke="#7c3aed"></rect>
+      <text x="240" y="308" text-anchor="middle" font-size="12" font-weight="600" fill="#7c3aed">MyBatis-Plus → MySQL</text>
+      <text x="240" y="324" text-anchor="middle" font-size="10" fill="#5a5a72">15+ 业务表 · @TableLogic 软删除 · LambdaQueryWrapper</text>
+
+      <rect x="460" y="290" width="400" height="44" rx="6" fill="#fef2f2" stroke="#dc2626"></rect>
+      <text x="660" y="308" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">Redis 缓存层</text>
+      <text x="660" y="324" text-anchor="middle" font-size="10" fill="#5a5a72">余位缓存(30s) · 计费规则(10min) · 传感器在线(5min) · Token会话</text>
+
+      <rect x="40" y="345" width="820" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1"></rect>
+      <text x="450" y="368" text-anchor="middle" font-size="11" fill="#5a5a72">Activiti7 引擎表 · Quartz 定时任务表 · RuoYi 系统表</text>
+
+      <!-- Arrows down to frontend -->
+      <line x1="250" y1="400" x2="250" y2="425" stroke="#94a3b8" stroke-width="2" marker-end="url(#a1)"></line>
+      <line x1="650" y1="400" x2="650" y2="425" stroke="#94a3b8" stroke-width="2" marker-end="url(#a1)"></line>
+      <text x="290" y="415" font-size="10" fill="#5a5a72">HTTP / WebSocket</text>
+      <text x="690" y="415" font-size="10" fill="#5a5a72">HTTP API</text>
+
+      <!-- Layer 3: Frontend -->
+      <rect x="50" y="430" width="380" height="70" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"></rect>
+      <text x="240" y="455" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">管理端 · Vue 2 + Element UI</text>
+      <text x="240" y="475" text-anchor="middle" font-size="11" fill="#5a5a72">车位管理大屏 · 订单计费 · 审批待办 · 设备监控</text>
+      <text x="240" y="490" text-anchor="middle" font-size="10" fill="#94a3b8">WebSocket 实时推送 · 动态路由权限</text>
+
+      <rect x="470" y="430" width="380" height="70" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"></rect>
+      <text x="660" y="455" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">车主端 · 微信小程序</text>
+      <text x="660" y="475" text-anchor="middle" font-size="11" fill="#5a5a72">车位查询 · 在线预约 · 扫码支付</text>
+      <text x="660" y="490" text-anchor="middle" font-size="10" fill="#94a3b8">LBS 定位附近车场 · 微信支付</text>
+
+      <defs>
+        <marker id="a1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"></polygon>
+        </marker>
+      </defs>
+    </svg>
+    <div class="diagram-caption">图 1 系统三层架构：IoT 感知层 → 后端服务层 → 前端展示层</div>
+  </div>
+</div>
+
+<!-- ===== 核心功能模块 ===== -->
+<div class="section">
+  <h2 class="section-title">核心功能模块</h2>
+  <div class="module-grid">
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon" style="background:var(--accent);">P</div>
+        <h3>停车场管理</h3>
+      </div>
+      <p>车场 → 区域 → 车位三级层次管理，支持普通/VIP/无障碍/充电桩四种车位类型，车位状态机（空闲/占用/维修/预约）全生命周期管理。</p>
+      <div class="file-list">BusParkingGarageController · BusParkingAreaController · BusParkingSpotController</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon" style="background:var(--orange);">O</div>
+        <h3>订单计费结算</h3>
+      </div>
+      <p>车辆入场自动生成订单并关联计费规则，支持免费时长、基础费、按时费率、日夜差异化、日封顶、跨日分段计费等组合规则，出场结算后释放车位。</p>
+      <div class="file-list">BusParkingOrderController · ParkingFeeUtil.java · BusBillingRuleController</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon" style="background:#1e293b;">I</div>
+        <h3>IoT 传感器接入</h3>
+      </div>
+      <p>红外对管、温湿度、烟雾、水位、热成像等 6 类传感器通过 ESP8266/ESP32 上报数据，设备编码 + API Key 鉴权，数据落库后实时告警分级评估。</p>
+      <div class="file-list">HardwareApiController.java · BusSensorDataServiceImpl.java</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon" style="background:var(--green);">W</div>
+        <h3>WebSocket 实时推送</h3>
+      </div>
+      <p>基于 JSR-356 WebSocket 实现车位状态变更、传感器告警、余位变化等关键事件秒级推送，ConcurrentHashMap 管理在线会话，支持前端大屏与小程序双端接收。</p>
+      <div class="file-list">ParkingWebSocketServer.java · parkingSpot/index.vue</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon" style="background:var(--purple);">A</div>
+        <h3>Activiti7 工作流</h3>
+      </div>
+      <p>设备巡检工单、病假审批、养修套餐审核三个 BPMN 审批流程，支持动态部署 .bpmn 文件、待办/已办分流、审批历史溯源、流程图实时渲染、流程撤销。</p>
+      <div class="file-list">BusSickLeaveController · BusInspectionOrderController · BusCarPackageAuditController · BusBpmnInfoController</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon" style="background:var(--red);">S</div>
+        <h3>认证授权</h3>
+      </div>
+      <p>Spring Security + JWT 无状态认证，STATELESS 模式 + Redis 会话管理 + Token 滑动续期，@PreAuthorize 方法级 RBAC 权限控制，菜单级 + 接口级双重防护。</p>
+      <div class="file-list">SecurityConfig.java · JwtAuthenticationTokenFilter.java · TokenService.java</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon" style="background:#0891b2;">R</div>
+        <h3>Redis 缓存体系</h3>
+      </div>
+      <p>差异化 TTL 策略：余位统计(30s)、计费规则(10min)、传感器在线(5min)、Token(20min滑动)，旁路缓存模式 + 写后主动失效，Lua 脚本原子限流。</p>
+      <div class="file-list">ParkingCacheConstants.java · RedisCache.java · BusParkingSpotServiceImpl.java</div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon" style="background:#475569;">Q</div>
+        <h3>定时任务调度</h3>
+      </div>
+      <p>基于 Quartz 的集群定时任务，模板方法模式封装执行框架（before→doExecute→after），任务异常自动日志记录，支持 DB 持久化与集群并发控制。</p>
+      <div class="file-list">AbstractQuartzJob.java · ScheduleConfig.java</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 技术亮点 ===== -->
+<div class="section">
+  <h2 class="section-title">技术亮点</h2>
+  <div class="highlight-list">
+    <div class="highlight-card">
+      <div class="hl-num">1</div>
+      <div>
+        <h3>软硬件数据闭环：传感器 → 后端 → 前端全链路实时联动</h3>
+        <p>红外对管传感器检测到车位占用后，通过 HTTP POST 上报至 <strong>HardwareApiController</strong>，经 API Key 鉴权 → 数据落库 → 告警分级评估 → 更新车位状态机 → 清除余位缓存 → <strong>WebSocket 广播</strong> → 前端 Vue 响应式渲染车位变红。整个链路从传感器到前端展示延迟在<strong>秒级以内</strong>，实现"硬件感知 → 后端处理 → 前端展示"的全链路实时闭环。</p>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hl-num">2</div>
+      <div>
+        <h3>跨日分段计费引擎：ParkingFeeUtil</h3>
+        <p>自研停车计费工具类，支持<strong>免费时长 → 基础费 → 按时费率 → 日夜差异化 → 日封顶</strong>的组合计费规则。核心算法 <code>splitByDay()</code> 按自然日切分停车时段，每段独立计费后叠加日封顶；<code>calculateMixedRate()</code> 以 30 分钟为粒度切分时段，判断是否落在夜间时段（如 22:00-06:00）选择 dayRate 或 nightRate。覆盖跨日停车、长时间停车、夜间优惠等复杂业务场景。</p>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hl-num">3</div>
+      <div>
+        <h3>旁路缓存模式 + 差异化 TTL 策略</h3>
+        <p>针对不同业务数据的变更频率设计差异化缓存策略：<strong>余位统计</strong>（变更频繁，TTL 30s）挡住前端大屏高频查询；<strong>计费规则</strong>（变更极少，TTL 10min）命中率极高；<strong>传感器在线状态</strong>（TTL 5min，业务语义决定）；<strong>登录 Token</strong>（20min 滑动续期）。写操作采用<strong>先更新 DB → 后删除缓存 Key</strong>的旁路模式，即使删除失败也有 TTL 兜底，最终一致。</p>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hl-num">4</div>
+      <div>
+        <h3>MyBatis-Plus 全量重构 + @TableLogic 声明式软删除</h3>
+        <p>将持久层从 MyBatis 重构为 MyBatis-Plus，15+ 张业务表全部使用 <strong>BaseMapper&lt;T&gt;</strong> 内置 CRUD，零 XML 配置；动态条件查询使用 <strong>LambdaQueryWrapper</strong> 方法引用编译期检查字段名，消除字符串硬编码拼写错误；实体类标注 <strong>@TableLogic</strong> 自动追加 <code>WHERE del_flag = '0'</code>，delete 自动转为 UPDATE，业务代码无感知。</p>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hl-num">5</div>
+      <div>
+        <h3>Activiti7 动态部署 + BusinessKey 业务绑定</h3>
+        <p>管理员前端上传 <strong>.bpmn</strong> 文件即可动态部署审批流程，无需重启应用。新版本流程立即生效，已运行实例继续走旧版本。<strong>BusinessKey</strong> 绑定业务单据 ID 与流程实例，支持通过业务 ID 反查流程状态，实现审批记录与业务数据双向关联。覆盖待办分发、已办查询、历史溯源、流程图渲染、流程撤销等完整审批闭环。</p>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hl-num">6</div>
+      <div>
+        <h3>AOP 横切关注点 + 模板方法模式定时任务</h3>
+        <p>基于 <strong>AOP 切面</strong>实现操作日志记录、接口限流、多数据源切换等横切关注点与业务逻辑解耦；<strong>Quartz 定时任务</strong>采用模板方法模式封装执行框架（before → doExecute → after），子类只需实现 doExecute() 方法，异常自动记录日志、支持集群调度与 DB 持久化。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 项目结构 ===== -->
+<div class="section">
+  <h2 class="section-title">项目结构</h2>
+  <div class="tree-block">
+<span class="dir">vehicle-cove/</span>                          <span class="comment"># 项目根目录</span>
+├── <span class="dir">vehicle-cove-admin/</span>               <span class="comment"># 启动模块（main 入口、配置文件）</span>
+├── <span class="dir">vehicle-cove-business/</span>            <span class="comment"># 核心业务模块（车位/订单/传感器/审批/计费）</span>
+│   ├── domain/                            <span class="comment"># 实体类（BusParkingSpot, BusParkingOrder...）</span>
+│   ├── controller/                        <span class="comment"># 接口层（20+ Controller）</span>
+│   ├── service/impl/                      <span class="comment"># 业务逻辑层（计费引擎、告警分级、状态机）</span>
+│   ├── mapper/                            <span class="comment"># MyBatis-Plus Mapper 接口</span>
+│   ├── constant/                         <span class="comment"># 缓存 Key 常量（ParkingCacheConstants）</span>
+│   ├── util/                              <span class="comment"># 工具类（ParkingFeeUtil 计费引擎）</span>
+│   └── websocket/                        <span class="comment"># WebSocket 服务端（ParkingWebSocketServer）</span>
+├── <span class="dir">vehicle-cove-framework/</span>          <span class="comment"># 框架配置（Security/JWT/Redis/AOP/数据源）</span>
+├── <span class="dir">vehicle-cove-system/</span>              <span class="comment"># 系统管理（用户/角色/菜单/部门）</span>
+├── <span class="dir">vehicle-cove-common/</span>              <span class="comment"># 公共工具（SecurityUtils, RedisCache...）</span>
+├── <span class="dir">vehicle-cove-quartz/</span>              <span class="comment"># 定时任务（模板方法模式封装）</span>
+├── <span class="dir">vehicle-cove-generator/</span>          <span class="comment"># 代码生成器</span>
+├── <span class="dir">vehicle-cove-miniapp/</span>            <span class="comment"># 微信小程序后端接口</span>
+├── <span class="dir">vehicle-cove-ui/</span>                  <span class="comment"># 前端工程（Vue 2 + Element UI）</span>
+│   └── src/
+│       ├── views/vehiclecove/           <span class="comment"># 业务页面（14 个 Vue 组件）</span>
+│       ├── api/vehiclecove/             <span class="comment"># API 模块（15 个接口文件）</span>
+│       └── components/                   <span class="comment"># 公共组件（TreePanel, FileUpload...）</span>
+├── <span class="dir">sql/</span>                               <span class="comment"># 数据库脚本</span>
+│   ├── ry_20260417.sql                   <span class="comment"># RuoYi 基础表</span>
+│   ├── vehicle-cove-java73.sql          <span class="comment"># 业务表 + 菜单数据</span>
+│   └── vehicle-cove-java73_append.sql   <span class="comment"># 传感器/计费/审批追加表</span>
+└── <span class="dir">docs/</span>                              <span class="comment"># 项目文档</span>
+  </div>
+</div>
+
+<!-- ===== 业务流程 ===== -->
+<div class="section">
+  <h2 class="section-title">核心业务流程</h2>
+  <div class="diagram">
+    <svg width="900" height="280" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg">
+      <!-- Parking flow -->
+      <rect x="20" y="20" width="860" height="110" rx="10" fill="#eff6ff" stroke="#bfdbfe"></rect>
+      <text x="450" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">停车计费全流程</text>
+
+      <rect x="40" y="55" width="120" height="55" rx="8" fill="#fff" stroke="#2563eb"></rect>
+      <text x="100" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">车辆入场</text>
+      <text x="100" y="95" text-anchor="middle" font-size="9" fill="#5a5a72">createOrder()</text>
+      <text x="100" y="107" text-anchor="middle" font-size="9" fill="#5a5a72">车位→占用</text>
+
+      <line x1="160" y1="82" x2="200" y2="82" stroke="#94a3b8" stroke-width="2" marker-end="url(#a2)"></line>
+
+      <rect x="200" y="55" width="120" height="55" rx="8" fill="#fff" stroke="#2563eb"></rect>
+      <text x="260" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">停车中</text>
+      <text x="260" y="95" text-anchor="middle" font-size="9" fill="#5a5a72">传感器持续上报</text>
+      <text x="260" y="107" text-anchor="middle" font-size="9" fill="#5a5a72">Redis 在线标记</text>
+
+      <line x1="320" y1="82" x2="360" y2="82" stroke="#94a3b8" stroke-width="2" marker-end="url(#a2)"></line>
+
+      <rect x="360" y="55" width="130" height="55" rx="8" fill="#fff" stroke="#ea580c"></rect>
+      <text x="425" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#ea580c">计费</text>
+      <text x="425" y="95" text-anchor="middle" font-size="9" fill="#5a5a72">ParkingFeeUtil</text>
+      <text x="425" y="107" text-anchor="middle" font-size="9" fill="#5a5a72">跨日分段+日夜差异</text>
+
+      <line x1="490" y1="82" x2="530" y2="82" stroke="#94a3b8" stroke-width="2" marker-end="url(#a2)"></line>
+
+      <rect x="530" y="55" width="120" height="55" rx="8" fill="#fff" stroke="#059669"></rect>
+      <text x="590" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">出场结算</text>
+      <text x="590" y="95" text-anchor="middle" font-size="9" fill="#5a5a72">exitAndSettle()</text>
+      <text x="590" y="107" text-anchor="middle" font-size="9" fill="#5a5a72">写入费用+支付状态</text>
+
+      <line x1="650" y1="82" x2="690" y2="82" stroke="#94a3b8" stroke-width="2" marker-end="url(#a2)"></line>
+
+      <rect x="690" y="55" width="170" height="55" rx="8" fill="#fff" stroke="#dc2626"></rect>
+      <text x="775" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">释放车位</text>
+      <text x="775" y="95" text-anchor="middle" font-size="9" fill="#5a5a72">车位→空闲 + 清缓存</text>
+      <text x="775" y="107" text-anchor="middle" font-size="9" fill="#5a5a72">WebSocket 推送</text>
+
+      <!-- Sensor flow -->
+      <rect x="20" y="150" width="860" height="110" rx="10" fill="#fff7ed" stroke="#fdba74"></rect>
+      <text x="450" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">传感器数据接入流程</text>
+
+      <rect x="40" y="185" width="140" height="55" rx="8" fill="#fff" stroke="#ea580c"></rect>
+      <text x="110" y="208" text-anchor="middle" font-size="11" font-weight="600" fill="#ea580c">设备上报</text>
+      <text x="110" y="225" text-anchor="middle" font-size="9" fill="#5a5a72">ESP8266 POST</text>
+      <text x="110" y="237" text-anchor="middle" font-size="9" fill="#5a5a72">deviceCode + apiKey</text>
+
+      <line x1="180" y1="212" x2="220" y2="212" stroke="#94a3b8" stroke-width="2" marker-end="url(#a2)"></line>
+
+      <rect x="220" y="185" width="140" height="55" rx="8" fill="#fff" stroke="#ea580c"></rect>
+      <text x="290" y="208" text-anchor="middle" font-size="11" font-weight="600" fill="#ea580c">鉴权落库</text>
+      <text x="290" y="225" text-anchor="middle" font-size="9" fill="#5a5a72">校验 apiKey</text>
+      <text x="290" y="237" text-anchor="middle" font-size="9" fill="#5a5a72">INSERT sensor_data</text>
+
+      <line x1="360" y1="212" x2="400" y2="212" stroke="#94a3b8" stroke-width="2" marker-end="url(#a2)"></line>
+
+      <rect x="400" y="185" width="140" height="55" rx="8" fill="#fff" stroke="#ea580c"></rect>
+      <text x="470" y="208" text-anchor="middle" font-size="11" font-weight="600" fill="#ea580c">告警评估</text>
+      <text x="470" y="225" text-anchor="middle" font-size="9" fill="#5a5a72">evaluateAlarmLevel</text>
+      <text x="470" y="237" text-anchor="middle" font-size="9" fill="#5a5a72">正常/警告/紧急</text>
+
+      <line x1="540" y1="212" x2="580" y2="212" stroke="#94a3b8" stroke-width="2" marker-end="url(#a2)"></line>
+
+      <rect x="580" y="185" width="130" height="55" rx="8" fill="#fff" stroke="#ea580c"></rect>
+      <text x="645" y="208" text-anchor="middle" font-size="11" font-weight="600" fill="#ea580c">状态联动</text>
+      <text x="645" y="225" text-anchor="middle" font-size="9" fill="#5a5a72">红外→车位状态</text>
+      <text x="645" y="237" text-anchor="middle" font-size="9" fill="#5a5a72">清缓存</text>
+
+      <line x1="710" y1="212" x2="750" y2="212" stroke="#94a3b8" stroke-width="2" marker-end="url(#a2)"></line>
+
+      <rect x="750" y="185" width="110" height="55" rx="8" fill="#fff" stroke="#2563eb"></rect>
+      <text x="805" y="208" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">WS推送</text>
+      <text x="805" y="225" text-anchor="middle" font-size="9" fill="#5a5a72">广播所有客户端</text>
+      <text x="805" y="237" text-anchor="middle" font-size="9" fill="#5a5a72">大屏+小程序</text>
+
+      <defs>
+        <marker id="a2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"></polygon>
+        </marker>
+      </defs>
+    </svg>
+    <div class="diagram-caption">图 2 停车计费全流程 + 传感器数据接入流程</div>
+  </div>
+</div>
+
+<!-- ===== 部署说明 ===== -->
+<div class="section">
+  <h2 class="section-title">部署说明</h2>
+  <div class="info-box">
+    <strong>数据库初始化顺序（必须按序执行）：</strong>
+    ① ry_20260417.sql → ② vehicle-cove-java73.sql → ③ vehicle-cove-java73_append.sql → ④ fix_menu_paths_migration.sql
+  </div>
+  <div class="tree-block">
+<span class="comment"># 1. 初始化数据库</span>
+mysql -u root -p &lt; ry_20260417.sql
+mysql -u root -p vehicle_cove &lt; vehicle-cove-java73.sql
+mysql -u root -p vehicle_cove &lt; vehicle-cove-java73_append.sql
+mysql -u root -p vehicle_cove &lt; fix_menu_paths_migration.sql
+
+<span class="comment"># 2. 启动后端（默认端口 8080）</span>
+cd vehicle-cove-admin
+mvn spring-boot:run
+
+<span class="comment"># 3. 启动前端管理端（默认端口 80）</span>
+cd vehicle-cove-ui
+npm install
+npm run dev
+
+<span class="comment"># 4. 硬件接入（ESP8266 示例）</span>
+POST http://localhost:8080/api/hardware/sensor/upload
+Header: X-Device-Code=SENSOR_001, X-Device-Key=abc123xyz
+Body:  { "dataValue": "1", "sensorType": "infrared" }
+  </div>
+</div>
+
+<!-- ===== Footer ===== -->
+<div class="footer">
+  <p>云泊车海 — 多维传感智慧停车场系统 | 国家级三等奖</p>
+  <p>Spring Boot · MyBatis-Plus · Vue 2 · Redis · Activiti7 · WebSocket · Quartz · 微信小程序</p>
+</div>
+
+
+</body></html>
