@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MySQL 5.7 优化面试备战手册</title>
+<style>
+:root{--ink:#17212b;--muted:#5c6975;--line:#dfe5ea;--paper:#fff;--bg:#f3f6f8;--blue:#1368ce;--blue-2:#eaf3ff;--green:#13795b;--green-2:#e7f6f0;--amber:#95620a;--amber-2:#fff5dc;--red:#b23b35;--red-2:#ffeded;--code:#18232d;--shadow:0 10px 30px rgba(24,45,67,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(135deg,#112c45,#194d72 54%,#16817c);color:#fff;padding:48px 0 34px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:-90px;top:-120px;width:380px;height:380px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 42px rgba(255,255,255,.04),0 0 0 84px rgba(255,255,255,.03)}.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:12px;opacity:.78}.hero{max-width:850px;position:relative;z-index:1}.hero h1{font-size:clamp(30px,4vw,52px);line-height:1.15;margin:10px 0 12px}.hero p{font-size:17px;max-width:760px;margin:0;color:#eaf5ff}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:13px;background:rgba(255,255,255,.08)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}.toc{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:20px 0}.toc h2{font-size:13px;color:var(--muted);margin:0 0 8px}.toc a{display:block;padding:6px 10px;border-left:2px solid transparent;color:#43525f;font-size:13px}.toc a:hover{background:#e7eef4;border-left-color:var(--blue);text-decoration:none}.content{min-width:0;padding:30px 0 60px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:26px 30px;margin:0 0 24px;scroll-margin-top:20px}h2{font-size:27px;line-height:1.3;margin:0 0 14px;color:#143c58}h3{font-size:20px;margin:28px 0 8px;color:#214b63}h4{font-size:16px;margin:20px 0 6px}.lead{font-size:16px;color:#384957}.grid{display:grid;gap:16px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid var(--line);border-radius:8px;padding:16px;background:#fbfcfd}.card h4{margin-top:0}.good{background:var(--green-2);border-color:#b6e2d1}.warn{background:var(--amber-2);border-color:#ecd391}.bad{background:var(--red-2);border-color:#efc0bd}.muted{color:var(--muted)}.small{font-size:13px}.tag{display:inline-block;font-size:12px;line-height:1;padding:5px 8px;border-radius:4px;background:var(--blue-2);color:var(--blue);margin:2px 4px 2px 0}.tag.green{background:var(--green-2);color:var(--green)}.tag.amber{background:var(--amber-2);color:var(--amber)}
+pre{background:var(--code);color:#e6edf3;border-radius:8px;padding:16px 18px;overflow:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;position:relative}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#eef2f5;padding:2px 5px;border-radius:4px;color:#29455a}pre code{background:none;color:inherit;padding:0}.copy{position:absolute;right:10px;top:10px;border:1px solid #506678;border-radius:5px;color:#c9e0ee;background:transparent;padding:4px 8px;cursor:pointer;font-size:12px}.copy:hover{background:#294152}
+table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:14px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#eef4f8;color:#234a62;font-weight:600}tr:nth-child(even) td{background:#fcfdfe}
+.diagram{border:1px solid var(--line);border-radius:8px;background:#f9fbfc;padding:12px;margin:14px 0}.diagram figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}.diagram svg{display:block;width:100%;height:auto}.svg-title{font:600 15px "Microsoft YaHei",sans-serif;fill:#17384f}.svg-text{font:13px "Microsoft YaHei",sans-serif;fill:#274759}.svg-note{font:12px "Microsoft YaHei",sans-serif;fill:#627481}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.kpi div{background:#f1f7fa;border-radius:8px;padding:12px}.kpi b{display:block;font-size:22px;color:#124e72}.kpi span{display:block;color:var(--muted);font-size:12px}
+.checklist label{display:block;padding:7px 0;border-bottom:1px dashed var(--line)}.checklist input{margin-right:8px;accent-color:var(--blue)}details{border:1px solid var(--line);border-radius:7px;margin:10px 0;background:#fcfdfe}summary{cursor:pointer;padding:11px 14px;font-weight:600;color:#214b63}details>div{padding:0 14px 13px;color:#3c4d58}.question-list{display:grid;gap:8px}.search{width:100%;padding:11px 12px;border:1px solid #bdc9d2;border-radius:7px;font-size:14px;margin:4px 0 14px}.q-group{margin-top:16px}.q-group h4{padding-bottom:6px;border-bottom:2px solid #dcebf2}.footer{color:var(--muted);font-size:13px;text-align:center;padding:8px 0 30px}.backtop{position:fixed;right:20px;bottom:20px;border:1px solid #cbd7df;background:#fff;color:var(--blue);border-radius:50%;width:38px;height:38px;cursor:pointer;box-shadow:var(--shadow)}
+.new-badge{display:inline-block;font-size:11px;background:var(--green);color:#fff;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:middle}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none;padding:20px 0 0;display:flex;flex-wrap:wrap;gap:4px}.toc h2{width:100%;margin-bottom:2px}.toc a{padding:4px 8px;border:1px solid var(--line);border-radius:5px}.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{padding:0 14px}header{padding:32px 0 26px}.content{padding-top:18px}section{padding:20px 17px;margin-bottom:16px}h2{font-size:23px}h3{font-size:18px}.grid-2,.grid-3,.kpi{grid-template-columns:1fr}pre{font-size:12px;padding:14px}.toc a{font-size:12px}}
+@media print{body{background:#fff;font-size:11pt}header{color:#000;background:#fff;border-bottom:2px solid #234b64;padding:20px 0}.hero p{color:#000}.toc,.backtop,.copy,.search{display:none}.layout{display:block}.content{padding-top:10px}section{box-shadow:none;break-inside:avoid;border-color:#ccd5db;padding:16px;margin-bottom:14px}.diagram{break-inside:avoid}a{color:#000;text-decoration:none}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero"><div class="eyebrow">Interview Field Guide · MySQL 5.7 / InnoDB</div><h1>MySQL 5.7 优化面试备战手册</h1><p>从"什么是索引"讲起，用最少的前置知识理解表扫描、B+Tree、回表和执行计划，再进入 SQL、事务、锁与线上排障。</p><div class="hero-meta"><span class="pill">面向零基础到初中级</span><span class="pill">版本：MySQL 5.7</span><span class="pill">含图解 · 可打印</span></div></div></header>
+<main class="wrap layout">
+<nav class="toc" aria-label="目录"><h2>学习导航</h2>
+<a href="#beginner-index">0. 什么是索引</a><a href="#map">1. 学习地图</a><a href="#mental">2. 优化总框架</a><a href="#innodb">3. InnoDB 原理</a><a href="#sql">4. SQL 优化</a><a href="#index">5. 索引体系</a><a href="#explain">6. EXPLAIN</a><a href="#txn">7. 事务与锁</a><a href="#schema">8. 表结构</a><a href="#optimizer">9. 优化器</a><a href="#server">10. 参数</a><a href="#arch">11. 架构</a><a href="#trouble">12. 排障</a><a href="#qa">13. 面试题</a><a href="#plan">14. 30天计划</a><a href="#cheat">15. 速查表</a>
+</nav>
+<article class="content">
+
+<section id="beginner-index">
+<h2>0. 什么是索引：先用一个生活例子理解</h2>
+<p class="lead">索引就是"帮助数据库快速找到行的目录"。没有索引，数据库往往要从第一行看到最后一行；有合适的索引，它可以先定位到可能命中的位置，再只读一小段数据。</p>
+<figure class="diagram"><svg viewBox="0 0 960 300" role="img" aria-label="表扫描与索引查找对比"><defs><marker id="a0" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#1368ce"/></marker></defs><text x="240" y="28" text-anchor="middle" class="svg-title">没有索引：逐行查找</text><rect x="35" y="55" width="410" height="70" rx="8" fill="#ffeded" stroke="#e6a09b"/><text x="240" y="84" text-anchor="middle" class="svg-text">第 1 行 → 第 2 行 → 第 3 行 → … → 第 100 万行</text><text x="240" y="108" text-anchor="middle" class="svg-note">需要检查大量记录，称为全表扫描（ALL）</text><path d="M240 126 L240 152" stroke="#b23b35" stroke-width="2" marker-end="url(#a0)"/><text x="720" y="28" text-anchor="middle" class="svg-title">有索引：先查目录，再取数据</text><rect x="515" y="55" width="410" height="70" rx="8" fill="#e7f6f0" stroke="#8ccdb2"/><text x="720" y="84" text-anchor="middle" class="svg-text">B+Tree 目录：找到 age=20 的范围</text><text x="720" y="108" text-anchor="middle" class="svg-note">只扫描命中范围，必要时回表取完整行</text><path d="M720 126 L720 152" stroke="#13795b" stroke-width="2" marker-end="url(#a0)"/><rect x="85" y="165" width="310" height="70" rx="8" fill="#f7fbfd" stroke="#aec1cf"/><text x="240" y="194" text-anchor="middle" class="svg-title">数据表</text><text x="240" y="217" text-anchor="middle" class="svg-note">id | name | age | city | …</text><rect x="565" y="165" width="310" height="70" rx="8" fill="#eaf3ff" stroke="#83afe6"/><text x="720" y="194" text-anchor="middle" class="svg-title">索引</text><text x="720" y="217" text-anchor="middle" class="svg-note">age 有序 → 主键值 → 数据行</text><text x="480" y="278" text-anchor="middle" class="svg-note">索引减少扫描，但会占空间并增加 INSERT / UPDATE / DELETE 成本</text></svg><figcaption>图 1：全表扫描与索引查找的直观区别</figcaption></figure>
+<h3>0.1 第一个索引例子</h3>
+<pre><button class="copy" type="button">复制</button><code>CREATE TABLE user (id BIGINT PRIMARY KEY, name VARCHAR(50), age INT, city VARCHAR(30)) ENGINE=InnoDB;
+CREATE INDEX idx_user_age ON user(age);
+SELECT id, name FROM user WHERE age = 20;</code></pre>
+<p>这里的 <code>idx_user_age</code> 不是数据的另一份完整副本，而是一棵更适合查找的有序结构。它找到记录后，可能还要按主键回到数据页取 <code>name</code>，这一步叫<strong>回表</strong>。</p>
+<h3>0.2 什么时候值得建索引</h3>
+<div class="grid grid-2"><div class="card good"><h4>通常值得考虑</h4><p>高频查询、过滤后只剩少量行、经常作为 JOIN 连接条件、需要按固定顺序排序、主键 / 唯一约束。</p></div><div class="card warn"><h4>需要谨慎</h4><p>只有少量取值的列（如性别）、结果几乎覆盖全表、写入极多的表、字段很长、查询条件变化很大。</p></div></div>
+<h3>0.3 三个必须先记住的词</h3>
+<table><thead><tr><th>词</th><th>小白版解释</th><th>后面会在哪里遇到</th></tr></thead><tbody><tr><td>选择性</td><td>一个条件能排除多少数据；越能筛掉数据，索引越可能有价值。</td><td>索引设计、优化器成本</td></tr><tr><td>回表</td><td>二级索引找到主键后，再去主键索引读取整行。</td><td>覆盖索引、慢查询</td></tr><tr><td>执行计划</td><td>数据库打算怎么访问表、用哪个索引、扫描多少行。</td><td><code>EXPLAIN</code>、线上排障</td></tr></tbody></table>
+</section>
+
+<section id="map">
+<h2>1. 学习地图：从索引走到完整优化</h2>
+<p class="lead">数据库优化的目标不是"所有 SQL 都走索引"，而是在正确性、延迟、吞吐、资源和可维护性之间取得平衡。</p>
+<div class="kpi"><div><b>延迟</b><span>P95 / P99、锁等待、I/O</span></div><div><b>吞吐</b><span>QPS、TPS、并发连接</span></div><div><b>资源</b><span>CPU、内存、磁盘、网络</span></div><div><b>稳定性</b><span>慢查询、死锁、故障恢复</span></div></div>
+<div class="grid grid-3"><div class="card"><h4>基础层</h4><p>SQL 语义、数据类型、B+Tree、页、聚簇索引、Buffer Pool、事务日志。</p></div><div class="card"><h4>诊断层</h4><p>慢查询日志、<code>EXPLAIN</code>、Performance Schema、锁与等待。</p></div><div class="card"><h4>架构层</h4><p>读写分离、分库分表、缓存、连接池、复制、备份恢复、容量规划。</p></div></div>
+</section>
+
+<section id="mental">
+<h2>2. 优化总框架：先测量，再改变</h2>
+<p>面试中最稳健的回答路径是：<strong>定义指标 → 找到证据 → 识别瓶颈 → 最小改动 → 回归验证</strong>。</p>
+<figure class="diagram"><svg viewBox="0 0 960 250" role="img" aria-label="优化闭环"><defs><marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#1368ce"/></marker></defs><rect x="20" y="90" width="150" height="65" rx="8" fill="#eaf3ff" stroke="#83afe6"/><text x="95" y="118" text-anchor="middle" class="svg-title">1 定义问题</text><text x="95" y="141" text-anchor="middle" class="svg-note">P95、QPS、错误率</text><rect x="210" y="90" width="150" height="65" rx="8" fill="#e7f6f0" stroke="#8ccdb2"/><text x="285" y="118" text-anchor="middle" class="svg-title">2 收集证据</text><text x="285" y="141" text-anchor="middle" class="svg-note">慢日志、EXPLAIN、锁</text><rect x="400" y="90" width="150" height="65" rx="8" fill="#fff5dc" stroke="#ddbd65"/><text x="475" y="118" text-anchor="middle" class="svg-title">3 定位瓶颈</text><text x="475" y="141" text-anchor="middle" class="svg-note">扫描、回表、排序、等待</text><rect x="590" y="90" width="150" height="65" rx="8" fill="#ffeded" stroke="#e6a09b"/><text x="665" y="118" text-anchor="middle" class="svg-title">4 最小改动</text><text x="665" y="141" text-anchor="middle" class="svg-note">SQL、索引、参数、架构</text><rect x="780" y="90" width="150" height="65" rx="8" fill="#eaf3ff" stroke="#83afe6"/><text x="855" y="118" text-anchor="middle" class="svg-title">5 回归验证</text><text x="855" y="141" text-anchor="middle" class="svg-note">计划、耗时、资源、风险</text><path d="M170 122 L205 122 M360 122 L395 122 M550 122 L585 122 M740 122 L775 122" stroke="#1368ce" stroke-width="2" marker-end="url(#a2)"/><path d="M855 165 C855 225 95 225 95 165" fill="none" stroke="#7c9bb2" stroke-dasharray="6 5" marker-end="url(#a2)"/><text x="475" y="215" text-anchor="middle" class="svg-note">优化是闭环，不是一次性"加索引"</text></svg><figcaption>图 2：性能优化的证据闭环</figcaption></figure>
+</section>
+
+<section id="innodb">
+<h2>3. InnoDB 原理：理解成本从哪里来</h2>
+<h3>3.1 MySQL 一条查询的大致路径</h3>
+<figure class="diagram"><svg viewBox="0 0 960 300" role="img" aria-label="查询路径"><defs><marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#1368ce"/></marker></defs><rect x="24" y="30" width="150" height="58" rx="8" fill="#eaf3ff" stroke="#83afe6"/><text x="99" y="56" text-anchor="middle" class="svg-title">客户端</text><rect x="218" y="30" width="150" height="58" rx="8" fill="#e7f6f0" stroke="#8ccdb2"/><text x="293" y="56" text-anchor="middle" class="svg-title">连接层</text><rect x="412" y="30" width="150" height="58" rx="8" fill="#fff5dc" stroke="#ddbd65"/><text x="487" y="56" text-anchor="middle" class="svg-title">优化器</text><rect x="606" y="30" width="150" height="58" rx="8" fill="#ffeded" stroke="#e6a09b"/><text x="681" y="56" text-anchor="middle" class="svg-title">执行器</text><rect x="800" y="30" width="136" height="58" rx="8" fill="#eaf3ff" stroke="#83afe6"/><text x="868" y="56" text-anchor="middle" class="svg-title">InnoDB</text><path d="M174 59 L212 59 M368 59 L406 59 M562 59 L600 59 M756 59 L794 59" stroke="#1368ce" stroke-width="2" marker-end="url(#a3)"/><rect x="100" y="155" width="220" height="55" rx="8" fill="#f7fbfd" stroke="#aec1cf"/><text x="210" y="180" text-anchor="middle" class="svg-title">Buffer Pool</text><text x="210" y="200" text-anchor="middle" class="svg-note">缓存数据页 / 索引页</text><rect x="370" y="155" width="220" height="55" rx="8" fill="#f7fbfd" stroke="#aec1cf"/><text x="480" y="180" text-anchor="middle" class="svg-title">B+Tree 索引</text><text x="480" y="200" text-anchor="middle" class="svg-note">定位记录 / 扫描范围</text><rect x="640" y="155" width="220" height="55" rx="8" fill="#f7fbfd" stroke="#aec1cf"/><text x="750" y="180" text-anchor="middle" class="svg-title">事务与日志</text><text x="750" y="200" text-anchor="middle" class="svg-note">Undo / Redo / Binlog</text></svg><figcaption>图 3：SQL 从解析到存储引擎的关键环节</figcaption></figure>
+<h3>3.2 页、区、段与 Buffer Pool</h3>
+<ul><li>InnoDB 以页（Page）为磁盘与内存管理单位，常见默认页大小为 16KB。</li><li>多个页组成区（Extent），区和段（Segment）用于组织空间分配。</li><li>Buffer Pool 缓存数据页和索引页。命中缓存仍需 CPU 和锁，不等于零成本。</li><li>随机 I/O、回表、临时表、文件排序，常是性能下降的主要来源。</li></ul>
+<h3>3.3 三类日志的职责</h3>
+<table><thead><tr><th>组件</th><th>记录内容</th><th>主要目的</th><th>面试关键词</th></tr></thead><tbody><tr><td>Redo Log</td><td>物理/页级变更的重做信息</td><td>WAL、崩溃恢复</td><td>先写日志再刷数据页、循环文件</td></tr><tr><td>Undo Log</td><td>旧版本/回滚信息</td><td>事务回滚、MVCC</td><td>版本链、历史记录、长事务</td></tr><tr><td>Binlog</td><td>逻辑变更事件</td><td>主从复制、增量恢复</td><td>statement/row/mixed、点位</td></tr></tbody></table>
+
+<h3>3.4 Buffer Pool 的 LRU 改进与关键机制<span class="new-badge">图解</span></h3>
+<p>标准 LRU 有一个问题：全表扫描会把热数据页全部"冲掉"。InnoDB 对此做了改进：</p>
+<figure class="diagram"><svg viewBox="0 0 960 310" role="img" aria-label="改进型LRU"><defs><marker id="a34" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#1368ce"/></marker><marker id="a34g" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#13795b"/></marker></defs>
+<text x="480" y="20" text-anchor="middle" class="svg-title">InnoDB 改进型 LRU：年轻代 / 老年代分区</text>
+<rect x="30" y="40" width="560" height="60" rx="6" fill="#eaf3ff" stroke="#83afe6" stroke-width="2"/><text x="310" y="64" text-anchor="middle" class="svg-text">年轻代 Young（约 5/8）—— 热数据</text><text x="310" y="84" text-anchor="middle" class="svg-note">频繁访问的页驻留这里，不会被全表扫描冲掉</text>
+<rect x="590" y="40" width="340" height="60" rx="6" fill="#fff5dc" stroke="#ddbd65" stroke-width="2"/><text x="760" y="64" text-anchor="middle" class="svg-text">老年代 Old（约 3/8）</text><text x="760" y="84" text-anchor="middle" class="svg-note">新读入的页先插入这里</text>
+<text x="15" y="72" text-anchor="middle" class="svg-note" transform="rotate(-90 15 72)">Head</text>
+<text x="945" y="72" text-anchor="middle" class="svg-note" transform="rotate(90 945 72)">Tail</text>
+<path d="M588 70 L595 70" stroke="#5c6975" stroke-width="1.5"/>
+<path d="M40 105 L40 135" stroke="#1368ce" stroke-width="2" marker-end="url(#a34)"/>
+<text x="60" y="128" class="svg-note">① 新页读入 → 插入老年代头部</text>
+<path d="M760 105 Q760 145 310 145 L310 100" fill="none" stroke="#13795b" stroke-width="2" marker-end="url(#a34g)"/>
+<text x="530" y="140" text-anchor="middle" class="svg-note">② 老年代中的页在 innodb_old_blocks_time（默认1秒）后再次被访问 → 晋升到年轻代</text>
+<rect x="30" y="175" width="300" height="55" rx="6" fill="#e7f6f0" stroke="#8ccdb2"/><text x="180" y="198" text-anchor="middle" class="svg-title">全表扫描的页</text><text x="180" y="218" text-anchor="middle" class="svg-note">进入老年代 → 1秒内不再被访问 → 被淘汰</text>
+<rect x="630" y="175" width="300" height="55" rx="6" fill="#ffeded" stroke="#e6a09b"/><text x="780" y="198" text-anchor="middle" class="svg-title">热点查询的页</text><text x="780" y="218" text-anchor="middle" class="svg-note">进入老年代 → 1秒后再次被访问 → 晋升年轻代</text>
+<path d="M180 232 L180 255" stroke="#b23b35" stroke-width="2" marker-end="url(#a34)"/><text x="180" y="278" text-anchor="middle" class="svg-note">老年代尾部淘汰</text>
+<path d="M780 232 L780 255" stroke="#13795b" stroke-width="2" marker-end="url(#a34)"/><text x="780" y="278" text-anchor="middle" class="svg-note">留在年轻代</text>
+</svg><figcaption>图 4：Buffer Pool 改进型 LRU——新页先进老年代，存活后才晋升，全表扫描不冲刷热数据</figcaption></figure>
+<table><thead><tr><th>机制</th><th>做什么</th><th>面试关键词</th></tr></thead><tbody>
+<tr><td>改进型 LRU（年轻代 / 老年代）</td><td>LRU 链表分为新区（young，约 5/8）和老区（old，约 3/8）。新读入的页先插入老区头部，只有在 <code>innodb_old_blocks_time</code>（默认 1 秒）后再次被访问才"晋升"到新区。全表扫描的一次性页停留在老区后被淘汰，保护了热数据。</td><td>young/old、old_blocks_time、全表扫描不冲刷</td></tr>
+<tr><td>Change Buffer</td><td>对<strong>非唯一二级索引</strong>页的修改，如果目标页不在 Buffer Pool 中，先把变更缓存起来，等下次读到该页时再 merge。大幅减少随机读 I/O。</td><td>仅限非唯一索引、减少随机读、后台 merge</td></tr>
+<tr><td>Doublewrite Buffer（双写缓冲）</td><td>写数据页到表空间文件前，先连续写入双写缓冲区。如果写表空间时发生页断裂，可以从双写缓冲恢复完整页。</td><td>页断裂、doublewrite、防半页写入</td></tr>
+<tr><td>自适应哈希索引（AHI）</td><td>InnoDB 自动对频繁以等值条件访问的索引页建立内存哈希索引，将 B+Tree 查找的 O(高度) 变为 O(1)。</td><td>自动建立、O(1) 查找、热点加速</td></tr>
+</tbody></table>
+<div class="card warn"><strong>面试加分点：</strong>当被问到"为什么全表扫描不会冲掉 Buffer Pool 的热数据？"时，回答 <code>innodb_old_blocks_time</code> 机制和 young/old 分区是最有力的证据。</div>
+
+<h3>3.5 两阶段提交：redo log 与 binlog 如何保证一致</h3>
+<figure class="diagram"><svg viewBox="0 0 960 200" role="img" aria-label="两阶段提交"><defs><marker id="a35" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#1368ce"/></marker></defs><rect x="40" y="20" width="200" height="55" rx="8" fill="#eaf3ff" stroke="#83afe6"/><text x="140" y="42" text-anchor="middle" class="svg-title">1. 写 redo log</text><text x="140" y="62" text-anchor="middle" class="svg-note">prepare 状态</text><rect x="380" y="20" width="200" height="55" rx="8" fill="#e7f6f0" stroke="#8ccdb2"/><text x="480" y="42" text-anchor="middle" class="svg-title">2. 写 binlog</text><text x="480" y="62" text-anchor="middle" class="svg-note">记录逻辑变更事件</text><rect x="720" y="20" width="200" height="55" rx="8" fill="#fff5dc" stroke="#ddbd65"/><text x="820" y="42" text-anchor="middle" class="svg-title">3. commit redo</text><text x="820" y="62" text-anchor="middle" class="svg-note">事务正式提交</text><path d="M240 47 L375 47 M580 47 L715 47" stroke="#1368ce" stroke-width="2" marker-end="url(#a35)"/><rect x="40" y="100" width="880" height="40" rx="8" fill="#ffeded" stroke="#e6a09b"/><text x="480" y="126" text-anchor="middle" class="svg-note">崩溃恢复：redo 有 commit → 安全提交 / 只有 prepare → 检查 binlog 是否完整</text><rect x="40" y="150" width="430" height="30" rx="6" fill="#f7fbfd" stroke="#aec1cf"/><text x="255" y="170" text-anchor="middle" class="svg-note">binlog 完整 → 提交（已可能被从库消费）</text><rect x="490" y="150" width="430" height="30" rx="6" fill="#f7fbfd" stroke="#aec1cf"/><text x="705" y="170" text-anchor="middle" class="svg-note">binlog 不完整 → 回滚（没有对外传播）</text></svg><figcaption>图 5：两阶段提交保证 redo log 与 binlog 的一致性</figcaption></figure>
+<ul><li><strong>为什么要两阶段？</strong>如果先写 redo 后崩溃会导致主库已提交、从库拿不到 binlog；如果先写 binlog 后崩溃会导致从库多了一条主库没有的数据。两阶段提交让崩溃恢复时有据可依。</li><li><strong>面试一句话：</strong>"MySQL 用两阶段提交协调 redo log 和 binlog，保证崩溃恢复后两层日志状态一致，主从数据不丢也不多。"</li></ul>
+
+<h3>3.6 binlog 三种格式：记录"写了什么"的三种方式</h3>
+<table><thead><tr><th>格式</th><th>记录什么</th><th>优点</th><th>缺点</th><th>小白比喻</th></tr></thead><tbody>
+<tr><td><strong>Statement</strong></td><td>原始 SQL 语句原文</td><td>日志体积小</td><td>含不确定函数（<code>NOW()</code>、<code>UUID()</code>）时主从结果可能不同</td><td>像"菜谱"：只记做法</td></tr>
+<tr><td><strong>Row</strong></td><td>每行数据变更前后镜像</td><td>精确，主从一致</td><td>日志体积大</td><td>像"成品照片"：精确但占空间</td></tr>
+<tr><td><strong>Mixed</strong></td><td>普通语句用 statement，不确定的用 row</td><td>兼顾体积和安全</td><td>规则不够透明</td><td>混合模式</td></tr>
+</tbody></table>
+<div class="card good"><strong>面试核心回答：</strong>生产推荐 <code>row</code> 格式。5.7 默认通常为 <code>statement</code>，但主流公司生产改为 <code>row</code>。CDC 工具（Canal、Debezium）依赖 row 格式解析行级变更。</div>
+
+<h3>3.7 redo log 刷盘策略：性能与可靠性的天平</h3>
+<p>redo log 写入分两步：① 先写到内存 Log Buffer → ② 再刷到磁盘文件。<code>innodb_flush_log_at_trx_commit</code> 控制第 ② 步时机。</p>
+<table><thead><tr><th>值</th><th>提交时做什么</th><th>崩溃丢数据风险</th><th>性能</th></tr></thead><tbody>
+<tr><td><code>0</code></td><td>提交时不触发刷盘，后台每秒刷一次</td><td>崩溃可能丢 1 秒</td><td>最高</td></tr>
+<tr><td><code>1</code>（默认）</td><td>每次提交都同步刷到磁盘</td><td>不丢（最安全）</td><td>最低</td></tr>
+<tr><td><code>2</code></td><td>每次提交只写到 OS Page Cache，后台每秒刷盘</td><td>MySQL 崩溃不丢；OS 崩溃丢 1 秒</td><td>较高</td></tr>
+</tbody></table>
+<div class="card warn"><strong>"双 1"配置：</strong><code>innodb_flush_log_at_trx_commit=1</code> + <code>sync_binlog=1</code> 是生产最安全组合。性能极高场景可考虑 <code>2 + 0</code>，但要接受 OS 崩溃丢少量数据的风险。</div>
+</section>
+
+<section id="sql">
+<h2>4. SQL 优化：让条件可定位、结果少搬运</h2>
+<h3>4.1 SARGable（可搜索参数）</h3>
+<div class="grid grid-2"><div class="card bad"><h4>不利写法</h4><pre><code>WHERE YEAR(created_at) = 2025
+WHERE amount + 1 = 100
+WHERE name LIKE '%tom%'
+WHERE phone = 13800138000 -- phone 是 VARCHAR</code></pre></div><div class="card good"><h4>优先改写</h4><pre><code>WHERE created_at &gt;= '2025-01-01'
+  AND created_at &lt;  '2026-01-01'
+WHERE amount = 99
+WHERE name LIKE 'tom%'
+WHERE phone = '13800138000'</code></pre></div></div>
+<h3>4.2 查询改写清单</h3>
+<table><thead><tr><th>问题</th><th>风险</th><th>优先方案</th></tr></thead><tbody><tr><td><code>SELECT *</code></td><td>搬运无用列、无法覆盖</td><td>只取需要的列</td></tr><tr><td>深分页 <code>LIMIT 100000,20</code></td><td>先扫描并丢弃大量行</td><td>Keyset 分页：<code>WHERE id &gt; ? LIMIT 20</code></td></tr><tr><td>跨表循环查询</td><td>N+1 查询</td><td>批量查询、JOIN、预加载</td></tr><tr><td>隐式转换</td><td>索引列被转换</td><td>参数类型与列类型一致</td></tr><tr><td><code>OR</code> 跨不同列</td><td>index merge 或全表</td><td><code>IN</code>、<code>UNION ALL</code></td></tr></tbody></table>
+<h3>4.3 JOIN 优化</h3>
+<ul><li>驱动表通常应是过滤后行数更少的一侧。</li><li>被驱动表的连接列需要索引。</li><li>连接列类型、字符集、长度尽量一致。</li></ul>
+<h3>4.4 ORDER BY / GROUP BY</h3>
+<p>排序是否能利用索引取决于索引列顺序、等值前缀、排序方向。看到 <code>Using filesort</code> 不等于一定慢，关键是排序数据量。</p>
+<h3>4.5 COUNT、NULL 与分页</h3>
+<ul><li><code>COUNT(*)</code> 统计行数；<code>COUNT(col)</code> 不统计 NULL。</li><li>InnoDB 不保存全表精确行数，<code>COUNT(*)</code> 仍可能扫描大量记录。</li><li>游标分页需要稳定且唯一的排序键。</li></ul>
+
+<h3>4.6 COUNT(*) vs COUNT(1) vs COUNT(列)<span class="new-badge">面试必考</span></h3>
+<table><thead><tr><th>写法</th><th>语义</th><th>统计 NULL</th><th>InnoDB 执行方式</th></tr></thead><tbody>
+<tr><td><code>COUNT(*)</code></td><td>统计行数</td><td>统计所有行</td><td>优化器选择最小的索引扫描</td></tr>
+<tr><td><code>COUNT(1)</code></td><td>统计行数</td><td>统计所有行</td><td>与 <code>COUNT(*)</code> 完全相同</td></tr>
+<tr><td><code>COUNT(列名)</code></td><td>统计该列非 NULL 的行数</td><td>不统计 NULL</td><td>需要读取列值判断</td></tr>
+</tbody></table>
+<div class="card good"><strong>面试正确回答：</strong><code>COUNT(*)</code> 和 <code>COUNT(1)</code> 在优化器层面完全等价，性能没有区别。区别只在 <code>COUNT(列)</code>：语义不同所以行为不同。</div>
+
+<h3>4.7 大表 DDL 与 Online DDL</h3>
+<table><thead><tr><th>操作</th><th>5.7 默认行为</th><th>注意</th></tr></thead><tbody>
+<tr><td>添加二级索引</td><td>Online DDL，允许读写</td><td>超大表考虑 pt-osc 或 gh-ost</td></tr>
+<tr><td>修改列类型</td><td>常需要 COPY（锁表）</td><td>低峰期操作</td></tr>
+</tbody></table>
+<p><strong>面试一句话：</strong>"大表 DDL 先评估是 INPLACE 还是 COPY，超大表用 pt-osc 或 gh-ost 做在线变更。"</p>
+
+<h3>4.8 子查询优化：IN vs EXISTS vs JOIN<span class="new-badge">补充</span></h3>
+<p class="lead">面试常问"IN 和 EXISTS 哪个快"——答案取决于<strong>谁做驱动表</strong>。</p>
+<table><thead><tr><th>写法</th><th>小白比喻</th></tr></thead><tbody>
+<tr><td><code>WHERE id IN (SELECT a_id FROM B)</code></td><td>先列出 B 所有 a_id 名单，再拿 A 每行去名单里查</td></tr>
+<tr><td><code>WHERE EXISTS (SELECT 1 FROM B WHERE B.a_id = A.id)</code></td><td>拿 A 每行去问 B："这个 id 你有吗？"</td></tr>
+<tr><td><code>JOIN B ON A.id = B.a_id</code></td><td>把两张表按 id 对上号，直接拼结果</td></tr>
+</tbody></table>
+<div class="card good"><strong>核心规律：</strong>驱动表越小性能越好。5.7 优化器会自动做半连接改写（semi-join）。最佳实践：三种写法都 EXPLAIN 跑一遍。</div>
+<div class="card bad"><strong>NOT IN 的 NULL 陷阱：</strong><code>WHERE id NOT IN (1, 2, NULL)</code> 会返回空集。优先用 <code>NOT EXISTS</code>。</div>
+
+<h3>4.9 批量写入优化：别一条一条插<span class="new-badge">补充</span></h3>
+<table><thead><tr><th>方式</th><th>性能</th><th>适用场景</th></tr></thead><tbody>
+<tr><td>单条循环 INSERT</td><td>最差（N 次往返）</td><td>几乎不用</td></tr>
+<tr><td>多值 INSERT</td><td>好（1 次往返）</td><td>几百到几千行</td></tr>
+<tr><td>JDBC batch + <code>rewriteBatchedStatements=true</code></td><td>好（驱动合并多值）</td><td>MyBatis batch、JDBC</td></tr>
+<tr><td>LOAD DATA INFILE</td><td>最快（绕过 SQL 解析）</td><td>大批量初始化、迁移</td></tr>
+</tbody></table>
+<div class="card warn"><strong>batch size：</strong>通常 500-1000 行一批。冲突用 <code>INSERT ... ON DUPLICATE KEY UPDATE</code> 优于 <code>REPLACE INTO</code>（后者先删后插会跳自增 ID）。</div>
+</section>
+
+<section id="index">
+<h2>5. 索引体系：从 B+Tree 到联合索引</h2>
+<figure class="diagram"><svg viewBox="0 0 960 320" role="img" aria-label="B加树结构"><defs><marker id="a5" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#13795b"/></marker></defs><text x="480" y="16" text-anchor="middle" class="svg-note">根节点</text><rect x="400" y="22" width="160" height="48" rx="8" fill="#eaf3ff" stroke="#83afe6"/><text x="480" y="52" text-anchor="middle" class="svg-text">20</text><path d="M440 70 Q310 92 180 113" fill="none" stroke="#1368ce" stroke-width="1.5"/><path d="M520 70 Q650 92 780 113" fill="none" stroke="#1368ce" stroke-width="1.5"/><text x="180" y="107" text-anchor="middle" class="svg-note">内部节点</text><rect x="100" y="113" width="160" height="48" rx="8" fill="#eaf3ff" stroke="#83afe6"/><text x="180" y="143" text-anchor="middle" class="svg-text">10</text><text x="780" y="107" text-anchor="middle" class="svg-note">内部节点</text><rect x="700" y="113" width="160" height="48" rx="8" fill="#eaf3ff" stroke="#83afe6"/><text x="780" y="143" text-anchor="middle" class="svg-text">30</text><path d="M140 161 Q110 185 85 208" fill="none" stroke="#1368ce" stroke-width="1.5"/><path d="M220 161 Q250 185 265 208" fill="none" stroke="#1368ce" stroke-width="1.5"/><path d="M740 161 Q710 185 665 208" fill="none" stroke="#1368ce" stroke-width="1.5"/><path d="M820 161 Q840 185 845 208" fill="none" stroke="#1368ce" stroke-width="1.5"/><text x="480" y="202" text-anchor="middle" class="svg-note">叶子节点（存完整数据行 + 双向链表顺序相连）</text><rect x="20" y="208" width="130" height="48" rx="8" fill="#e7f6f0" stroke="#8ccdb2"/><text x="85" y="238" text-anchor="middle" class="svg-text">3, 5, 8</text><rect x="200" y="208" width="130" height="48" rx="8" fill="#e7f6f0" stroke="#8ccdb2"/><text x="265" y="238" text-anchor="middle" class="svg-text">10, 15, 18</text><rect x="600" y="208" width="130" height="48" rx="8" fill="#e7f6f0" stroke="#8ccdb2"/><text x="665" y="238" text-anchor="middle" class="svg-text">20, 25, 28</text><rect x="780" y="208" width="130" height="48" rx="8" fill="#e7f6f0" stroke="#8ccdb2"/><text x="845" y="238" text-anchor="middle" class="svg-text">30, 35, 40</text><path d="M150 232 L195 232" stroke="#13795b" stroke-width="2" marker-end="url(#a5)"/><path d="M330 232 L595 232" stroke="#13795b" stroke-width="2" marker-end="url(#a5)"/><path d="M730 232 L775 232" stroke="#13795b" stroke-width="2" marker-end="url(#a5)"/><text x="480" y="280" text-anchor="middle" class="svg-note">叶子层通过双向链表顺序相连 → 天然支持范围查询和 ORDER BY</text><text x="480" y="302" text-anchor="middle" class="svg-note">通常 3-4 层即可存千万级行数据，一次查询只需 3-4 次磁盘 I/O</text></svg><figcaption>图 6：B+Tree 的三层结构——内部节点只存键值用于路由，叶子节点存数据并通过链表相连</figcaption></figure>
+<p class="lead">理解 B+Tree 的关键是三件事：<strong>内部节点只存键值不存数据</strong>（树很矮）；<strong>所有数据都在叶子节点</strong>（查找长度稳定）；<strong>叶子节点通过链表顺序相连</strong>（范围查询高效）。面试时如果能在白板上画出这棵树，基本通过。</p>
+
+<h3>5.1 最左匹配不是"只匹配第一个字段"</h3>
+<p>假设索引 <code>idx_abc(a,b,c)</code>，B+Tree 的排序层次是先 a、再 b、再 c。</p>
+<figure class="diagram"><svg viewBox="0 0 960 290" role="img" aria-label="最左匹配"><defs><marker id="a51" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#13795b"/></marker></defs>
+<text x="480" y="20" text-anchor="middle" class="svg-title">联合索引 idx(a, b, c) 的排序层次</text>
+<rect x="60" y="35" width="200" height="50" rx="8" fill="#eaf3ff" stroke="#83afe6" stroke-width="2"/><text x="160" y="58" text-anchor="middle" class="svg-text">第一层：按 a 排序</text><text x="160" y="76" text-anchor="middle" class="svg-note">a 是最左列，必须先定位</text>
+<path d="M260 60 L300 60" stroke="#13795b" stroke-width="2" marker-end="url(#a51)"/>
+<rect x="300" y="35" width="200" height="50" rx="8" fill="#e7f6f0" stroke="#8ccdb2" stroke-width="2"/><text x="400" y="58" text-anchor="middle" class="svg-text">第二层：按 b 排序</text><text x="400" y="76" text-anchor="middle" class="svg-note">前提：a 的值已确定</text>
+<path d="M500 60 L540 60" stroke="#13795b" stroke-width="2" marker-end="url(#a51)"/>
+<rect x="540" y="35" width="200" height="50" rx="8" fill="#fff5dc" stroke="#ddbd65" stroke-width="2"/><text x="640" y="58" text-anchor="middle" class="svg-text">第三层：按 c 排序</text><text x="640" y="76" text-anchor="middle" class="svg-note">前提：b 的值已确定</text>
+<text x="480" y="115" text-anchor="middle" class="svg-title">不同 WHERE 条件能利用到哪一层？</text>
+<rect x="20" y="130" width="440" height="35" rx="6" fill="#e7f6f0" stroke="#8ccdb2"/><text x="45" y="153" class="svg-text">✓ a=1 AND b=2 AND c=3</text><text x="260" y="153" class="svg-note">→ 三层都用，最精确</text>
+<rect x="480" y="130" width="440" height="35" rx="6" fill="#e7f6f0" stroke="#8ccdb2"/><text x="505" y="153" class="svg-text">✓ a=1 AND b=2</text><text x="690" y="153" class="svg-note">→ a,b 定位，c 可 ICP 过滤</text>
+<rect x="20" y="170" width="440" height="35" rx="6" fill="#fff5dc" stroke="#ddbd65"/><text x="45" y="193" class="svg-text">△ a=1 AND c=3</text><text x="260" y="193" class="svg-note">→ 只能 a 定位，c 可 ICP</text>
+<rect x="480" y="170" width="440" height="35" rx="6" fill="#fff5dc" stroke="#ddbd65"/><text x="505" y="193" class="svg-text">△ a&gt;1 AND b=2 AND c=3</text><text x="710" y="193" class="svg-note">→ a,b 范围后 c 不断缩小</text>
+<rect x="20" y="210" width="440" height="35" rx="6" fill="#ffeded" stroke="#e6a09b"/><text x="45" y="233" class="svg-text">✗ b=2 AND c=3</text><text x="260" y="233" class="svg-note">→ 缺最左列 a，无法定位</text>
+<rect x="480" y="210" width="440" height="35" rx="6" fill="#ffeded" stroke="#e6a09b"/><text x="505" y="233" class="svg-text">✗ c=3</text><text x="690" y="233" class="svg-note">→ 缺 a 和 b，无法定位</text>
+<text x="480" y="270" text-anchor="middle" class="svg-note">✓ = 可利用索引定位  △ = 部分利用  ✗ = 无法利用索引定位</text>
+</svg><figcaption>图 7：最左匹配——联合索引按列顺序分层排序，缺少最左列时无法定位</figcaption></figure>
+<table><thead><tr><th>条件</th><th>通常可利用</th><th>说明</th></tr></thead><tbody><tr><td><code>a=1 AND b=2 AND c=3</code></td><td>a,b,c</td><td>完整等值定位</td></tr><tr><td><code>a=1 AND c=3</code></td><td>a</td><td>c 可能通过 ICP 过滤，不能用于定位</td></tr><tr><td><code>b=2 AND c=3</code></td><td>通常不能</td><td>缺少最左列</td></tr><tr><td><code>a=1 AND b&gt;2 AND c=3</code></td><td>a,b 范围</td><td>c 可能用于 ICP，通常不再缩小有序范围</td></tr></tbody></table>
+
+<h3>5.2 联合索引设计方法</h3>
+<ol><li>收集真实高频 SQL。</li><li>高频等值过滤列放前面，再放范围列。</li><li>同时考虑 <code>ORDER BY</code>、<code>GROUP BY</code>、JOIN 和覆盖列。</li><li>检查索引长度、写入放大和重复索引。</li><li>创建后用代表性数据回归。</li></ol>
+<pre><button class="copy" type="button">复制</button><code>CREATE INDEX idx_orders_user_status_time ON orders(user_id, status, created_at);</code></pre>
+<h3>5.3 常见索引类型与适用场景</h3>
+<table><thead><tr><th>类型</th><th>适用 / 特性</th><th>注意点</th></tr></thead><tbody><tr><td>主键</td><td>唯一、聚簇索引、行定位</td><td>尽量短、稳定、递增</td></tr><tr><td>普通 B+Tree</td><td>等值、范围、排序</td><td>遵循最左匹配</td></tr><tr><td>唯一索引</td><td>约束 + 查询</td><td>NULL 语义、写入校验</td></tr><tr><td>前缀索引</td><td>长字符串节省空间</td><td>不能完整覆盖</td></tr><tr><td>生成列 + 普通索引</td><td>间接支持表达式查询</td><td>5.7 可用</td></tr></tbody></table>
+
+<h3>5.4 "索引失效"速记的严谨版</h3>
+<div class="grid grid-2"><div class="card warn"><h4>容易无法充分利用</h4><p><code>LIKE '%x'</code>、对列做函数或表达式、缺少联合索引最左列、类型隐式转换、低选择性、范围后继续期待后列缩小范围。</p></div><div class="card good"><h4>不要绝对化</h4><p><code>OR</code> 可能使用 index merge；<code>!=</code>、<code>IS NULL</code> 也可能部分参与；是否采用索引由优化器按成本决定。</p></div></div>
+
+<h3>5.5 唯一索引 vs 普通索引<span class="new-badge">面试高频</span></h3>
+<table><thead><tr><th>维度</th><th>唯一索引</th><th>普通索引</th></tr></thead><tbody>
+<tr><td>查找</td><td>找到第一条即返回</td><td>找到后还要查下一条确认</td></tr>
+<tr><td>写入（页在内存）</td><td>先读页判断唯一性</td><td>不需要判断，直接写入</td></tr>
+<tr><td>写入（页不在内存）</td><td>必须立即读页校验</td><td>可利用 Change Buffer 延迟合并</td></tr>
+<tr><td>Change Buffer</td><td><strong>不支持</strong></td><td><strong>支持</strong></td></tr>
+</tbody></table>
+<div class="card good"><strong>核心：</strong>查找差异极小。真正影响在写入：普通索引可用 Change Buffer，唯一索引必须先读页校验。高并发写入且业务层能保证唯一性时优先选普通索引。</div>
+
+<h3>5.6 索引下推 ICP（Index Condition Pushdown）</h3>
+<p>ICP 是 MySQL 5.6 引入的优化，<strong>5.7 默认开启</strong>。把 WHERE 条件中能用索引列的部分<strong>下推到存储引擎层</strong>过滤，减少回表次数。</p>
+<figure class="diagram"><svg viewBox="0 0 960 200" role="img" aria-label="ICP原理"><defs><marker id="a56" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#b23b35"/></marker><marker id="a56g" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#13795b"/></marker></defs>
+<text x="240" y="20" text-anchor="middle" class="svg-title">无 ICP</text>
+<rect x="40" y="35" width="400" height="35" rx="6" fill="#ffeded" stroke="#e6a09b"/><text x="240" y="58" text-anchor="middle" class="svg-text">索引层：取所有 name LIKE '张%' 的记录</text>
+<rect x="40" y="75" width="400" height="35" rx="6" fill="#ffeded" stroke="#e6a09b"/><text x="240" y="98" text-anchor="middle" class="svg-text">全部回表 → Server 层再过滤 age &gt; 18</text>
+<text x="240" y="130" text-anchor="middle" class="svg-note">回表 1000 次，大量无效 I/O</text>
+<text x="720" y="20" text-anchor="middle" class="svg-title">有 ICP</text>
+<rect x="520" y="35" width="400" height="35" rx="6" fill="#e7f6f0" stroke="#8ccdb2"/><text x="720" y="58" text-anchor="middle" class="svg-text">索引层：取 name LIKE '张%' 的记录</text>
+<rect x="520" y="75" width="400" height="35" rx="6" fill="#e7f6f0" stroke="#8ccdb2"/><text x="720" y="98" text-anchor="middle" class="svg-text">索引层直接过滤 age &gt; 18（ICP 下推）</text>
+<text x="720" y="130" text-anchor="middle" class="svg-note">仅回表 50 次，大幅减少 I/O</text>
+<text x="480" y="170" text-anchor="middle" class="svg-note">EXPLAIN 中 Extra 出现 "Using index condition" 表示 ICP 生效</text>
+</svg><figcaption>图 8：ICP 减少回表次数的原理</figcaption></figure>
+</section>
+
+<section id="explain">
+<h2>6. EXPLAIN：读懂执行计划</h2>
+<h3>6.1 关键字段</h3>
+<table><thead><tr><th>字段</th><th>你要问的问题</th><th>面试回答要点</th></tr></thead><tbody><tr><td><code>type</code></td><td>怎么访问？</td><td>const、eq_ref、ref、range 通常优于 index、ALL</td></tr><tr><td><code>key</code></td><td>实际用了哪个？</td><td>NULL 可能是无合适索引或全表更便宜</td></tr><tr><td><code>key_len</code></td><td>用了联合索引多少？</td><td>通过字节数推断使用到哪一列</td></tr><tr><td><code>rows</code></td><td>预计扫描多少行？</td><td>估算值；和实际 rows examined 对照</td></tr><tr><td><code>Extra</code></td><th>还有什么额外工作？</td><td>Using index、Using index condition、Using filesort、Using temporary</td></tr></tbody></table>
+<h3>6.2 一个可复用的检查顺序</h3>
+<ol><li>先看是否扫描了错误的大表，join 顺序是否合理。</li><li>再看 <code>type</code>、<code>key</code>、<code>key_len</code> 和 <code>rows</code>。</li><li>定位是否回表过多、临时表、排序、深分页。</li><li>对比表统计信息与真实数据分布，必要时 <code>ANALYZE TABLE</code>。</li></ol>
+<h3>6.3 Extra 列高频关键词速查</h3>
+<table><thead><tr><th>Extra 值</th><th>含义</th><th>好不好</th></tr></thead><tbody>
+<tr><td><code>Using index</code></td><td>覆盖索引命中，不需要回表</td><td class="good">好</td></tr>
+<tr><td><code>Using index condition</code></td><td>ICP 生效，索引层过滤后回表</td><td class="good">较好</td></tr>
+<tr><td><code>Using where</code></td><td>Server 层做 WHERE 过滤</td><td>中性</td></tr>
+<tr><td><code>Using filesort</code></td><td>需要额外排序</td><td class="warn">关注数据量</td></tr>
+<tr><td><code>Using temporary</code></td><td>使用了临时表</td><td class="warn">关注大小</td></tr>
+<tr><td><code>Using join buffer</code></td><td>被驱动表无可用索引</td><td class="bad">通常需加索引</td></tr>
+</tbody></table>
+</section>
+
+<section id="txn">
+<h2>7. 事务、MVCC 与锁</h2>
+<h3>7.1 ACID 与隔离级别</h3>
+<table><thead><tr><th>隔离级别</th><th>可能问题</th><th>InnoDB 实现</th></tr></thead><tbody><tr><td>READ UNCOMMITTED</td><td>脏读、不可重复读、幻读</td><td>很少用于严肃业务</td></tr><tr><td>READ COMMITTED</td><td>不可重复读、幻读</td><td>每次一致性读可能创建新视图</td></tr><tr><td>REPEATABLE READ（默认）</td><td>标准语义下仍需讨论幻读</td><td>MVCC + next-key lock</td></tr><tr><td>SERIALIZABLE</td><td>并发低、锁冲突多</td><td>强一致但吞吐下降</td></tr></tbody></table>
+
+<h3>7.2 MVCC 讲法与隐藏字段<span class="new-badge">图解</span></h3>
+<p>InnoDB 的一致性读通过隐藏字段、Undo 版本链和 Read View 判断某个版本是否可见。普通 <code>SELECT</code> 是快照读；<code>SELECT ... FOR UPDATE</code> 是当前读。</p>
+<table><thead><tr><th>隐藏字段</th><th>作用</th></tr></thead><tbody>
+<tr><td><code>DB_TRX_ID</code></td><td>记录最近修改该行的事务 ID</td></tr>
+<tr><td><code>DB_ROLL_PTR</code></td><td>回滚指针，指向 Undo Log 中的上一个版本</td></tr>
+<tr><td><code>DB_ROW_ID</code></td><td>隐藏自增行 ID（无主键时才生成）</td></tr>
+</tbody></table>
+<figure class="diagram"><svg viewBox="0 0 960 320" role="img" aria-label="MVCC版本链"><defs><marker id="a72" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#b23b35"/></marker><marker id="a72g" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#13795b"/></marker></defs>
+<text x="480" y="20" text-anchor="middle" class="svg-title">MVCC 版本链与 Read View 可见性判断</text>
+<rect x="250" y="35" width="460" height="70" rx="8" fill="#eaf3ff" stroke="#83afe6" stroke-width="2"/><text x="480" y="58" text-anchor="middle" class="svg-text">当前行：name='Bob', trx_id=300, roll_ptr ↓</text><text x="480" y="80" text-anchor="middle" class="svg-note">事务 300 正在活跃列表中 → 对当前 Read View 不可见</text>
+<path d="M480 107 L480 135" stroke="#b23b35" stroke-width="2" marker-end="url(#a72)"/>
+<rect x="250" y="140" width="460" height="70" rx="8" fill="#fff5dc" stroke="#ddbd65"/><text x="480" y="163" text-anchor="middle" class="svg-text">Undo v2：name='Alice', trx_id=200, roll_ptr ↓</text><text x="480" y="185" text-anchor="middle" class="svg-note">事务 200 也在活跃列表中 → 不可见</text>
+<path d="M480 212 L480 240" stroke="#b23b35" stroke-width="2" marker-end="url(#a72)"/>
+<rect x="250" y="245" width="460" height="60" rx="8" fill="#e7f6f0" stroke="#8ccdb2" stroke-width="2"/><text x="480" y="268" text-anchor="middle" class="svg-text">Undo v1：name='Tom', trx_id=50</text><text x="480" y="290" text-anchor="middle" class="svg-note">50 &lt; min_active=100 → 已提交 → ✓ 可见！</text>
+<rect x="740" y="35" width="200" height="100" rx="8" fill="#f7fbfd" stroke="#aec1cf"/><text x="840" y="58" text-anchor="middle" class="svg-title">Read View</text><text x="840" y="80" text-anchor="middle" class="svg-note">活跃事务列表：</text><text x="840" y="100" text-anchor="middle" class="svg-note">[100, 200, 300]</text><text x="840" y="120" text-anchor="middle" class="svg-note">min=100, max=300</text>
+<path d="M840 85 Q700 200 715 265" fill="none" stroke="#13795b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a72g)"/><text x="730" y="210" class="svg-note" transform="rotate(-30 730 210)">50 &lt; min → 可见</text>
+</svg><figcaption>图 9：MVCC 版本链——Read View 沿版本链查找，直到找到 trx_id 小于最小活跃事务的已提交版本</figcaption></figure>
+<p>每条记录通过 <code>DB_ROLL_PTR</code> 串联成<strong>版本链</strong>。Read View 在事务执行一致性读时创建，包含当前活跃事务列表，用来判断每个版本是否可见：</p>
+<table><thead><tr><th>判断规则</th><th>结论</th></tr></thead><tbody>
+<tr><td>版本的 <code>DB_TRX_ID</code> &lt; Read View 中最小活跃事务 ID</td><td>已提交 → <strong>可见</strong></td></tr>
+<tr><td>版本的 <code>DB_TRX_ID</code> &gt; Read View 中最大活跃事务 ID</td><td>Read View 创建后产生 → <strong>不可见</strong></td></tr>
+<tr><td>版本的 <code>DB_TRX_ID</code> 在活跃事务列表中</td><td>未提交 → <strong>不可见</strong>，沿版本链找更旧版本</td></tr>
+</tbody></table>
+<div class="card good"><strong>RC vs RR 的核心差异：</strong>RC 在每次 SELECT 时创建新的 Read View；RR 在事务第一次 SELECT 时创建 Read View 并复用到事务结束。这就是为什么 RR 能保证可重复读。</div>
+
+<h3>7.3 锁与死锁排查<span class="new-badge">图解</span></h3>
+<figure class="diagram"><svg viewBox="0 0 960 280" role="img" aria-label="锁类型"><defs><marker id="a73" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#1368ce"/></marker></defs>
+<text x="480" y="20" text-anchor="middle" class="svg-title">记录锁、间隙锁与临键锁的直观区别</text>
+<text x="100" y="55" text-anchor="middle" class="svg-note">记录值</text>
+<rect x="140" y="40" width="80" height="40" rx="6" fill="#eaf3ff" stroke="#83afe6"/><text x="180" y="65" text-anchor="middle" class="svg-text">10</text>
+<rect x="300" y="40" width="80" height="40" rx="6" fill="#eaf3ff" stroke="#83afe6"/><text x="340" y="65" text-anchor="middle" class="svg-text">15</text>
+<rect x="460" y="40" width="80" height="40" rx="6" fill="#eaf3ff" stroke="#83afe6"/><text x="500" y="65" text-anchor="middle" class="svg-text">20</text>
+<rect x="620" y="40" width="80" height="40" rx="6" fill="#eaf3ff" stroke="#83afe6"/><text x="660" y="65" text-anchor="middle" class="svg-text">25</text>
+<rect x="780" y="40" width="80" height="40" rx="6" fill="#eaf3ff" stroke="#83afe6"/><text x="820" y="65" text-anchor="middle" class="svg-text">30</text>
+<text x="100" y="120" text-anchor="middle" class="svg-title">记录锁</text>
+<rect x="300" y="100" width="80" height="30" rx="4" fill="#ffeded" stroke="#e6a09b"/><text x="340" y="120" text-anchor="middle" class="svg-note">锁 15</text>
+<text x="500" y="120" text-anchor="middle" class="svg-note">WHERE id = 15 → 只锁这一行</text>
+<text x="100" y="170" text-anchor="middle" class="svg-title">间隙锁</text>
+<rect x="300" y="150" width="160" height="30" rx="4" fill="#fff5dc" stroke="#ddbd65"/><text x="380" y="170" text-anchor="middle" class="svg-note">锁 (15, 20) 之间的间隙</text>
+<text x="600" y="170" text-anchor="middle" class="svg-note">WHERE id &gt; 15 AND id &lt; 20 → 锁住间隙，禁止插入</text>
+<text x="100" y="220" text-anchor="middle" class="svg-title">临键锁</text>
+<rect x="300" y="200" width="240" height="30" rx="4" fill="#e7f6f0" stroke="#8ccdb2"/><text x="420" y="220" text-anchor="middle" class="svg-note">锁 15 + (15, 20) 间隙</text>
+<text x="600" y="220" text-anchor="middle" class="svg-note">WHERE id &gt;= 15 AND id &lt; 20 → 锁记录 + 前面的间隙</text>
+<text x="480" y="265" text-anchor="middle" class="svg-note">RR 隔离级别下 InnoDB 默认使用临键锁，防止幻读</text>
+</svg><figcaption>图 10：记录锁、间隙锁与临键锁——RR 级别下 InnoDB 通过临键锁防止范围内插入</figcaption></figure>
+<ul><li>记录锁（record lock）：锁单行。</li><li>间隙锁（gap lock）：锁两个记录之间的间隙，防止插入。</li><li>临键锁（next-key lock）：记录锁 + 前面的间隙锁。RR 下默认。</li><li>死锁不等于数据库坏了，而是并发事务形成环路；InnoDB 会回滚其中一个。</li><li>排查：<code>SHOW ENGINE INNODB STATUS</code>、Performance Schema 锁表。</li><li>治理：缩短事务、固定加锁顺序、缩小更新范围、为条件建索引。</li></ul>
+</section>
+
+<section id="schema">
+<h2>8. 表结构与数据类型</h2>
+<div class="grid grid-2"><div class="card"><h4>主键设计</h4><p>优先短、稳定、唯一、有序的键。随机 UUID 会导致页分裂和缓存局部性差。</p></div><div class="card"><h4>字段类型</h4><p>能用整数不用字符串；金额用 DECIMAL；时间统一时区；避免把结构化字段全塞进大 JSON。</p></div></div>
+<h3>8.1 VARCHAR vs CHAR：定长与变长怎么选</h3>
+<table><thead><tr><th>维度</th><th>CHAR(n)</th><th>VARCHAR(n)</th></tr></thead><tbody>
+<tr><td>存储方式</td><td>固定占 n 个字符，不足补空格</td><td>实际长度 + 1~2 字节长度头</td></tr>
+<tr><td>n 的含义</td><td>字符数（不是字节数）</td><td>字符数（不是字节数）</td></tr>
+<tr><td>适用场景</td><td>长度固定：MD5、状态码</td><td>长度不固定：姓名、地址</td></tr>
+</tbody></table>
+<div class="card warn"><strong>面试易错点：</strong>CHAR(10) 和 VARCHAR(10) 里的 10 都是<strong>字符数</strong>。utf8mb4 下一个汉字最多 4 字节。</div>
+</section>
+
+<section id="optimizer">
+<h2>9. 优化器、统计信息与计划稳定性</h2>
+<h3>9.1 优化器在比较什么</h3>
+<p>MySQL 优化器会估算不同访问路径的成本：全表扫描、索引范围扫描、回表、排序、临时表、不同 join 顺序等。</p>
+<h3>9.2 为什么计划会变</h3>
+<ul><li>数据量增长、分布变化、统计信息过期。</li><li>参数不同导致选择性不同。</li><li>索引新增、删除。</li></ul>
+<pre><button class="copy" type="button">复制</button><code>ANALYZE TABLE orders;
+SHOW INDEX FROM orders;</code></pre>
+<h3>9.3 索引提示：什么时候该"指挥"优化器</h3>
+<table><thead><tr><th>写法</th><th>强度</th><th>小白比喻</th></tr></thead><tbody>
+<tr><td><code>USE INDEX(idx)</code></td><td>建议</td><td>像同事推荐："用 idx 试试？"优化器可以不听</td></tr>
+<tr><td><code>FORCE INDEX(idx)</code></td><td>强制</td><td>像上级命令："必须用 idx"</td></tr>
+<tr><td><code>IGNORE INDEX(idx)</code></td><td>排除</td><td>"别用 idx"从候选中移除</td></tr>
+</tbody></table>
+<div class="card warn"><strong>风险：</strong>数据分布变化后强制的索引可能变差。用前先 <code>ANALYZE TABLE</code> 更新统计信息。</div>
+</section>
+
+<section id="server"><h2>10. 参数与资源</h2>
+<table><thead><tr><th>方向</th><th>关注点</th><th>风险</th></tr></thead><tbody><tr><td>Buffer Pool</td><td>容量、命中率、脏页</td><td>过大导致系统内存压力</td></tr><tr><td>连接</td><td>连接数、线程、连接池</td><td>连接越多不等于吞吐越高</td></tr><tr><td>临时表 / 排序</td><td>内存阈值与落盘比例</td><td>盲目增大会放大内存风险</td></tr><tr><td>Redo / Binlog</td><td>刷盘策略、文件大小</td><td>性能、可靠性、恢复时间的取舍</td></tr></tbody></table>
+</section>
+
+<section id="arch">
+<h2>11. 架构与扩展</h2>
+<div class="grid grid-3"><div class="card"><h4>读写分离</h4><p>降低主库读压力，但要处理复制延迟、读己之写、故障切换。</p></div><div class="card"><h4>缓存</h4><p>缓存热点读，重点解决穿透、击穿、雪崩、一致性。</p></div><div class="card"><h4>分库分表</h4><p>解决容量边界，引入跨分片查询、全局 ID、事务复杂度。</p></div></div>
+<h3>主从复制原理</h3>
+<table><thead><tr><th>步骤</th><th>主库</th><th>从库</th></tr></thead><tbody>
+<tr><td>1</td><td>事务提交后写 Binlog</td><td>—</td></tr>
+<tr><td>2</td><td>Binlog Dump 线程发给从库</td><td>IO 线程接收写 Relay Log</td></tr>
+<tr><td>3</td><td>—</td><td>SQL 线程读 Relay Log 重放</td></tr>
+</tbody></table>
+<ul><li><strong>异步复制：</strong>主库不等从库确认，性能高但可能丢数据。</li><li><strong>半同步复制：</strong>主库至少等一个从库收到 binlog 后才返回。</li><li><strong>5.7 并行复制：</strong>基于组提交，从库可并行回放同一组内事务。</li></ul>
+</section>
+
+<section id="trouble">
+<h2>12. 线上慢 SQL 排障剧本</h2>
+<div class="grid grid-2"><div class="card"><h4>现象：某接口突然变慢</h4><ol><li>确认是单条 SQL、连接池、锁等待还是下游问题。</li><li>按指纹聚合慢日志。</li><li>保留原 SQL、参数、表大小、版本和执行计划。</li><li>看当前锁、事务、CPU、I/O、Buffer Pool。</li></ol></div><div class="card"><h4>现象：加索引仍然慢</h4><ol><li>索引是否匹配真实条件和排序？</li><li>选择性是否太低，回表是否太多？</li><li>统计信息是否过期？</li><li>是否有隐式转换、深分页、锁等待？</li></ol></div></div>
+<pre><button class="copy" type="button">复制</button><code>SHOW FULL PROCESSLIST;
+SHOW ENGINE INNODB STATUS\G
+SELECT * FROM performance_schema.data_locks;
+SELECT * FROM performance_schema.data_lock_waits;</code></pre>
+</section>
+
+<section id="qa">
+<h2>13. 高频面试题：用"原理 + 证据 + 取舍"回答</h2>
+<input class="search" id="qSearch" type="search" placeholder="搜索题目，例如：最左匹配、死锁、覆盖索引" aria-label="搜索面试题">
+<div class="question-list" id="questions">
+<div class="q-group"><h4>索引与执行计划</h4>
+<details><summary>1. 为什么 MySQL 使用 B+Tree，而不是普通二叉树？</summary><div>B+Tree 分支多、层数低（通常 3-4 层即可存千万级数据），一次查询只需 3-4 次磁盘 I/O。叶子节点按顺序连接，适合范围查询和排序。</div></details>
+<details><summary>2. 什么是聚簇索引？回表是什么？</summary><div>InnoDB 主键索引叶子存整行，称聚簇索引；二级索引叶子通常存索引列和主键。二级索引定位后再去主键索引取整行，就是回表。覆盖索引可以避免回表。</div></details>
+<details><summary>3. 联合索引为什么要遵循最左匹配？</summary><div>联合索引按列的顺序组织 B+Tree，只有先确定左侧列的值，后续列才处在可定位的连续范围。</div></details>
+<details><summary>4. "范围查询之后的列失效"准确吗？</summary><div>不够准确。范围列之后通常不能继续缩小 B+Tree 的有序扫描范围，但后列可能用于 ICP、覆盖索引、过滤或排序。</div></details>
+<details><summary>5. OR 一定导致索引失效吗？</summary><div>不一定。相同列的 OR 常可转成 IN；不同列可能使用 index merge，也可能全表扫描。</div></details>
+<details><summary>6. 为什么 LIKE '%abc%' 通常不能用普通索引？</summary><div>B+Tree 需要知道左侧起点；前置通配符让起点未知。前缀匹配 LIKE 'abc%' 可以使用范围扫描。</div></details>
+<details><summary>7. EXPLAIN 中 type=ALL 一定是问题吗？</summary><div>不一定。小表全表扫描可能比索引回表更便宜。要结合 rows、数据量、耗时判断。</div></details>
+<details><summary>8. key_len 能说明什么？</summary><div>表示优化器使用的索引字节长度，可辅助判断联合索引使用到哪一列。</div></details>
+<details><summary>9. 唯一索引和普通索引在性能上有什么区别？<span class="new-badge">新增</span></summary><div>查找差异极小。真正影响在写入：普通索引页不在内存时可用 Change Buffer 延迟合并，唯一索引必须先读页校验。高并发写入且业务层能保证唯一性时优先选普通索引。</div></details>
+<details><summary>10. 什么是索引下推 ICP？<span class="new-badge">新增</span></summary><div>ICP 把 WHERE 条件中能用索引列的部分下推到存储引擎层过滤，减少回表次数。EXPLAIN 中 Extra 出现 "Using index condition" 表示生效。</div></details>
+<details><summary>11. Change Buffer 有什么作用？<span class="new-badge">新增</span></summary><div>缓存对非唯一二级索引页的修改（页不在 Buffer Pool 时），等下次读到该页时再 merge，大幅减少随机读 I/O。只对非唯一索引有效。</div></details>
+<details><summary>12. USE INDEX、FORCE INDEX、IGNORE INDEX 有什么区别？<span class="new-badge">新增</span></summary><div>USE INDEX 是"建议"，优化器可以拒绝。FORCE INDEX 是"命令"，必须走。IGNORE INDEX 是"排除"。只在确认优化器选错时使用，风险是数据分布变化后强制索引可能变差。</div></details>
+</div>
+<div class="q-group"><h4>事务、锁与日志</h4>
+<details><summary>13. MVCC 如何实现非阻塞读？</summary><div>记录保留隐藏字段（DB_TRX_ID、DB_ROLL_PTR）并通过 Undo 形成版本链；一致性读根据 Read View 选择可见版本，读旧版本通常不需要等待写锁。</div></details>
+<details><summary>14. RR 下还会不会有幻读？</summary><div>要区分快照读和当前读。快照读依靠 MVCC；当前读通过间隙锁 / 临键锁抑制范围内插入。</div></details>
+<details><summary>15. 如何减少死锁？</summary><div>缩短事务、固定加锁顺序、缩小范围并建合适索引、避免用户交互期间持锁；捕获死锁异常后幂等重试。</div></details>
+<details><summary>16. redo log、undo log、binlog 有什么区别？</summary><div>redo 用于崩溃恢复（物理/页级），undo 用于回滚和 MVCC（逻辑/旧版本），binlog 用于逻辑复制和增量恢复（Server 层）。</div></details>
+<details><summary>17. 什么是长事务，为什么危险？</summary><div>事务持续时间过长会持有锁、阻碍清理 Undo 历史、造成锁等待和复制延迟。</div></details>
+<details><summary>18. 什么是两阶段提交？<span class="new-badge">新增</span></summary><div>MySQL 用 2PC 协调 redo log 和 binlog：① 写 redo log（prepare）→ ② 写 binlog → ③ commit redo log。崩溃恢复时按 redo log 的 commit 标记和 binlog 完整性决定提交或回滚。</div></details>
+<details><summary>19. Buffer Pool 的 LRU 和标准 LRU 有什么区别？<span class="new-badge">新增</span></summary><div>InnoDB 将 LRU 分为新区（young，5/8）和老区（old，3/8）。新页先插入老区头部，只有在 innodb_old_blocks_time（默认1秒）后再次被访问才晋升到新区。全表扫描不会冲掉热数据。</div></details>
+<details><summary>20. binlog 的三种格式有什么区别？<span class="new-badge">新增</span></summary><div>Statement 记录原始 SQL，日志小但含不确定性函数时主从结果可能不同。Row 记录每行变更镜像，精确但日志量大。Mixed 混合模式。生产推荐 row 格式。</div></details>
+<details><summary>21. innodb_flush_log_at_trx_commit 设为 0、1、2 有什么区别？<span class="new-badge">新增</span></summary><div>0：提交时不刷盘，后台每秒刷，崩溃可能丢 1 秒。1（默认）：每次提交都同步刷盘，最安全。2：每次提交只写 OS Page Cache，后台每秒刷盘。配合 sync_binlog=1 构成"双 1"配置。</div></details>
+</div>
+<div class="q-group"><h4>SQL 与架构</h4>
+<details><summary>22. 深分页怎么优化？</summary><div>使用 Keyset 分页：记录上一页最后一个唯一键，用 WHERE id > ? 继续向后取。</div></details>
+<details><summary>23. 为什么不建议 SELECT *？</summary><div>增加网络成本，可能触发回表，破坏覆盖索引。</div></details>
+<details><summary>24. 读写分离会带来什么问题？</summary><div>主从复制有延迟，刚写入后读从库可能读不到；需要读己之写路由、延迟感知、故障切换策略。</div></details>
+<details><summary>25. 分库分表前要做什么？</summary><div>先确认单库瓶颈和容量边界，设计分片键、全局 ID、跨分片聚合、事务、扩容与数据迁移方案。</div></details>
+<details><summary>26. 加索引一定变快吗？</summary><div>不一定。低选择性、结果集大、回表多或表很小时，优化器可能选择全表扫描；索引还会增加写入成本。</div></details>
+<details><summary>27. COUNT(*) 和 COUNT(1) 有什么区别？<span class="new-badge">新增</span></summary><div>没有区别。优化器对两者生成的执行计划完全相同，都是统计所有行（包括 NULL）。区别在于 COUNT(列名)：不统计 NULL 值的行，语义不同。</div></details>
+<details><summary>28. 主从复制延迟怎么排查和解决？<span class="new-badge">新增</span></summary><div>排查：从库单线程回放瓶颈、大事务阻塞、网络延迟、磁盘 I/O。解决：开启并行复制、拆分大事务、读己之写路由、关键业务走半同步。</div></details>
+<details><summary>29. 大表加索引/改字段怎么办？<span class="new-badge">新增</span></summary><div>先评估是 INPLACE 还是 COPY。超大表用 pt-online-schema-change 或 gh-ost 做在线变更：创建影子表 → 增量同步 → 加触发器 → rename 切换。</div></details>
+<details><summary>30. IN 和 EXISTS 有什么区别？<span class="new-badge">新增</span></summary><div>核心是驱动表不同。规律是"驱动表越小越好"。5.7 优化器会自动做半连接改写（semi-join）。最佳实践是三种写法都 EXPLAIN 跑一遍。注意 NOT IN 有 NULL 陷阱，优先用 NOT EXISTS。</div></details>
+<details><summary>31. 批量插入大量数据怎么优化？<span class="new-badge">新增</span></summary><div>从差到好：单条循环 INSERT → 多值 INSERT → JDBC batch + rewriteBatchedStatements=true → LOAD DATA INFILE。batch size 通常 500-1000 行。冲突用 INSERT ... ON DUPLICATE KEY UPDATE 优于 REPLACE INTO。</div></details>
+<details><summary>32. VARCHAR 和 CHAR 有什么区别？<span class="new-badge">新增</span></summary><div>CHAR(n) 固定长度，不足补空格；VARCHAR(n) 可变长度 + 1~2 字节长度头。n 是字符数不是字节数。CHAR 适合固定长度字段，VARCHAR 适合不固定长度字段。</div></details>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<h2>14. 30 天备战计划</h2>
+<table><thead><tr><th>阶段</th><th>重点</th><th>产出</th></tr></thead><tbody><tr><td>第 1 周</td><td>SQL、B+Tree、聚簇/二级索引、最左匹配、COUNT 区别、VARCHAR vs CHAR</td><td>能解释回表、覆盖索引、索引失效</td></tr><tr><td>第 2 周</td><td>EXPLAIN、慢日志、JOIN、子查询(IN/EXISTS)、排序、分页、ICP、唯一vs普通索引、索引提示</td><td>完成 10 条慢 SQL 的执行计划分析</td></tr><tr><td>第 3 周</td><td>事务、MVCC、锁、死锁、redo/undo/binlog、两阶段提交、binlog格式、刷盘策略、Buffer Pool</td><td>画出事务隔离和锁等待时序图</td></tr><tr><td>第 4 周</td><td>架构、复制、缓存、备份、线上排障、大表DDL、批量写入优化</td><td>准备 3 个项目案例</td></tr></tbody></table>
+<div class="checklist"><label><input type="checkbox">我能用自己的话解释一条 SQL 的执行路径</label><label><input type="checkbox">我能从 EXPLAIN 的 key_len 推断联合索引使用范围</label><label><input type="checkbox">我能区分快照读、当前读和锁等待</label><label><input type="checkbox">我能说清 COUNT(*)、COUNT(1)、COUNT(列) 的区别</label><label><input type="checkbox">我能解释两阶段提交、binlog 三种格式和 redo 刷盘策略</label><label><input type="checkbox">我能说清 IN vs EXISTS vs JOIN 的选择逻辑和 NOT IN 的 NULL 陷阱</label><label><input type="checkbox">我能解释批量写入优化方案和 rewriteBatchedStatements 的作用</label><label><input type="checkbox">我能区分 VARCHAR vs CHAR、USE/FORCE/IGNORE INDEX</label><label><input type="checkbox">我能说清索引收益与写入成本的取舍</label><label><input type="checkbox">我有至少一个慢 SQL 优化案例，包含优化前后指标</label></div>
+</section>
+
+<section id="cheat">
+<h2>15. 一页速查表</h2>
+<div class="grid grid-2"><div class="card"><h4>SQL / 索引</h4><p><span class="tag">等值优先</span><span class="tag">范围靠后</span><span class="tag">最左匹配</span><span class="tag">少回表</span><span class="tag">避免函数包列</span><span class="tag">避免隐式转换</span><span class="tag">深分页用游标</span><span class="tag">ICP 下推</span><span class="tag">COUNT(*)=COUNT(1)</span><span class="tag">子查询改JOIN</span><span class="tag">NOT IN有NULL陷阱</span><span class="tag">批量INSERT</span><span class="tag">VARCHAR优先</span></p></div><div class="card"><h4>诊断 / 事务</h4><p><span class="tag green">慢日志</span><span class="tag green">EXPLAIN</span><span class="tag green">rows / key_len</span><span class="tag green">锁等待</span><span class="tag green">长事务</span><span class="tag green">死锁重试</span><span class="tag green">统计信息</span><span class="tag green">两阶段提交</span><span class="tag green">Change Buffer</span><span class="tag green">双1配置</span><span class="tag green">binlog=row</span><span class="tag green">redo刷盘</span><span class="tag green">USE/FORCE INDEX</span></p></div></div>
+<h3>MySQL 5.7 vs 8.0 关键差异</h3>
+<table><thead><tr><th>特性</th><th>MySQL 5.7</th><th>MySQL 8.0</th></tr></thead><tbody>
+<tr><td>直方图</td><td>无</td><td>支持列级直方图</td></tr>
+<tr><td>不可见索引</td><td>无</td><td>ALTER INDEX ... INVISIBLE</td></tr>
+<tr><td>降序索引</td><td>忽略 DESC</td><td>原生降序索引</td></tr>
+<tr><td>函数索引</td><td>无（用生成列替代）</td><td>直接对表达式建索引</td></tr>
+<tr><td>EXPLAIN ANALYZE</td><td>无</td><td>支持</td></tr>
+<tr><td>SKIP SCAN</td><td>无</td><td>支持</td></tr>
+</tbody></table>
+<pre><code>优化回答 = 业务指标 + 证据（日志/计划/监控） + 原因 + 最小改动 + 回归数据 + 风险/回滚</code></pre>
+</section>
+<div class="footer">建议用自己的项目 SQL 做二次练习。本文面向 MySQL 5.7 / InnoDB，具体行为以配置、数据分布和 EXPLAIN 结果为准。</div>
+</article>
+</main>
+<button class="backtop" type="button" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var c=b.parentElement.querySelector('code').innerText;navigator.clipboard.writeText(c).then(function(){var o=b.textContent;b.textContent='已复制';setTimeout(function(){b.textContent=o},1200)}).catch(function(){b.textContent='请手动复制'})})});
+var s=document.getElementById('qSearch');
+s.addEventListener('input',function(){var k=s.value.trim().toLowerCase();document.querySelectorAll('#questions details').forEach(function(i){i.style.display=!k||i.innerText.toLowerCase().indexOf(k)>-1?'block':'none'});document.querySelectorAll('.q-group').forEach(function(g){var v=[].slice.call(g.querySelectorAll('details')).some(function(i){return i.style.display!=='none'});g.style.display=v?'block':'none'})});
+</script>
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>去哪儿AI后端面试 · 优化版</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --card: #ffffff;
+    --primary: #2d5a7c;
+    --primary-light: #e8f0f7;
+    --accent: #c0392b;
+    --text: #2c3e50;
+    --text-secondary: #5a6c7d;
+    --border: #e0e0e0;
+    --code-bg: #f5f5f5;
+    --highlight: #fff8e1;
+    --green: #27ae60;
+    --orange: #e67e22;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+  h1 {
+    font-size: 28px;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--primary);
+  }
+  h2 {
+    font-size: 22px;
+    color: var(--primary);
+    margin-top: 48px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2 .num {
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  h3 {
+    font-size: 18px;
+    color: var(--text);
+    margin-top: 28px;
+    margin-bottom: 12px;
+    padding-left: 12px;
+    border-left: 3px solid var(--primary);
+  }
+  h4 {
+    font-size: 16px;
+    color: var(--accent);
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+  p {
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .qa-block {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .question {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .answer {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.9;
+  }
+  .answer p { margin-bottom: 10px; }
+  .tip {
+    background: var(--highlight);
+    border-left: 4px solid var(--orange);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .tip strong { color: var(--accent); }
+  .key-point {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .key-point strong { color: var(--primary); }
+  code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "Fira Code", "Consolas", monospace;
+    font-size: 13px;
+    color: var(--accent);
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 14px 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    border: 1px solid var(--border);
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    color: var(--text);
+  }
+  ul, ol {
+    margin: 8px 0 12px 20px;
+    color: var(--text);
+  }
+  li {
+    margin-bottom: 6px;
+    line-height: 1.8;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+ }
+  .compare-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .compare-col {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: #fdfdfd;
+  }
+  .compare-col h5 {
+    font-size: 14px;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .compare-col.bad h5 { color: var(--accent); }
+  .compare-col.good h5 { color: var(--green); }
+  .compare-col p { font-size: 14px; line-height: 1.7; }
+  .toc {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin-bottom: 40px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .toc h3 { border: none; padding: 0; margin-bottom: 12px; }
+  .toc ol { margin-left: 16px; }
+  .toc li { margin-bottom: 6px; font-size: 14px; }
+  .toc a { color: var(--primary); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .note-box {
+    background: #e8f5e9;
+    border-left: 4px solid var(--green);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .note-box strong { color: var(--green); }
+  @media (max-width: 640px) {
+    .compare-box { grid-template-columns: 1fr; }
+    .container { padding: 20px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>去哪儿 AI 后端面试 · 优化版</h1>
+<p class="subtitle">口语化改写 · 保留技术深度 · 面向真人面试对答</p>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s1">自我介绍（1–2 分钟自然版）</a></li>
+    <li><a href="#s2">Java 并发核心（TCP/UDP、Synchronized & Lock、异常锁释放）</a></li>
+    <li><a href="#s3">JVM 线上排查（常规 + 无工具应急）</a></li>
+    <li><a href="#s4">Redis & MySQL 数据一致性</a></li>
+    <li><a href="#s5">RAG 项目全套（流程、选型、踩坑、排查）</a></li>
+    <li><a href="#s6">高并发抽奖业务（设计、一致性、分布式锁、持久化）</a></li>
+    <li><a href="#s7">开放问答：半年 AI 工具 & RAG 成长总结</a></li>
+  </ol>
+</div>
+
+<!-- ========== 第一部分 ========== -->
+<h2 id="s1"><span class="num">1</span> 自我介绍</h2>
+
+<div class="qa-block">
+<div class="question">版本一：AI / Agent 应用开发方向</div>
+<div class="answer">
+
+<p>面试官您好，我叫吴志鸿，沈阳工业大学电子与计算机工程专业。我的技术方向是<strong>以 Java 微服务后端为基础，向 AI 应用工程化方向延伸</strong>。</p>
+
+<p>后端方面，我熟练掌握 SpringBoot、Spring Cloud Alibaba 微服务体系，对 Nacos、Gateway、Sentinel、OpenFeign 等组件有完整的实战经验。中间件方面熟悉 MySQL、Redis、RabbitMQ、Elasticsearch，在索引优化、缓存设计、高并发计数等场景有实际项目积累。</p>
+
+<p>AI 方向，我独立落地过一套 <strong>基于 ES 原生向量检索的 RAG 智能问答系统</strong>。当时选 ES 而非 Milvus，是考虑当前业务量下 ES 向量检索能力完全够用，且能同时承载关键词检索，运维成本更低。整个链路——从数据同步、文本分块、Embedding 生成，到双路召回、RRF 重排序、大模型生成——由我独立完成，也处理过线上实际问题并调优过检索效果。</p>
+
+<p>项目经历方面，一是在艺萨科技趣谷集实习，参与二次元周边聚合平台的微服务开发，负责登录认证、ES 全站搜索、Redis 高并发计数，以及 IP 智能导购 RAG 问答模块。二是云泊车海智慧停车场系统，获中国大学生计算机设计大赛国家三等奖，我负责后端核心开发，包括车位计费、Activiti7 工作流审批等模块。</p>
+
+<p>开发过程中我会借助 Codex、Claude 等 AI 编码工具辅助需求拆解和方案验证，但核心逻辑和技术选型均由自己把控。本次求职 AI 后端、Agent 应用开发岗，希望将业务工程经验和 AI 落地经验结合，参与业务与 AI 结合的开发工作。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">版本二：传统 Java 后端方向（AI 作为加分项）</div>
+<div class="answer">
+
+<p>面试官您好，我叫吴志鸿，沈阳工业大学电子与计算机工程专业，主要方向是 Java 微服务后端开发。</p>
+
+<p>技术栈方面，我熟练掌握 SpringBoot、Spring Cloud Alibaba 微服务体系，熟悉 Nacos、Gateway、Sentinel、OpenFeign 等组件。数据库方面了解索引设计与 SQL 优化，Redis 各类数据结构和缓存场景有较多实践经验，同时使用过 RabbitMQ、Elasticsearch、Docker 等技术。整体上能独立完成接口开发和业务逻辑实现，也能承担高并发场景的方案设计。</p>
+
+<p>实习经历方面，我在艺萨科技做过 Java 实习，项目是 Spring Cloud Alibaba 架构的二次元周边聚合平台。我参与了登录认证、ES 全文检索、Redis 点赞收藏等高并发业务开发，完成了多文件存储方案改造、统一 Redis Key 管控等工程优化。过程中处理过跨服务容错、异步索引同步、数据最终一致性等实际业务问题。项目中还有一个智能问答子模块，我也参与了后端实现。</p>
+
+<p>另一个核心项目是云泊车海智慧停车场系统，获中国大学生计算机设计大赛国家三等奖。我负责后端开发，完成了传感器设备接入鉴权、WebSocket 告警推送、Activiti7 流程审批、停车计费等核心功能，同时负责数据库设计和持久层框架升级。</p>
+
+<p>开发过程中我会借助 AI 编码工具提升效率，但核心业务逻辑和技术方案均由自己把控。本次求职 Java 后端开发岗位，擅长业务功能开发、微服务建设、高并发场景落地，希望加入团队做好后端业务开发。</p>
+
+</div>
+</div>
+
+<div class="tip">
+<strong>改写思路：</strong>在"背简历"和"太随意"之间取了平衡——用规范的书面表达替代口语化措辞（如"踩过坑"→"有实际项目积累"、"扛得住"→"能承担方案设计"），但保留了清晰的逻辑层次和自然过渡，不像逐条念清单。面试时语速放缓、适当停顿，效果最佳。
+</div>
+
+<!-- ========== 第二部分 ========== -->
+<h2 id="s2"><span class="num">2</span> Java 并发核心面试题</h2>
+
+<div class="qa-block">
+<div class="question">1. TCP 和 UDP 的区别</div>
+<div class="answer">
+
+<p>这两者的核心区别可以从几个维度来看。</p>
+
+<p>第一是<strong>连接性</strong>。TCP 是面向连接的协议，通信前需要通过三次握手建立连接，结束后通过四次挥手断开；UDP 是无连接的，直接发送数据包，不需要预先建立连接。</p>
+
+<p>第二是<strong>可靠性</strong>。TCP 通过确认应答、超时重传、滑动窗口、拥塞控制等机制，保证数据不丢失、不乱序；UDP 不提供可靠性保障，不保证送达也不保证顺序。</p>
+
+<p>第三是<strong>头部开销</strong>。TCP 头部 20 到 60 字节，开销较大；UDP 固定 8 字节，开销小、传输速度更快。</p>
+
+<p>场景上，TCP 适合<strong>追求数据准确可靠</strong>的场景，如接口调用、数据库操作、文件传输、网页访问——这类场景不容忍数据丢失。UDP 适合<strong>追求低延迟、可容忍少量丢包</strong>的场景，如游戏、直播、语音通话——这类场景对实时性要求高，偶尔丢包不影响整体体验，但延迟过大会严重影响使用。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">2. Synchronized 和 Lock（ReentrantLock）的区别、原理、使用场景</div>
+<div class="answer">
+
+<p>这两者我从底层原理和实际使用两个层面来对比。</p>
+
+<p>底层实现上，<strong>Synchronized 是 JVM 层面的</strong>，基于对象头的 MarkWord，有锁升级机制——偏向锁到轻量级锁再到重量级锁，只能升级不能降级。<strong>Lock 是 JDK 代码层实现的</strong>，底层基于 AQS，通过 CAS 加双向阻塞队列实现。</p>
+
+<p>实际使用中有几个关键区别：</p>
+
+<ul>
+<li><strong>锁释放</strong>：Synchronized 由 JVM 保证，代码正常执行或抛出异常时都会自动释放锁；Lock 必须手动调用 unlock，且需要放在 finally 块中，否则异常时锁不会释放，导致锁泄露。</li>
+<li><strong>功能特性</strong>：Synchronized 只支持非公平锁、不可中断；Lock 功能更丰富，支持公平锁、可中断、超时获取、多 Condition 精准唤醒，适合复杂同步场景。</li>
+<li><strong>可重入</strong>：两者都是可重入锁，同一线程可以重复获取，这点一致。</li>
+</ul>
+
+<p>选型原则上，<strong>简单同步用 Synchronized，复杂场景用 Lock</strong>。保护短代码块、追求稳定性，Synchronized 足够；需要超时、可中断、公平锁、精准唤醒等高级功能时，选择 ReentrantLock。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">3. 追问：两种锁出现未处理异常时，释放机制有什么区别？</div>
+<div class="answer">
+
+<p>这个问题能体现对锁底层机制的理解深度。</p>
+
+<p><strong>Synchronized 在异常时会自动释放锁</strong>。编译器生成字节码时，会自动产生两套 monitorexit 指令——一套对应正常出口，一套对应异常出口。因此无论代码是正常执行结束还是抛出未捕获异常，JVM 都会释放锁，不会产生死锁，异常继续向上抛出。</p>
+
+<p><strong>Lock 在异常时不会自动释放</strong>。Lock 是纯 Java 代码实现，JVM 不感知锁状态。如果业务代码抛出异常而 finally 中的 unlock 未执行（例如未编写 finally 块，或 finally 之前已退出），锁将<strong>永远不会被释放</strong>，导致其他线程永久阻塞，这就是锁泄露。</p>
+
+<div class="key-point">
+<strong>一句话总结：</strong>Synchronized 的安全性由虚拟机保证，开发者无需额外处理；Lock 的安全性完全依赖开发者的编码规范，unlock 必须放在 finally 中。
+</div>
+
+</div>
+</div>
+
+<!-- ========== 第三部分 ========== -->
+<h2 id="s3"><span class="num">3</span> JVM 线上故障排查</h2>
+
+<div class="qa-block">
+<div class="question">1. 线上 CPU 飙高、内存泄漏、线程异常，怎么排查？</div>
+<div class="answer">
+
+<p>实际排查时一般分两条线：线程/CPU 异常和内存泄漏/OOM。</p>
+
+<h4>CPU 飙高 / 线程异常</h4>
+<p>首先用 <code>jps</code> 获取 Java 进程 PID，然后通过 <code>top -H -p</code> 定位 CPU 占用最高的线程。拿到线程 ID 后转为十六进制，再用 <code>jstack</code> 导出线程堆栈，搜索该十六进制线程号，查看其具体执行的代码位置。常见原因包括死循环、频繁 GC、死锁等。</p>
+
+<h4>内存泄漏 / OOM</h4>
+<p>首先用 <code>jstat -gc</code> 持续观察 GC 频率和老年代增长趋势，若老年代持续上涨且无法回收，基本可以判断存在内存泄漏。随后用 <code>jmap -dump</code> 导出堆快照，通过 MAT 分析 hprof 文件，查看哪些对象被持续引用、GC Roots 链是什么，定位到具体泄漏点。</p>
+
+<p>线上无需停机排查时，可以使用 Arthas 实时查看线程、GC、堆内存状态，不影响服务运行。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">2. 追问：如果机器上没有编译工具、没有 IDE、没有图形界面，怎么办？</div>
+<div class="answer">
+
+<p>这类场景的核心思路是：<strong>故障机器只负责导出现场，分析工作在本地完成</strong>。</p>
+
+<p>JDK 自带的 <code>jstack</code>、<code>jmap</code>、<code>jstat</code> 命令不依赖编译环境，可以直接使用。线程异常时用 jstack 导出堆栈文本文件，下载到本地分析；内存异常时用 jmap dump 堆快照，下载后用 MAT 打开。</p>
+
+<p>若环境连 Arthas 也未安装，可以将 Arthas 的 jar 包上传后通过 <code>java -jar arthas-boot.jar</code> 直接运行，不依赖任何额外环境。</p>
+
+<p>排查服务器进程时，Linux 使用 <code>top</code> 查看 CPU 内存排序、<code>df</code> 和 <code>du</code> 检查磁盘、<code>ss</code> 查看连接数；Windows 使用任务管理器或 <code>tasklist</code> 定位异常 PID。</p>
+
+<div class="tip">
+<strong>表达要点：</strong>按照"先做什么、然后看什么、最后怎么定位"的顺序叙述，体现实际排查经验，而非逐条背诵命令。
+</div>
+
+</div>
+</div>
+
+<!-- ========== 第四部分 ========== -->
+<h2 id="s2"><span class="num">4</span> Redis & MySQL 数据一致性</h2>
+
+<div class="qa-block">
+<div class="question">1. 怎么保证 Redis 和 MySQL 数据一致性？</div>
+<div class="answer">
+
+<p>工业标准做法是 <strong>Cache-Aside 模式——先更新 MySQL，再删除 Redis 缓存</strong>。</p>
+
+<p>为什么是删除而非更新缓存？更新缓存存在并发写覆盖问题，且写多读少的场景下频繁更新缓存是资源浪费。删除的方式下，下次读取时自然缓存 miss，再从数据库加载最新值，逻辑简单可靠。</p>
+
+<p>为什么不能先改缓存再改数据库？若先改缓存成功而数据库更新失败，缓存中将存留脏数据，且数据库是权威数据源，操作顺序不能反转。</p>
+
+<p>但基础流程在并发读写场景下仍可能出现脏数据：一个线程更新了数据库准备删缓存时，另一线程可能读到旧缓存。业界经典解法是<strong>延时双删</strong>——更新数据库后先删一次缓存，延时一段时间后再删一次。</p>
+
+<p>延时双删的隐患在于第二次删除可能因网络波动而失败，对此有以下优化方案：</p>
+
+<ul>
+<li><strong>本地 Sleep 方式不可靠</strong>——服务重启时任务会丢失。</li>
+<li><strong>延时 MQ 异步删除</strong>——数据库更新成功后发送延时消息，到期后消费删除缓存。消息持久化存储，支持重试，有死信队列兜底，任务不会丢失。</li>
+<li><strong>Canal 监听 Binlog 异步删缓存</strong>——与业务完全解耦，数据库 commit 成功后 Canal 即可感知变更并触发缓存删除，不依赖业务代码执行。</li>
+<li><strong>定时任务全量数据校对</strong>作为最终兜底，防止极端情况漏删。</li>
+</ul>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">2. 追问：延时双删第二次删除网络波动失败了怎么处理？</div>
+<div class="answer">
+
+<p>这正是延时双删的核心隐患。原生方案使用本地 Sleep 等待，第二次删除依赖代码主动调用，一旦服务重启或网络波动，删除操作即丢失，缓存将持久存留脏数据。</p>
+
+<p>优化思路从"可靠投递"的角度解决：</p>
+
+<p>第一，<strong>用延时 MQ 替代本地 Sleep</strong>。数据库更新成功后发送延时消息，消息到期后由消费者删除缓存。消息持久化存储于 MQ 中，删除失败可重试，多次失败进入死信队列告警由人工处理，任务不会丢失。</p>
+
+<p>第二，可靠性要求更高时，<strong>采用 Canal 监听 Binlog</strong>。该方案完全与业务代码解耦——数据库 commit 成功后，Canal 即可监听到变更并自动触发缓存删除，不依赖业务代码执行状态，网络波动也不影响，因为它是从数据库层面驱动的。</p>
+
+<p>第三，无论采用哪种方案，<strong>定时任务校对</strong>作为最终兜底，定期全量比对数据库与缓存，发现不一致即修正。</p>
+
+</div>
+</div>
+
+<!-- ========== 第五部分 ========== -->
+<h2 id="s5"><span class="num">5</span> RAG 项目落地全套</h2>
+
+<div class="qa-block">
+<div class="question">1. RAG 完整落地流程讲一下</div>
+<div class="answer">
+
+<p>这套 RAG 系统基于 ES 原生向量检索实现，未使用 Milvus。整体分为<strong>离线知识库构建</strong>和<strong>在线问答推理</strong>两个阶段。</p>
+
+<h4>离线构建阶段</h4>
+<p>首先将 MySQL 中的业务数据同步过来，进行文本清洗和语义分块——分块需保证语义完整性，而非简单按字数切割。分块后调用 BGE-ZH 模型生成 Embedding 向量，写入 ES 索引。索引中原始文本用于关键词检索，向量字段用于语义检索。</p>
+
+<h4>在线问答阶段</h4>
+<p>用户提交问题后，先做 Query 预处理，然后在 ES 中同时执行两路召回——关键词检索和向量检索。两路结果通过 RRF 算法融合重排序，筛选优质上下文，拼接到 Prompt 中交由大模型生成答案。</p>
+
+<p>选择 ES 而非 Milvus，是因为当前业务量下 ES 的向量检索能力完全满足需求，且 ES 能同时承载关键词检索，一套索引即可实现双路召回，运维成本更低。Milvus 作为后续性能迭代的备选方案。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">2. RAG 架构选型：为什么选独立服务而不是耦合进业务？</div>
+<div class="answer">
+
+<p>初期曾考虑将 RAG 耦合进原有业务服务，开发快、改动小是优势，但评估后发现存在几个关键问题：</p>
+
+<p>第一，<strong>资源抢占</strong>。Embedding 生成和大模型调用属于 CPU 密集型操作，若置于业务服务中，高负载时会直接影响核心业务接口的响应。RAG 模块本身稳定性不如核心业务，不宜将风险传导至主业务。</p>
+
+<p>第二，<strong>迭代风险</strong>。RAG 需要频繁调参——分块策略、检索权重、Prompt 模板均需反复优化。若耦合在主服务中，每次调整 RAG 都需重新发布主业务，风险过高。</p>
+
+<p>第三，<strong>索引压力混合</strong>。业务检索和向量检索若在同一个 ES 索引上运行，会互相干扰，性能难以评估和隔离。</p>
+
+<p>基于以上考虑，最终选择<strong>独立 RAG 微服务</strong>架构。数据通过 Canal 或 MQ 异步同步，AI 服务独立完成分块、向量化、检索、生成全流程。优势在于：故障隔离、迭代解耦、资源独立，后续迁移 Milvus 或更换模型均不影响主业务。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">3. RAG 落地过程中遇到的三个真实线上问题</div>
+<div class="answer">
+
+<h4>问题一：架构耦合风险</h4>
+<p>初期方案计划将 RAG 耦合于主业务，评估后发现稳定性与迭代成本均存在问题，最终拆分为独立微服务。</p>
+
+<h4>问题二：ES 分词器颗粒度不一致</h4>
+<p>上线后发现检索效果与预期差距较大，排查发现<strong>索引阶段和查询阶段分词粒度未统一</strong>。部分业务专有名词在索引时被 IK 分词器错误切分，查询时又是另一种切分方式，词条无法匹配，导致漏召回和误召回。</p>
+
+<p>解决方案：索引和查询强制使用同一个 IK 分词器，粒度完全对齐；配置 IK 自定义业务词典，保证专有名词识别准确；批量测试 Query 召回效果进行验收。核心原因是关键词检索严重依赖词条匹配，分词不一致直接导致召回质量下降，即使向量检索能做一定兜底，双路融合的结果仍会被污染。</p>
+
+<h4>问题三：向量维度配置不一致</h4>
+<p>属于环境一致性问题。本地代码硬编码向量维度为 768，线上 Nacos 配置为 512，导致本地测试正常、线上 ES 向量维度不匹配，知识库写入失败。</p>
+
+<p>解决方案：向量维度全部交由 Nacos 统一配置，代码中去除硬编码；ES 索引创建与程序向量化读取同一配置项，保证一致；服务启动时增加参数校验，维度配置非法时快速失败，禁止服务启动，避免错误配置产生脏数据。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">4. 追问：RAG 回答结果不符合预期，怎么全链路排查？</div>
+<div class="answer">
+
+<p>排查思路是<strong>按 RAG 链路从前到后逐层定位</strong>，分三步进行。</p>
+
+<p><strong>第一步，检查分块 Chunk 层。</strong>确认 chunk 颗粒度是否合理：块过大会混入无关内容，上下文嘈杂；块过小会割裂语义，关键信息可能被截断。需确认关键业务信息在分块过程中未被丢失。</p>
+
+<p><strong>第二步，检查检索召回层。</strong>这一步是绝大多数问题的根源。将双路召回的中间结果打印出来，检查正确答案对应的文档是否被召回——若未召回，可能是分词问题、向量相似度问题或模型问题；若召回但排序靠后，则是 RRF 权重配比不合理。同时需分别校验关键词检索和向量检索各自的效果，确认 Embedding 模型是否统一、向量维度是否正确。</p>
+
+<p>核心原则：<strong>如果检索素材本身不包含正确答案，大模型无论如何都无法答对</strong>，因此检索层是排查重点。</p>
+
+<p><strong>第三步，检查 Prompt 与 LLM 生成层。</strong>确认召回素材完全正确后，再排查生成阶段——Prompt 是否约束模型仅基于上下文回答、禁止幻觉；上下文是否过长被截断；模型 temperature 参数是否过高导致随机性过大。</p>
+
+<p>精简口述版：<strong>先看分块信息是否完整，再看检索是否获取到正确资料——大部分问题在此——最后才检查 Prompt 约束和模型参数</strong>。</p>
+
+</div>
+</div>
+
+<!-- ========== 第六部分 ========== -->
+<h2 id="s6"><span class="num">6</span> 高并发抽奖业务</h2>
+
+<div class="qa-block">
+<div class="question">1. 一万件奖品、服务上限 1000 QPS，高并发抽奖怎么设计？</div>
+<div class="answer">
+
+<p>核心思路是 <strong>Redis 前置削峰 + Lua 原子防超发 + MQ 异步落库 + 数据库兜底</strong>，分层拦截流量。</p>
+
+<p>第一层<strong>网关限流</strong>：通过 Sentinel 将接口最大 QPS 限制在 1000，超出部分直接拒绝，保护服务不被流量压垮。</p>
+
+<p>第二层<strong>库存预热</strong>：活动开始前将 10000 件奖品库存预先加载到 Redis，避免每次请求都查询数据库。</p>
+
+<p>第三层<strong>Lua 脚本原子扣减</strong>：余量判断与名额扣减放在同一个 Lua 脚本中原子执行，彻底防止并发超发。获取名额后才执行业务概率抽奖逻辑。</p>
+
+<p>第四层<strong>MQ 异步落库</strong>：中奖后不直接写数据库，而是通过 MQ 异步落库，避免数据库 IO 阻塞前端响应，支撑高并发流量。</p>
+
+<p>第五层<strong>MySQL 唯一索引兜底</strong>：防止极端情况下的重复中奖和超发。即使前置环节出现纰漏，数据库层面也能保障数据正确。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">2. 追问：抽奖跨服务（中奖记录、积分）怎么保证数据一致？</div>
+<div class="answer">
+
+<p>此场景下<strong>不使用 Seata 强事务</strong>。抽奖是高并发场景，Seata 的锁机制较重，引入后 QPS 会明显下降，不适合。</p>
+
+<p>采用的方案是<strong>可靠消息最终一致性</strong>：</p>
+
+<p>抽奖服务端，将业务落库和写入本地消息表放在<strong>同一个本地事务</strong>中，保证原子性。随后投递 MQ 消息，分发给中奖记录服务和积分服务。</p>
+
+<p>下游服务消费时<strong>必须做幂等处理</strong>，防止重复发放积分、重复生成中奖记录。消息发送失败由定时任务重试，消费多次失败进入死信队列告警、人工兜底处理。此外设置定时校对任务，定期核对多服务间的数据差异。</p>
+
+<p>整体思路是：<strong>不追求强一致，而是通过可靠消息加幂等机制保证最终一致</strong>，兼顾 QPS 和数据安全。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">3. 如何为该服务设计分布式锁？主要参数有哪些？</div>
+<div class="answer">
+
+<p>高并发抽奖场景下，分布式锁采用 <strong>Redis + Lua 脚本</strong>实现。不建议使用 Zookeeper，其在高并发场景下性能不如 Redis；Redisson 虽然功能完善但锁机制较重，手写 Lua 方案更轻量可控。</p>
+
+<p>核心实现：<code>SET key value NX PX 过期时间</code>，一条命令完成加锁，保证原子性。value 使用<strong>唯一标识</strong>（如 UUID 拼接线程 ID），防止误删其他线程的锁。解锁时通过 Lua 脚本执行——先判断 value 是否为本线程持有，确认后再删除，两步原子执行。</p>
+
+<p>主要关注以下参数：</p>
+<ul>
+<li><strong>过期时间（PX）</strong>：需合理设置。过短则业务未执行完锁已自动释放；过长则服务异常后锁迟迟不释放。一般根据业务执行时间评估。</li>
+<li><strong>唯一标识（value）</strong>：防止 A 线程的锁被 B 线程误删。</li>
+<li><strong>等待超时</strong>：获取锁的等待时间，超时后快速失败，避免请求堆积。</li>
+</ul>
+
+<p>可靠性要求较高时，可引入<strong>看门狗机制</strong>——后台线程定期续期，防止业务未执行完锁已过期。Redisson 内置该机制，手写 Lua 实现时也应考虑这一场景。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">4. 终极追问：Redis 中奖/库存数据如何持久化到数据库？持久化参数、生产配置？</div>
+<div class="answer">
+
+<p>需要强调一个前提：<strong>Redis 在抽奖场景中仅作为缓存拦截层和计数器，MySQL 是唯一权威数据源</strong>。Redis 持久化的作用是减少服务重启时的数据重新加载工作量，<strong>不能直接使用 RDB 或 AOF 恢复的值作为业务库存</strong>。</p>
+
+<p>Redis 有两种持久化方式：</p>
+
+<h4>RDB 快照</h4>
+<p>定时将全量内存数据以二进制快照落盘。默认配置 <code>save 900 1</code>（900 秒内 1 次修改触发）、<code>save 300 10</code>、<code>save 60 10000</code>。优点是文件小、恢复快，缺点是两次快照之间的数据会丢失，高并发扣库存场景不能单独使用。</p>
+
+<h4>AOF 日志</h4>
+<p>记录每条写操作命令，追加写入日志。核心参数 <code>appendonly yes</code> 开启 AOF，刷盘策略有三种：</p>
+<ul>
+<li><code>always</code>：每条命令立即刷盘，几乎不丢数据，但性能开销大，高并发场景不适用。</li>
+<li><code>everysec</code>：每秒刷盘一次，最多丢失 1 秒数据——这是<strong>生产最优折中方案</strong>。</li>
+<li><code>no</code>：由操作系统调度刷盘，不可控，业务场景不推荐。</li>
+</ul>
+
+<h4>生产最终配置</h4>
+<p>抽奖场景<strong>同时开启 RDB 和 AOF，AOF 使用 everysec 策略</strong>，兼顾性能与安全性。AOF 重写参数配置 <code>auto-aof-rewrite-percentage 100</code>、<code>auto-aof-rewrite-min-size 64mb</code>。</p>
+
+<div class="key-point">
+<strong>面试高分点：</strong>Redis 重启后，<strong>不能直接使用持久化恢复的库存值</strong>。必须以 MySQL 真实中奖记录为准重新计算：<code>剩余奖品数 = 总奖品数 - MySQL 已中奖数量</code>，然后回写 Redis。这样即使 Redis 持久化丢失数据，也不会导致超发。
+</div>
+
+<p>精简口述版：Redis 有 RDB 快照和 AOF 日志两种持久化方式。抽奖高并发场景同时开启 RDB 和 AOF，AOF 刷盘策略使用 everysec，保证性能不崩、数据相对安全。但 Redis 只是缓存，不能作为业务数据源。服务重启后必须以 MySQL 真实数据校准 Redis 库存，防止超发。</p>
+
+</div>
+</div>
+
+<div class="qa-block">
+<div class="question">5. 追问：用户中奖后，MySQL 写入和 Redis 缓存更新，先后顺序？</div>
+<div class="answer">
+
+<p>标准做法是<strong>先提交 MySQL 事务，再操作 Redis 缓存</strong>。</p>
+
+<p>若顺序反转——先写 Redis 成功、MySQL 落库失败，Redis 中将存在<strong>虚假中奖缓存</strong>：用户查询能看到中奖记录，但数据库中无此记录，后续发奖时无法兑现，属于严重的线上缺陷。</p>
+
+<p>正向操作的容错性更好。MySQL 成功而 Redis 操作失败时，最多缓存中存留旧数据，用户查询时缓存 miss 穿透到 MySQL 仍可读到真实中奖记录，仅短暂不一致，不会产生脏数据，业务可接受。</p>
+
+<p>核心原则：<strong>MySQL 是权威数据源，Redis 是查询缓存，数据库永远优先</strong>。</p>
+
+</div>
+</div>
+
+<!-- ========== 第七部分 ========== -->
+<h2 id="s7"><span class="num">7</span> 开放问答：半年 AI 工具 & RAG 成长总结</h2>
+
+<div class="qa-block">
+<div class="answer">
+
+<p>近半年的技术成长经历了三个阶段。</p>
+
+<p><strong>第一阶段，使用通用大模型。</strong>最早接触的是豆包、DeepSeek 这类工具，优势在于答疑快、知识面广，对代码报错、语法优化、知识点问答都能快速响应。但存在明显局限：它无法读取本地项目，不了解整体架构和业务上下文，只能解决零散的小问题，无法支撑复杂功能开发。</p>
+
+<p><strong>第二阶段，转向工程级 AI 编码工具。</strong>开始使用 Cursor、Codex 这类能读取完整项目结构的工具，能力上有质的提升。它能理解代码规范、依赖关系、整体架构，辅助拆解复杂需求、分步设计、全局重构、补全逻辑，对工程落地能力的提升非常显著。</p>
+
+<p><strong>第三阶段，业务驱动学习 RAG。</strong>当时业务需要为现有系统增加智能问答功能，便借助 AI 工具拆解落地步骤，从数据同步、分块、向量化、双路检索、重排序到大模型对接，逐步调试完善，最终独立完成了 ES 向量版 RAG 系统的完整落地。这个阶段不是先学理论再实践，而是边做边学、问题驱动。</p>
+
+<h4>个人感悟</h4>
+<p>AI 不会替代开发，但会极大加速开发者成长。通用大模型适合解惑答疑，工程级编码工具适合辅助落地，但<strong>真正的技术掌握来自真实业务落地和线上问题处理</strong>。这半年从编写基础业务代码，成长为能独立完成技术选型、架构拆分、AI 新技术落地、线上问题排查的后端开发，这个变化感受深刻。</p>
+
+</div>
+</div>
+
+<div class="note-box">
+<strong>整体优化说明：</strong>原版文档存在两个极端——要么过于书面（分点罗列、术语堆叠，像在读笔记），要么过于口语（"踩过坑"、"扛得住"、"扔MQ"，像在聊天）。优化版统一调整为<strong>规范的面试表达风格</strong>：
+<ul style="margin-top:8px;">
+<li><strong>规范书面表达</strong>：用"有实际项目积累"替代"踩过坑"、"能承担方案设计"替代"扛得住"、"通过 MQ 异步落库"替代"扔MQ"，专业但不生硬</li>
+<li><strong>保留逻辑层次</strong>：用"第一、第二、第三"或"首先、然后、最后"等逻辑词串联，层次清晰但不机械</li>
+<li><strong>展示决策过程</strong>：适当呈现推理和选型思路（"初期考虑过…但评估后发现…"），比直接给结论更有说服力</li>
+<li><strong>保留技术深度</strong>：所有核心知识点完整保留，仅调整表达方式</li>
+<li><strong>标注关键句</strong>：用色块高亮面试官最想听到的"得分点"，方便记忆</li>
+</ul>
+</div>
+
+</div>
+</body>
+</html>
