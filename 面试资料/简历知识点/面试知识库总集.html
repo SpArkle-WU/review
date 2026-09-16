@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Java后端面试知识点手册</title>
+<title>面试知识库总集 | Java后端 & AI应用开发</title>
 <style>
 :root {
   --bg: #ffffff;
@@ -532,7 +532,7 @@ sup a:hover { text-decoration: underline; }
 <header class="hero">
   <div class="container">
     <div>
-      <h1>Java后端面试知识点手册</h1>
+      <h1>面试知识库总集</h1>
       <p>基于个人简历技能栈深度拓展,覆盖Java/JVM/并发/MySQL/Redis/Spring/微服务/算法/RAG/项目核心技术,配合图解+项目话术+追问准备应对面试</p>
       <div class="meta">
         <span class="tag">12 大模块</span>
@@ -547,18 +547,18 @@ sup a:hover { text-decoration: underline; }
 <!-- Self Introduction Card -->
 <div class="intro-card">
   <h3>自我介绍</h3>
-  <p>面试官好,我叫吴志鸿,沈阳工业大学在读本科生,GPA 3.48专业前10%。主要做Java后端和AI应用开发,熟悉Spring Boot、Spring Cloud Alibaba、MySQL、Redis、RabbitMQ和Elasticsearch。</p>
+  <p>面试官好,我叫吴志鸿,沈阳工业大学电子与计算机工程专业在读。基础方向是Java后端,同时做过RAG智能问答项目,熟悉Spring Boot、Spring Cloud Alibaba、MySQL、Redis、RabbitMQ和Elasticsearch。</p>
   <div class="intro-script">
-    在个人项目实践中,我围绕二次元电商平台完成了登录认证、RAG问答、ES全文检索和Redis互动数据;在智慧停车项目中完成了MyBatis-Plus改造、Activiti7流程编排、硬件数据接入和WebSocket实时推送。比较关注稳定性、数据一致性和可维护性,会通过日志、压测和故障复盘持续改进。
+    实习期间参与趣谷集二次元周边聚合平台开发,负责登录认证、ES搜索、点赞收藏和智能问答等模块,遇到并解决过索引同步、缓存一致性和高并发请求问题。另一个项目云泊车海智慧停车场系统获中国大学生计算机设计大赛国家三等奖,主要负责后端业务、停车计费、车位管理和审批流程。近半年使用Codex、Cursor等AI工具辅助开发,方案判断和核心代码仍自主负责。
   </div>
   <div class="intro-tags">
-    <span class="intro-tag edu">沈阳工业大学 · GPA 3.48 · 专业前10%</span>
-    <span class="intro-tag proj">二次元电商平台(个人项目)</span>
-    <span class="intro-tag proj">智慧停车系统(项目实践)</span>
+    <span class="intro-tag edu">沈阳工业大学 · 电子与计算机工程</span>
+    <span class="intro-tag proj">趣谷集(实习项目)</span>
+    <span class="intro-tag proj">云泊车海(国三获奖)</span>
     <span class="intro-tag tech">Spring Cloud Alibaba</span>
-    <span class="intro-tag tech">RAG架构</span>
+    <span class="intro-tag tech">RAG智能问答</span>
     <span class="intro-tag tech">MySQL/Redis/ES</span>
-    <span class="intro-tag tech">Activiti7/Quartz</span>
+    <span class="intro-tag tech">AI辅助开发</span>
   </div>
 </div>
 
@@ -3154,24 +3154,37 @@ flowchart TB
       <h3 id="self-intro" class="sub-title">12.1 自我介绍模板 <span class="hot-badge">必准备</span></h3>
 
       <div class="tip-box">
-        <strong>提示:</strong> 页面顶部的卡片是精简版自我介绍(30秒),以下是完整版(60秒),面试时根据时间选择。
+        <strong>提示:</strong> 页面顶部的卡片是精简版(30秒),以下是完整版(60秒),按投递岗位选择对应版本使用。
       </div>
 
       <div class="script-box">
-        <span class="script-label">60秒完整版</span>
-        <p>面试官好,我叫吴志鸿,沈阳工业大学在读本科生,GPA 3.48专业前10%。我目前没有正式公司实习经历,主要通过个人项目积累Java后端与AI应用开发经验。在二次元电商项目中,我搭建了Spring Cloud Alibaba服务协作链路,实现Gateway鉴权、Nacos配置、OpenFeign调用和Sentinel限流;AI问答部分采用RAG混合检索,结合商品、评价和IP人设知识生成回答。智慧停车项目中,我实践了MyBatis-Plus、Activiti7和WebSocket实时告警。项目都在本地或测试环境验证,我比较关注稳定性、数据一致性和可维护性,也能展示代码、设计取舍和排查过程。</p>
+        <span class="script-label">版本一:AI 后端 / Agent 应用开发岗位</span>
+        <p>面试官您好,我叫吴志鸿,就读于沈阳工业大学电子与计算机工程专业。我的基础方向是Java后端,同时做过RAG智能问答项目。</p>
+        <p>平时主要使用Spring Boot、Spring Cloud Alibaba,接触过Nacos、Gateway、Sentinel、OpenFeign等组件。数据库方面使用过MySQL和Redis,也用过RabbitMQ、Elasticsearch,做过搜索、缓存、异步消息和高并发计数这些功能。</p>
+        <p>实习期间,我参与了趣谷集二次元周边聚合平台的开发,做过登录认证、ES搜索、点赞收藏和智能问答等模块。这个过程中遇到过索引同步、缓存一致性和高并发请求的问题,也参与了相应的优化。</p>
+        <p>另外,我参加过云泊车海智慧停车场系统项目,项目获得了中国大学生计算机设计大赛国家三等奖。我主要负责后端业务、停车计费、车位管理和审批流程等功能,对一个业务系统从开发到迭代有比较完整的了解。</p>
+        <p>近半年我也在用Codex、Cursor等工具辅助开发,主要用来理解陌生代码、拆分需求和排查问题,但方案判断和核心代码还是自己负责。希望应聘AI后端或Agent应用开发岗位,把已有的Java业务经验和AI应用实践结合起来。</p>
+      </div>
+
+      <div class="script-box">
+        <span class="script-label">版本二:Java 后端岗位</span>
+        <p>面试官您好,我叫吴志鸿,就读于沈阳工业大学电子与计算机工程专业,主要方向是Java后端开发。</p>
+        <p>我使用过Spring Boot、Spring Cloud Alibaba,熟悉MySQL、Redis,也接触过RabbitMQ、Elasticsearch、MyBatis-Plus和Docker。能够独立完成接口、业务逻辑和数据库设计,也做过搜索、缓存、异步处理以及高并发场景下的优化。</p>
+        <p>实习项目是趣谷集二次元周边聚合平台,我参与了登录、ES全文搜索、点赞收藏等模块,做过Redis Key统一管理、文件存储配置改造和异步同步。另一个项目是云泊车海智慧停车场系统,我负责设备鉴权、WebSocket告警、审批流程、停车计费和车位生命周期管理。</p>
+        <p>我平时会使用AI工具提高查资料和排查问题的效率,但会自己验证结果,确保业务逻辑和代码质量可控。希望能在Java后端岗位上继续把业务开发和工程基础做扎实。</p>
       </div>
 
       <div class="warn-box">
-        <strong>经历边界:</strong> 项目来源、角色、团队规模、上线状态和性能指标都要按事实回答。没有正式实习时,直接说明“目前没有正式实习,以个人/课程项目为主”,不要把个人项目改称公司项目,也不要补写无法证明的客户、工号、线上事故或业务数据。
+        <strong>经历边界:</strong> 项目来源、角色、团队规模、上线状态和性能指标都要按事实回答。实习经历如实说明公司/项目背景、自己的职责和产出,不要夸大团队规模或把他人工作归为己有。
       </div>
 
       <div class="script-box">
-        <span class="script-label">没有正式实习时的追问回答</span>
-        <p><strong>问: 你有实习经历吗?</strong> 答: “目前没有正式公司实习,主要用课余时间做了两个项目。我可以具体讲我亲自写过的模块、遇到的问题和代码取舍,也希望通过实习把这些经验放到真实团队流程中。”</p>
-        <p><strong>问: 项目上线了吗?</strong> 答: “目前是本地/测试环境验证,没有对外商业上线。结果主要通过接口测试、日志和压测观察,所以我不会把测试数据说成线上指标。”</p>
-        <p><strong>问: 你在团队里是什么角色?</strong> 答: “项目主要由我独立完成核心后端,因此需求拆解、编码、联调和排查都由我负责;这也意味着我对规范化协作和Code Review的实践还需要在实习中继续补齐。”</p>
-        <p><strong>问: 这个技术你真的用过吗?</strong> 答: “我在项目中实际跑通过基础链路,熟悉配置、调用和常见故障;更复杂的生产治理经验还没有,如果需要我可以先说明已验证的部分,再讨论生产环境的方案。”</p>
+        <span class="script-label">常见追问回答</span>
+        <p><strong>问: 你在实习中具体做了什么?</strong> 答: "我在趣谷集项目中参与了登录认证、ES搜索、点赞收藏和智能问答模块的开发。具体包括JWT鉴权实现、ES索引构建与查询优化、Redis点赞计数与缓存一致性处理、以及RAG问答链路的搭建。遇到过索引同步延迟、缓存击穿和高并发点赞等问题,也参与了相应的优化。"</p>
+        <p><strong>问: 你在团队里是什么角色?</strong> 答: "实习期间我是后端开发实习生,在导师指导下完成分配的模块开发,参与需求评审和Code Review。独立负责的模块会自己做接口测试和联调,遇到问题先排查再请教。"</p>
+        <p><strong>问: 项目上线了吗?</strong> 答: "趣谷集项目是实习期间参与的公司项目,在测试环境验证后由团队统一安排上线;云泊车海是比赛项目,主要在本地和测试环境验证。我会按实际情况区分,不会把测试数据包装成线上指标。"</p>
+        <p><strong>问: 这个技术你真的用过吗?</strong> 答: "我在项目中实际跑通过基础链路,熟悉配置、调用和常见故障;更深入的生产治理经验会根据实际接触情况说明,不会把看过的文档当成做过的事情。"</p>
+        <p><strong>问: 你用AI工具写代码吗?</strong> 答: "我近半年用Codex、Cursor等工具辅助开发,主要用来理解陌生代码、快速生成样板代码、排查报错和拆分需求。但方案选型、核心逻辑和代码质量把控还是我自己负责,AI生成的内容我都会验证后再使用。"</p>
       </div>
 
       <h3 id="answer-framework" class="sub-title">12.2 结构化回答框架</h3>
@@ -3195,20 +3208,125 @@ flowchart TB
 
       <h3 id="project-script" class="sub-title">12.3 项目话术 (STAR法则)</h3>
 
+      <div class="tip-box">
+        <strong>话术原则:</strong> 所有项目回答都按 STAR 法则展开(Situation→Task→Action→Result),每个技术点都能对应到具体做过的事情。不说自己没做过的,不夸大,但要把做过的事情说清楚、说深入。
+      </div>
+
+      <!-- ========== 趣谷集项目 ========== -->
+      <h4 style="font-size:15px;color:var(--accent-2);margin:18px 0 10px;padding-left:10px;border-left:4px solid var(--accent-2);">趣谷集 — 二次元周边聚合平台 (实习项目)</h4>
+
       <div class="script-box">
-        <span class="script-label">个人项目 - AI问答链路</span>
-        <p><strong>Situation:</strong> 我在个人项目中尝试实现IP角色智能问答,用户问"这个角色有哪些周边",需要结合商品数据、评价和IP人设来回答。</p>
-        <p><strong>Task:</strong> 我负责RAG问答后端链路的设计、编码和本地联调。</p>
-        <p><strong>Action:</strong> 离线阶段:多源数据(商品/评价/IP人设)按语义段落切分后向量化存入向量库。在线阶段:用户问题同时走ES关键词检索和向量语义检索(混合召回),合并去重后取Top5构造Prompt,包含角色设定和召回片段,交给LLM生成。商品实时价格和库存通过Function Calling调用业务接口补全,避免模型幻觉。模型超时用Sentinel熔断 + 降级返回ES检索结果。</p>
-        <p><strong>Result:</strong> 在本地测试数据上,混合召回比单一关键词检索更容易命中相关片段。项目没有对外商业上线,因此我会把结果表述为测试观察,不会把它包装成线上准确率或用户增长数据。</p>
+        <span class="script-label">模块1:微服务架构与登录认证</span>
+        <p><strong>Situation:</strong> 趣谷集是一个二次元周边聚合平台,采用Spring Cloud Alibaba拆分为10+微服务模块。用户有多端登录(APP/小程序/H5)的需求,需要保证不同端的登录态互不影响,同时支持账号强制下线和Token自动续期。另外,微服务之间调用频繁,如果下游服务故障不能影响上游核心链路。</p>
+        <p><strong>Task:</strong> 我参与登录会话管理模块的开发,以及跨服务调用降级方案的实现。</p>
+        <p><strong>Action:</strong></p>
+        <p>① <strong>JWT + Redis 双存储方案:</strong> JWT 载荷中存用户基本信息和设备类型标识,Redis 中存 Token 的状态(白名单/黑名单)。登录时生成 Token 并存入 Redis,校验时先验证 JWT 签名,再查 Redis 确认 Token 有效。</p>
+        <p>② <strong>多端登录态隔离:</strong> Redis Key 按设备类型区分前缀(如 token:app:、token:mini:),同一账号在不同端登录互不影响;同端新登录会替换旧 Token,实现单端单点登录。</p>
+        <p>③ <strong>强制下线:</strong> 管理员踢人或用户主动登出时,直接删除 Redis 中对应的 Token 或加入黑名单,下次请求校验时立即失效。</p>
+        <p>④ <strong>滑动续期:</strong> Token 快过期时(比如剩余时间不足1/3),自动生成新 Token 返回给前端,用户无感知续期,避免操作中途掉线。</p>
+        <p>⑤ <strong>OpenFeign + Sentinel 跨服务降级:</strong> Feign 接口上配置 fallback 类,下游服务不可用时走降级逻辑,返回默认值或兜底数据,不抛异常给用户。核心接口(如登录、支付)配更高的限流阈值,非核心接口可以快速失败。</p>
+        <p><strong>Result:</strong> 登录模块支持多端隔离登录,强制下线和续期功能正常工作。Sentinel 降级在下游服务超时或异常时能快速返回兜底结果,核心链路不受非核心服务故障影响,提升了整体系统的稳定性和容错能力。</p>
       </div>
 
       <div class="script-box">
-        <span class="script-label">项目实践 - 传感器到前端</span>
-        <p><strong>Situation:</strong> 在智慧停车项目实践中,我需要模拟实时监控车位状态、设备异常和停车计费,让传感器数据能在秒级推送到前端。</p>
-        <p><strong>Task:</strong> 我设计并实现了硬件数据接入、阈值告警和实时推送链路。</p>
-        <p><strong>Action:</strong> Controller层校验设备编号+API Key后落库,服务层按配置阈值判断是否告警。告警通过WebSocket实时推送到前端,用ConcurrentHashMap管理session。停车计费和车位状态联动,Activiti7编排巡检和维修审批流程,BusinessKey关联业务单据。设备重复上报用幂等Key(设备编号+时间戳)去重。</p>
-        <p><strong>Result:</strong> 在本地联调和压测中,告警链路能够稳定完成推送;我重点验证了重复上报、断线重连和异常阈值等场景。审批流程让运维操作可追溯,BusinessKey让每条流程都能定位到具体业务单据。</p>
+        <span class="script-label">模块2:AI 智能问答(RAG)</span>
+        <p><strong>Situation:</strong> 趣谷集平台有很多二次元IP角色,用户经常问"某某角色有哪些周边"、"这个谷子是什么材质"之类的问题,纯靠人工客服效率低。希望做一个IP角色智能问答系统,让用户能快速得到答案,同时用角色口吻回答增加代入感。</p>
+        <p><strong>Task:</strong> 我参与RAG智能问答系统的开发,包括知识库构建、混合召回和角色化回答等部分。</p>
+        <p><strong>Action:</strong></p>
+        <p>① <strong>多源知识库构建:</strong> 把商品信息、用户评价、IP人设资料等多源数据收集起来,按语义段落进行分块(不是固定长度切,而是按商品维度、评价维度、人设维度分开切块),然后通过 Embedding 模型向量化,存入 ES 的向量索引中。</p>
+        <p>② <strong>双路混合召回:</strong> 用户提问时,同时走 ES 关键词检索(BM25)和向量语义检索(KNN)两路召回。关键词检索对专有名词、编号类查询准确,向量检索能找到语义相关但用词不同的结果,两者互补。然后用 RRF(倒数排名融合)算法把两路结果合并排序,不需要手动调权重。</p>
+        <p>③ <strong>IP意图识别与角色化回答:</strong> 先识别用户问题涉及哪个 IP 角色,然后在 Prompt 中加入该角色的人设设定(说话风格、口头禅、背景故事),让 LLM 以角色口吻回答商品相关问题。比如"初音未来"的回答会比较活泼,用"喵~"之类的语气词。</p>
+        <p>④ <strong>Function Calling 补全实时数据:</strong> 商品价格、库存、是否在售这些实时变化的数据,不放到向量库里(容易过时),而是通过 Function Calling 调用业务接口实时查询,拼到回答里,避免模型用旧数据产生幻觉。</p>
+        <p>⑤ <strong>兜底降级:</strong> LLM 调用超时或失败时,用 Sentinel 熔断,降级为直接返回 ES 检索结果列表,虽然不如自然语言友好,但至少能给用户有用的信息。</p>
+        <p><strong>Result:</strong> 混合召回比单一关键词检索的命中率和相关性都有提升,角色化回答让用户反馈更有趣味性。Function Calling 保证了价格库存等实时信息的准确性,不会出现模型瞎说价格的情况。</p>
+      </div>
+
+      <div class="script-box">
+        <span class="script-label">模块3:Elasticsearch 全文搜索</span>
+        <p><strong>Situation:</strong> 平台有周边资讯、晒帖社区等大量内容,用户需要通过关键词搜索找到感兴趣的内容。MySQL 的 like 查询太慢,满足不了全文检索的需求,而且搜索是高频操作,不能拖慢主业务。</p>
+        <p><strong>Task:</strong> 我参与搭建 Elasticsearch 全文检索服务,包括索引设计、数据同步和查询优化。</p>
+        <p><strong>Action:</strong></p>
+        <p>① <strong>ES + IK 分词器:</strong> 部署 Elasticsearch,安装 IK 中文分词器,配置自定义词典(二次元专有名词、角色名、品牌名等),确保搜索时能正确分词,比如"吧唧"不会被拆成"吧"和"唧"。</p>
+        <p>② <strong>RabbitMQ 异步同步索引:</strong> 内容新增、更新、删除时,主业务服务不直接调用 ES,而是发一条消息到 RabbitMQ,搜索服务消费消息后更新 ES 索引。这样解耦了主业务和搜索服务,搜索服务挂了不影响发帖,消息还能堆积等恢复后继续消费。</p>
+        <p>③ <strong>瘦索引 + MySQL 补全:</strong> ES 索引里只存搜索需要的关键字段(标题、摘要、分类、id 等),不存完整内容(比如富文本、大图),索引体积小,搜索快。搜索返回结果后,用 id 通过 OpenFeign 远程调用对应业务服务补全完整数据。</p>
+        <p>④ <strong>索引独立容错:</strong> 不同类型的内容(资讯、晒帖、商品)建不同的索引,各自独立。某一个索引出问题,其他类型的搜索还能用,不会全站搜索都挂掉。查询时如果某个索引查询失败, catch 异常后返回其他索引的结果,并标记该类型暂不可用。</p>
+        <p><strong>Result:</strong> ES 全文搜索比 MySQL like 快很多,毫秒级返回结果。异步同步让主业务接口不受搜索服务影响,响应更稳定。瘦索引方案节省了 ES 存储空间,也提升了查询性能。独立容错设计保证了单个索引异常时整体搜索还能用。</p>
+      </div>
+
+      <div class="script-box">
+        <span class="script-label">模块4:Redis 高并发互动数据</span>
+        <p><strong>Situation:</strong> 平台的点赞、收藏、浏览量等互动操作非常频繁,尤其是热门帖子瞬间可能有大量点赞请求。如果每次都直接写 MySQL,数据库压力太大,响应也慢,高并发下容易出问题。</p>
+        <p><strong>Task:</strong> 我参与高并发点赞、收藏功能的开发,用 Redis 扛高并发写,异步持久化到 MySQL。</p>
+        <p><strong>Action:</strong></p>
+        <p>① <strong>Redis Hash 聚合统计:</strong> 把一个帖子的点赞数、收藏数、浏览量、评论数等统计字段,都放到同一个 Hash 结构里(key = note:stat:{noteId}),用 HINCRBY 做原子递增。这样一次就能拿到所有统计数据,不用查好几个 key。</p>
+        <p>② <strong>Set 自动去重做收藏:</strong> 收藏功能用 Set 存储用户收藏的帖子 ID(或帖子的收藏用户集合),Set 天然去重,不用担心用户重复收藏。判断是否收藏直接 SISMEMBER,效率很高。</p>
+        <p>③ <strong>String + INCR 单日限频:</strong> 点赞用 String + INCR 计数器做单日限频,Key 里带上日期(like:limit:{userId}:{date}),设置当日过期。用户每天点赞有上限,防止刷赞。</p>
+        <p>④ <strong>Quartz 定时批量持久化:</strong> Redis 里的统计数据不是每次变更都写 MySQL,而是用 Quartz 定时任务(比如每5分钟),批量把 Hash 中的统计数据刷到 MySQL。用最终一致性换取高写入性能。</p>
+        <p>⑤ <strong>数据一致性兜底:</strong> 用户点赞后立即能看到计数增加(读 Redis),即使定时任务还没刷到 MySQL 也不影响体验。定时任务执行失败有重试机制,极端情况可以用对账脚本校准 Redis 和 MySQL 的数据。</p>
+        <p><strong>Result:</strong> 点赞收藏等互动操作的响应速度从百毫秒级降到了毫秒级,用户体验明显提升。高并发场景下 MySQL 压力大大降低,不会因为点赞操作拖垮数据库。通过定时批量持久化,在保证用户体验的同时,最终数据也能落到 MySQL 持久化存储。</p>
+      </div>
+
+      <div class="script-box">
+        <span class="script-label">模块5:工程实践</span>
+        <p><strong>Situation:</strong> 项目中有一些通用工程问题,比如文件存储方式需要根据部署环境切换、Redis Key 散落在各处不好维护、商场区域层级需要构建树形结构等。这些问题虽然不是核心业务,但处理不好会影响开发效率和代码可维护性。</p>
+        <p><strong>Task:</strong> 我参与了部分工程化实践,包括文件存储方案优化、Redis Key 规范管理和区域树构建优化。</p>
+        <p><strong>Action:</strong></p>
+        <p>① <strong>策略模式 + @ConditionalOnProperty 实现多文件存储切换:</strong> 定义 FileStorage 接口,包含 upload、delete、getUrl 等方法。然后写多个实现类:本地存储、MinIO、阿里云 OSS、七牛云、FastDFS。每个实现类用 @ConditionalOnProperty 注解,根据配置文件中的 file.storage.type 值来决定是否实例化。业务层直接注入 FileStorage 接口,调用统一方法,完全不知道底层用的是什么存储。切换存储方式只改一行配置,不用动业务代码。</p>
+        <p>② <strong>枚举类 RedisKeys 统一管理 Key:</strong> 设计 RedisKeys 枚举类,每个枚举项包含 Key 前缀、TTL、时间单位。提供 buildKey(String... params) 方法把参数拼到前缀后面生成完整 Key。所有业务模块的 Redis Key 都从这个枚举里取,命名规范统一,TTL 集中配置,新增 Key 一目了然,减少手写拼写错误。</p>
+        <p>③ <strong>递归 + 优化版区域树构建:</strong> 商场区域有父子层级(楼层→区域→店铺),需要构建树形结构返回给前端。最初用递归方式查询,有 N+1 问题。后来优化为一次性全量查询该商场的所有区域,放到 Map 里(id 作为 key),然后遍历一遍找各自的父节点挂上去。时间复杂度 O(n),只查一次数据库。面包屑导航也用类似思路,从当前节点向上找父节点拼路径。</p>
+        <p><strong>Result:</strong> 文件存储切换对业务零侵入,新增存储方式只需加一个实现类,符合开闭原则。Redis Key 统一管理后,代码可读性和可维护性提升,没有再出现 Key 命名冲突或 TTL 乱设的问题。区域树优化后,查询性能从 N+1 次 DB 调用降为 1 次,响应速度明显提升。</p>
+      </div>
+
+      <!-- ========== 云泊车海项目 ========== -->
+      <h4 style="font-size:15px;color:var(--accent-2);margin:18px 0 10px;padding-left:10px;border-left:4px solid var(--accent-2);">云泊车海 — 多维传感智慧停车场系统 (比赛项目 · 国家三等奖)</h4>
+
+      <div class="script-box">
+        <span class="script-label">模块1:架构与数据库优化</span>
+        <p><strong>Situation:</strong> 云泊车海是一个智慧停车场系统,基于 RuoYi 企业级架构搭建,整合红外对管、视觉识别、水位/烟雾/热成像等多源传感器数据。业务表比较多,持久层最开始用的是原生 MyBatis,重复 SQL 多,开发效率低,而且数据删除都是物理删,出了问题不好追溯。</p>
+        <p><strong>Task:</strong> 我参与业务表设计,以及把持久层从 MyBatis 重构为 MyBatis-Plus 的工作。</p>
+        <p><strong>Action:</strong></p>
+        <p>① <strong>15+ 张业务表设计:</strong> 参与设计车位表、停车场表、订单表、传感器表、结算单表、用户表、套餐表等15+张业务表。设计时考虑表之间的关联关系、索引设计、字段类型选择。</p>
+        <p>② <strong>@TableLogic 软删除:</strong> 使用 MyBatis-Plus 的 @TableLogic 注解实现逻辑删除,不是真的删数据,而是把 deleted 字段设为 1。查询时自动过滤已删除的数据。这样数据可追溯,误删了也能恢复,对于停车场这种需要留痕的系统很重要。</p>
+        <p>③ <strong>MyBatis 重构为 MyBatis-Plus:</strong> 把原来 XML 里写的大量基础 CRUD SQL 替换掉,直接继承 BaseMapper 就有了通用增删改查方法。用 LambdaQueryWrapper 做条件拼接,类型安全,IDE 能自动补全,写错字段名编译就能发现,不会等到运行时报错。</p>
+        <p>④ <strong>分页查询:</strong> 配置 MyBatis-Plus 分页插件,配合 LambdaQueryWrapper 实现动态条件分页查询。前端传什么条件就拼什么条件,不需要写一堆 if 判断。</p>
+        <p><strong>Result:</strong> 重构后重复 SQL 大大减少,开发效率提升。LambdaQueryWrapper 的类型安全让字段错误在编译期就能发现,减少了运行时 bug。逻辑删除保证了数据可追溯,符合项目对数据安全的要求。这个项目最终获得了第十八届中国大学生计算机设计大赛国家三等奖。</p>
+      </div>
+
+      <div class="script-box">
+        <span class="script-label">模块2:硬件接入与实时推送</span>
+        <p><strong>Situation:</strong> 停车场有多种传感器设备(红外对管、温湿度、烟雾、水位、热成像等),需要把传感器数据实时传到后端系统,经过处理后再实时推送到前端大屏展示。传感器数据上报频率高,而且要保证数据是真实设备发来的,不能随便什么请求都接收。</p>
+        <p><strong>Task:</strong> 我负责硬件接入接口设计、设备鉴权,以及 WebSocket 实时告警推送的实现。</p>
+        <p><strong>Action:</strong></p>
+        <p>① <strong>HardwareApiController 硬件接入:</strong> 设计统一的硬件数据接入接口,接收不同类型传感器上报的数据。接口按设备类型分发处理,红外数据更新车位状态,温湿度/烟雾数据做环境监测。</p>
+        <p>② <strong>设备编码 + API Key 鉴权:</strong> 每个传感器设备有唯一的设备编码和对应的 API Key。数据上报时,请求头里带上 API Key,后端校验设备编码和 API Key 是否匹配,验证通过才允许数据入库。防止伪造数据或未授权设备接入。</p>
+        <p>③ <strong>阈值告警判断:</strong> 传感器数据入库后,实时和配置的阈值比较(比如烟雾浓度超过阈值、温度过高、水位超标)。如果超过阈值,生成告警记录,同时触发实时推送。</p>
+        <p>④ <strong>WebSocket 长连接推送:</strong> 前端大屏和后端建立 WebSocket 长连接,用 ConcurrentHashMap 管理 session,key 是用户/大屏标识。有告警时,通过对应的 WebSocket session 主动把告警消息推送到前端,不需要前端轮询,实时性好,秒级就能看到。</p>
+        <p>⑤ <strong>幂等去重:</strong> 传感器可能重复上报同一条数据,用幂等 Key(设备编号 + 时间戳)去重,同一条数据不会重复处理和重复告警。</p>
+        <p><strong>Result:</strong> 传感器数据能够稳定接入并鉴权,异常告警可以通过 WebSocket 秒级推送到前端大屏,管理人员能及时发现问题。幂等去重保证了数据不会重复处理,避免了重复告警的干扰。</p>
+      </div>
+
+      <div class="script-box">
+        <span class="script-label">模块3:Activiti7 工作流审批</span>
+        <p><strong>Situation:</strong> 停车场管理中有很多审批场景,比如设备巡检申请、员工请假、套餐审核等。如果每个审批都写一套逻辑,代码重复不说,流程变了还要改代码,很麻烦。需要用工作流引擎来统一管理审批流程,让审批逻辑和业务代码解耦。</p>
+        <p><strong>Task:</strong> 我参与 Activiti7 工作流的集成开发,实现设备巡检、请假审批、套餐审核等多个业务审批流。</p>
+        <p><strong>Action:</strong></p>
+        <p>① <strong>流程定义与部署:</strong> 用 BPMN 2.0 规范设计流程图(开始节点→用户任务→网关判断→结束节点),定义每个审批节点的处理人、候选人或候选组。把流程定义文件部署到 Activiti 引擎中。</p>
+        <p>② <strong>BusinessKey 绑定业务单据:</strong> 每个流程实例通过 BusinessKey 和业务单据关联起来(比如巡检审批的 BusinessKey 就是巡检单的 ID)。这样既能通过流程实例查到对应业务单据,也能通过业务单据反查审批流程,双向关联。</p>
+        <p>③ <strong>完整审批闭环:</strong> 实现了流程发起(启动流程实例并提交第一个节点)、待办任务列表(查询当前用户需要处理的任务)、已办任务列表(查询历史处理过的任务)、审批通过/驳回、审批历史追溯(查看每一步是谁审批的、意见是什么、时间)、流程图实时渲染(在页面上显示流程图,高亮当前节点)、流程撤销等完整功能。</p>
+        <p>④ <strong>审批逻辑与业务代码解耦:</strong> 业务代码只负责发起流程和处理审批结果,具体的流程流转、节点分配、任务分发都由 Activiti 引擎管理。流程变更只需要改 BPMN 文件重新部署,不用改业务代码。</p>
+        <p><strong>Result:</strong> 多个业务场景的审批流都通过 Activiti7 统一管理,开发效率提升,流程变更更灵活。BusinessKey 让业务单据和流程实例一一对应,方便查询和追溯。审批历史完整记录,满足管理审计的需求。</p>
+      </div>
+
+      <div class="script-box">
+        <span class="script-label">模块4:停车计费与车位状态联动</span>
+        <p><strong>Situation:</strong> 停车场的核心业务就是停车计费和车位管理。车辆入场开始计费,出场结算费用,同时车位状态要实时变化(空闲→占用→空闲)。红外传感器检测到车辆进出后要联动更新车位状态,费用结算后要释放车位并清除缓存,整个过程需要保证数据一致性。</p>
+        <p><strong>Task:</strong> 我负责停车场核心计费模块和车位管理模块的开发。</p>
+        <p><strong>Action:</strong></p>
+        <p>① <strong>规则驱动的计费流程:</strong> 基于规则驱动实现"入场→计费→出场结算"的完整流程。入场时记录进场时间和车位;出场时根据停车时长、车型、收费规则计算费用;支付成功后生成结算单并释放车位。封装 DateUtils 工具类统一处理停车时长计算、跨日计费、免费时长扣除等逻辑。</p>
+        <p>② <strong>车位状态机管理生命周期:</strong> 定义车位状态枚举(空闲/占用/维修/预约),用状态机思想管理车位的生命周期。不是随便 setStatus,而是每个状态变更都有对应的方法(比如 occupy()占用、release()释放、repair()维修),非法状态转换直接抛异常,保证状态流转的正确性。</p>
+        <p>③ <strong>传感器数据联动更新:</strong> 红外传感器上报车辆进出场数据后,后端接收数据并联动更新车位占用状态。入场检测→车位变占用→创建停车订单;出场检测→计算费用→等待支付→支付成功→车位变空闲。</p>
+        <p>④ <strong>缓存与一致性:</strong> 车位剩余数量缓存到 Redis,下单时扣减余位,结算后增加余位并清除缓存。用事务保障订单创建、车位状态变更、缓存更新的一致性,要么都成功要么都回滚,避免出现"车位显示占用但没有订单"之类的数据不一致问题。</p>
+        <p><strong>Result:</strong> 停车计费流程完整跑通,能够正确计算各种场景下的停车费用。车位状态机保证了状态流转的正确性,不会出现非法状态。通过事务保障了软硬件数据的一致性,传感器数据和订单数据能够对应上。</p>
       </div>
 
       <h3 id="hot-followup" class="sub-title">12.4 高频追问汇总</h3>
@@ -3252,7 +3370,227 @@ flowchart TB
       </div>
     </section>
 
-    <!-- ============ 页脚 ============ -->
+    
+    <!-- ============ 13. 项目场景深度追问 ============ -->
+    <section id="project-deep-dive">
+      <h2 class="section-title">13. 项目场景深度追问</h2>
+      <p class="section-desc">基于趣谷集和云泊车海项目的真实场景,准备好面试官的深度追问。</p>
+
+      <h3 id="deepdive-table" class="sub-title">13.1 数据表与架构设计</h3>
+
+      <div class="answer">
+        <p><strong>问: ES为什么用瘦索引+MySQL补全,而不是把所有字段都存ES?</strong></p>
+        <p>答:主要有几个考虑:</p>
+        <ol>
+          <li><strong>存储成本:</strong> ES 是内存密集型的,存太多字段占空间,索引也会变大,影响查询性能。</li>
+          <li><strong>数据一致性:</strong> 内容的完整数据(比如富文本、图片列表)还是以 MySQL 为准,ES 只存搜索用的关键字段,减少同步字段,降低不一致的概率。</li>
+          <li><strong>独立容错:</strong> 搜索结果只返回 id 和关键信息,具体数据从业务服务查,即使 ES 挂了,业务服务还能用,降级更方便。</li>
+          <li><strong>职责单一:</strong> ES 就干搜索的事,数据存储还是交给 MySQL,架构更清晰。</li>
+        </ol>
+      </div>
+
+      <div class="answer">
+        <p><strong>问: 为什么用MQ异步同步ES,而不是同步调用?</strong></p>
+        <p>答:同步调用的问题:</p>
+        <ol>
+          <li><strong>耦合度高:</strong> 发帖接口要直接调用 ES 服务,ES 挂了发帖都失败,影响核心业务。</li>
+          <li><strong>响应慢:</strong> 多了一次远程调用的耗时,用户等待时间变长。</li>
+          <li><strong>不能削峰:</strong> 批量发帖时 ES 可能被打垮。</li>
+        </ol>
+        <p>用 MQ 异步的好处:解耦(发消息就返回,不关心 ES 什么时候处理)、削峰(消息堆积慢慢消费)、容错(ES 挂了消息不丢,恢复后继续消费)。代价是有一定延迟(秒级),但搜索场景允许短暂不一致。</p>
+      </div>
+
+      <div class="answer">
+        <p><strong>问: Redis计数定时刷MySQL,中途Redis挂了数据不就丢了吗?</strong></p>
+        <p>答:这确实是个问题,我们的处理思路是:</p>
+        <ol>
+          <li><strong>Redis高可用:</strong> 用主从+哨兵/集群,尽量避免 Redis 挂掉。</li>
+          <li><strong>接受最终一致:</strong> 点赞、浏览量这种数据,丢几条对业务影响不大,用户感知不强。重要性远不如支付、订单数据。</li>
+          <li><strong>兜底方案:</strong> 如果 Redis 真挂了,可以临时切换为直接写 MySQL(虽然慢但能用),或者等 Redis 恢复后,从 MySQL 的点赞记录表里重新统计一遍刷回 Redis。</li>
+          <li><strong>AOF持久化:</strong> Redis 开 AOF 持久化,即使宕机重启也能恢复大部分数据,损失的只是最后一秒的数据。</li>
+        </ol>
+      </div>
+
+      <h3 id="deepdive-rag" class="sub-title">13.2 RAG 相关追问</h3>
+
+      <div class="answer">
+        <p><strong>问: RAG中你觉得最影响效果的是哪一步?</strong></p>
+        <p>答:我觉得召回阶段最关键。如果召回的内容不对,后面 Prompt 写得再好、模型再强也答不对,就是"垃圾进垃圾出"。</p>
+        <p>召回的影响因素:分块策略(太大了噪声多,太小了上下文不全)、Embedding 模型质量(不同模型在不同领域效果不一样)、检索方式(单一路径覆盖不全,混合召回复盖率更高)。</p>
+        <p>我们项目里就是把单一 ES 关键词检索改成了双路混合召回,效果提升最明显。当然 Prompt 工程和模型选择也重要,但召回是基础。</p>
+      </div>
+
+      <div class="answer">
+        <p><strong>问: 怎么评估RAG的效果?</strong></p>
+        <p>答:我们当时主要用的是人工评测,因为项目规模不大,整理了几十道测试题,从三个维度评估:</p>
+        <ol>
+          <li><strong>准确率:</strong> 回答的信息是否正确,有没有幻觉。</li>
+          <li><strong>相关性:</strong> 回答是否针对问题,有没有答非所问。</li>
+          <li><strong>角色一致性:</strong> 回答的口吻是否符合 IP 角色设定。</li>
+        </ol>
+        <p>更专业的做法可以用 RAGAS 之类的评估框架,自动算忠实度、答案相关性、上下文相关性这些指标。如果上线了,还可以看用户的点赞点踩反馈。</p>
+      </div>
+
+      <h3 id="deepdive-failure" class="sub-title">13.3 故障与兜底</h3>
+
+      <div class="answer">
+        <p><strong>问: 如果MQ消息堆积了怎么办?</strong></p>
+        <p>答:先找原因,再对症下药:</p>
+        <ul>
+          <li><strong>消费者能力不够:</strong> 增加消费者数量,或者优化消费逻辑(比如批量处理)。</li>
+          <li><strong>消息发送量突增:</strong> 上游限流,或者临时加消费者。</li>
+          <li><strong>消费者卡住了:</strong> 看日志是不是有死循环、阻塞调用、慢SQL,修复后恢复。</li>
+        </ul>
+        <p>我们项目里搜索服务的消费者如果处理慢了,会先告警,然后可以扩容消费者实例。另外死信队列也很重要,处理失败的消息进死信队列,不会一直重试占着资源,后续可以人工排查后重新投递。</p>
+      </div>
+
+      <div class="answer">
+        <p><strong>问: WebSocket连接断了怎么办?</strong></p>
+        <p>答:WebSocket 断连是常有的事,我们的处理:</p>
+        <ol>
+          <li><strong>心跳检测:</strong> 服务端和客户端都用心跳机制,定期发 ping/pong,检测连接是否还活着。</li>
+          <li><strong>断线重连:</strong> 前端做断线重连逻辑,断开后自动尝试重连,指数退避,不会无限重连打服务端。</li>
+          <li><strong>消息补发:</strong> 重连后,客户端可以请求一段时间内的历史消息,避免漏掉断连期间的告警。重要告警消息在数据库有记录,不怕丢。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 14. 设计模式与工程实践 ============ -->
+    <section id="design-pattern">
+      <h2 class="section-title">14. 设计模式与工程实践</h2>
+      <p class="section-desc">项目中实际用到的设计模式和工程化实践,比背书更有说服力。</p>
+
+      <h3 id="strategy-pattern" class="sub-title">14.1 策略模式 + 条件注解 文件存储切换</h3>
+
+      <div class="answer">
+        <p><strong>背景:</strong> 项目需要支持多种文件存储方式(本地、MinIO、阿里云OSS、七牛云、FastDFS),不同部署环境用不同的存储,不能每次改代码。</p>
+        <p><strong>实现方案:</strong></p>
+        <ol>
+          <li>定义 FileStorage 接口,定义 upload、delete、getUrl 等方法。</li>
+          <li>多个实现类:LocalFileStorage、MinioFileStorage、OssFileStorage 等。</li>
+          <li>用 @ConditionalOnProperty(name = "file.storage.type", havingValue = "minio") 标注每个实现类,根据配置自动实例化。</li>
+          <li>Service 层直接注入 FileStorage 接口,调用统一方法,完全不关心底层是哪种存储。</li>
+        </ol>
+        <p><strong>好处:</strong> 对上层业务零侵入,切换存储只改配置;新增存储方式只需加一个实现类,符合开闭原则。</p>
+      </div>
+
+      <h3 id="redis-key-enum" class="sub-title">14.2 枚举类统一管理 Redis Key</h3>
+
+      <div class="answer">
+        <p><strong>问题:</strong> Redis Key 散落在各个 Service 里,命名不统一,TTL 到处写,容易冲突和维护困难。</p>
+        <p><strong>方案:</strong> RedisKeys 枚举类统一管理:</p>
+        <ul>
+          <li><strong>前缀管理:</strong> 每个业务模块有独立前缀(USER_TOKEN:、NOTE_LIKE: 等),避免 key 冲突。</li>
+          <li><strong>TTL 管理:</strong> 每个枚举项带过期时间和时间单位,统一设置。</li>
+          <li><strong>构建方法:</strong> buildKey(String... params) 方法生成完整 key。</li>
+        </ul>
+        <p><strong>好处:</strong> 命名规范统一,TTL 集中配置可调整,新增 key 一目了然,减少手写错误。</p>
+      </div>
+
+      <h3 id="other-patterns" class="sub-title">14.3 项目中用到的其他设计模式</h3>
+
+      <div class="answer">
+        <ul>
+          <li><strong>建造者模式:</strong> ES 查询条件用 SearchSourceBuilder 链式调用构建,代码清晰。</li>
+          <li><strong>模板方法模式:</strong> Spring 的 JdbcTemplate、RedisTemplate,通用逻辑在父类,具体步骤子类实现。</li>
+          <li><strong>观察者模式:</strong> Spring 事件机制(ApplicationEvent + @EventListener),解耦业务逻辑。</li>
+          <li><strong>单例模式:</strong> Spring Bean 默认单例,枚举类天然单例。</li>
+          <li><strong>工厂模式:</strong> ThreadFactory、SqlSessionFactory。</li>
+          <li><strong>状态模式:</strong> 车位状态机(空闲/占用/维修/预约),每个状态对应不同行为。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 15. 高并发秒杀 ============ -->
+    <section id="seckill">
+      <h2 class="section-title">15. 高并发场景拓展</h2>
+      <p class="section-desc">秒杀是高并发的典型场景,涉及缓存、队列、锁、限流等多个知识点的综合运用。</p>
+
+      <h3 id="seckill-flow" class="sub-title">15.1 秒杀完整流程设计</h3>
+
+      <div class="answer">
+        <p>秒杀整体链路:前端 → CDN → Gateway → 秒杀服务 → 库存校验 → 下单 → 支付</p>
+        <ol>
+          <li><strong>活动预热:</strong> 秒杀开始前,商品信息、库存数量预热到 Redis。</li>
+          <li><strong>入口限流:</strong> 前端按钮置灰防重复;Gateway 按用户限流;Sentinel 按 QPS 限流。</li>
+          <li><strong>库存预扣:</strong> Redis 预扣减库存,Lua 脚本保证原子性,库存不足直接返回失败。</li>
+          <li><strong>异步下单:</strong> 预扣成功后发 MQ,立即返回"排队中"。</li>
+          <li><strong>消费下单:</strong> 消费者取消息,真正执行创建订单、扣 DB 库存等操作。</li>
+          <li><strong>结果轮询:</strong> 前端轮询订单状态接口。</li>
+        </ol>
+        <div class="tip-box">
+          <strong>核心思路:</strong> 同步串行 → 异步并行,Redis 挡无效请求,MQ 削峰填谷,DB 只处理成功订单。
+        </div>
+      </div>
+
+      <h3 id="seckill-lua" class="sub-title">15.2 Lua 脚本防超卖原理</h3>
+
+      <div class="answer">
+        <p>Redis 单线程执行 Lua 脚本,整个脚本是原子的。把"查库存 + 扣库存"两个操作合并成一个原子操作。</p>
+        <pre><code>local stock = tonumber(redis.call('get', KEYS[1]))
+if stock == nil or stock &lt; tonumber(ARGV[1]) then
+    return 0
+end
+redis.call('decrby', KEYS[1], ARGV[1])
+return 1</code></pre>
+      </div>
+
+      <h3 id="seckill-cache" class="sub-title">15.3 三级缓存设计</h3>
+
+      <div class="answer">
+        <p>一级 CDN(静态资源)、二级 Redis(动态数据)、三级本地缓存 Caffeine(热点数据,JVM 内,短 TTL)。</p>
+        <p>更新策略:后台修改后先更 DB,再删 Redis 缓存,本地缓存靠短 TTL 自动过期。</p>
+      </div>
+    </section>
+
+    <!-- ============ 16. HR面试 ============ -->
+    <section id="hr-interview">
+      <h2 class="section-title">16. HR 面试与软技能</h2>
+      <p class="section-desc">技术面过了不代表稳,HR面也需要认真准备。</p>
+
+      <h3 id="hr-difficulty" class="sub-title">16.1 项目中最大的难点是什么?怎么解决的?</h3>
+
+      <div class="script-box">
+        <span class="script-label">参考回答(RAG效果优化)</span>
+        <p>我觉得最大的难点是 RAG 智能问答的效果调优。最开始做出来的时候,回答经常答非所问,或者漏掉重要的商品信息,角色感也不强。</p>
+        <p><strong>分析过程:</strong> 我把问题拆成了召回和生成两部分来看。先看召回的内容对不对——把用户问题和召回的 Top 片段打印出来对比,发现有些问题关键词检索命中了但语义不相关,有些问题语义相关但关键词不匹配,单一检索方式覆盖不全。</p>
+        <p><strong>解决过程:</strong></p>
+        <ol>
+          <li>把单一路径的 ES 关键词检索改成了 ES + 向量的双路召回,用 RRF 融合排序,两种方式互补;</li>
+          <li>文本分块的时候,不是固定长度切,而是按商品维度、评价维度、人设维度分开切块,保证语义完整;</li>
+          <li>Prompt 里加了角色设定和"只能根据资料回答,不知道就说不知道"的约束,减少幻觉同时增强角色感;</li>
+          <li>商品价格和库存这种实时数据,用 Function Calling 调接口补,不让模型瞎编。</li>
+        </ol>
+        <p><strong>结果:</strong> 调整后常见问题的回答准确率明显提升,答非所问的情况少了很多,角色化回答也更有代入感。</p>
+      </div>
+
+      <h3 id="hr-career" class="sub-title">16.2 为什么选择Java方向?职业规划是什么?</h3>
+
+      <div class="script-box">
+        <span class="script-label">参考回答</span>
+        <p>选择 Java 主要是因为它生态成熟、应用场景广,从企业级应用到互联网后端都用得上,学习资源也多,入门后能接触到完整的工程体系。</p>
+        <p>职业规划上,我希望前1-2年把后端基础打扎实,熟练掌握业务系统开发和常见中间件的使用;3年左右希望能独立负责一个模块或小型系统,在架构设计和性能优化上有更深的积累;长期来看,我对 AI 应用开发也很感兴趣,希望能把 Java 后端经验和 AI 结合起来,做更有价值的产品。</p>
+      </div>
+
+      <h3 id="hr-strength" class="sub-title">16.3 你的优点和缺点?</h3>
+
+      <div class="script-box">
+        <span class="script-label">参考回答</span>
+        <p><strong>优点:</strong> 一是学习能力比较强,新技术我能快速上手并用到项目里,比如 RAG 相关的东西,我从完全不了解到能搭出完整链路只用了两三周;二是做事比较踏实,遇到问题不会轻易放弃,会自己查资料、做实验去解决,实在解决不了再请教。</p>
+        <p><strong>缺点:</strong> 一是经验还不够丰富,生产环境的大规模集群治理、线上故障排查这些经历还比较少,还需要更多实战积累;二是有时候容易钻技术细节,在一些不那么重要的问题上花太多时间,对整体进度的把控还需要加强。</p>
+      </div>
+
+      <h3 id="hr-salary" class="sub-title">16.4 期望薪资怎么回答?</h3>
+
+      <div class="script-box">
+        <span class="script-label">参考思路</span>
+        <p>"我对薪资的期望是基于岗位要求、我的能力和市场水平综合考虑的。我更看重这个岗位的成长空间和团队氛围,薪资方面只要在合理范围内、和我的能力匹配,我都可以接受。想先了解一下咱们这个岗位的薪资范围是多少?"</p>
+      </div>
+    </section>
+
+
+
+<!-- ============ 页脚 ============ -->
     <footer class="footer">
       <p>Java后端面试知识点手册 | 基于吴志鸿简历技能整理 | 12大模块 80+高频题 20+图解</p>
       <p style="font-size:12px;color:var(--muted)">每个技术点都配有项目落点话术和追问准备 | 祝面试顺利,offer拿到手软</p>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Coding 笔试作战手册（精简版）</title>
+    <style>
+        :root {
+            --primary: #6c5ce7; --primary-light: #ede9ff;
+            --accent: #fd79a8; --accent2: #00cec9;
+            --bg: #f5f6fa; --card-bg: #ffffff;
+            --text: #1a1a2e; --text-secondary: #555;
+            --border: #e0e0e0; --code-bg: #1e1e2e; --code-text: #cdd6f4;
+            --success: #00b894; --warning: #fdcb6e; --danger: #e17055;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.7;
+        }
+        .hero {
+            background: linear-gradient(135deg, #6c5ce7 0%, #00cec9 100%);
+            color: white; padding: 36px 24px 28px; text-align: center;
+        }
+        .hero h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+        .hero p { font-size: 0.88rem; opacity: 0.92; }
+        .hero .badge {
+            display: inline-block; background: rgba(255,255,255,0.2);
+            padding: 3px 14px; border-radius: 20px; font-size: 0.78rem; margin-top: 10px;
+        }
+        .container { max-width: 880px; margin: 0 auto; padding: 20px 24px 40px; }
+        .nav {
+            display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 18px;
+        }
+        .nav a {
+            text-decoration: none; font-size: 0.78rem; padding: 3px 10px;
+            border-radius: 16px; background: white; color: var(--primary); border: 1px solid var(--border);
+        }
+        .nav a:hover { background: var(--primary-light); }
+        .section {
+            background: var(--card-bg); border-radius: 10px; margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05); overflow: hidden;
+        }
+        .sec-head {
+            padding: 10px 20px; font-size: 0.95rem; font-weight: 700;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .sec-head .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 24px; height: 24px; background: rgba(0,0,0,0.12);
+            border-radius: 5px; font-size: 0.78rem; flex-shrink: 0;
+        }
+        .sec-body { padding: 14px 20px; }
+        .sec-head.h0 { background: var(--primary-light); color: var(--primary); }
+        .sec-head.h1 { background: #e8f5e9; color: #2e7d32; }
+        .sec-head.h2 { background: #e3f2fd; color: #1565c0; }
+        .sec-head.h3 { background: #fff3e0; color: #e65100; }
+        .sec-head.h4 { background: #fce4ec; color: #c62828; }
+        .sec-head.h5 { background: #f3e5f5; color: #6a1b9a; }
+        .sec-head.h6 { background: #e0f7fa; color: #00838f; }
+        .sec-head.h7 { background: #fff8e1; color: #f57f17; }
+        .sec-body h4 { font-size: 0.85rem; color: var(--primary); margin: 10px 0 4px; }
+        .sec-body p, .sec-body li { color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 4px; }
+        .sec-body ul { padding-left: 18px; margin-bottom: 8px; }
+        .sec-body li { margin-bottom: 4px; }
+        .flow {
+            display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+            justify-content: center; margin: 10px 0; padding: 12px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, #f0f0ff 100%); border-radius: 8px;
+        }
+        .flow-step {
+            background: white; border: 2px solid var(--primary); border-radius: 8px;
+            padding: 6px 10px; font-weight: 700; color: var(--primary);
+            font-size: 0.78rem; text-align: center; min-width: 80px;
+        }
+        .flow-arrow { color: var(--primary); font-size: 1rem; font-weight: 700; }
+        .prompt {
+            background: var(--code-bg); color: var(--code-text); border-radius: 6px;
+            padding: 12px 16px; font-family: 'Consolas', monospace; font-size: 0.78rem;
+            line-height: 1.7; overflow-x: auto; margin: 8px 0;
+        }
+        .prompt .var { color: #fab387; font-weight: 600; }
+        .prompt .label { color: #89b4fa; font-weight: 700; }
+        .prompt .note { color: #6c7086; font-style: italic; }
+        .hint { font-size: 0.72rem; color: #6c7086; text-align: right; margin-top: 2px; }
+        .tip { background: #e3fefd; border-left: 3px solid var(--accent2); border-radius: 6px; padding: 8px 14px; margin: 8px 0; }
+        .tip p { margin: 0; color: var(--text); font-size: 0.85rem; }
+        .warn { background: #fff3e0; border-left: 3px solid var(--warning); border-radius: 6px; padding: 8px 14px; margin: 8px 0; }
+        .warn p { margin: 0; color: var(--text); font-size: 0.85rem; }
+        .danger { background: #ffebee; border-left: 3px solid var(--danger); border-radius: 6px; padding: 8px 14px; margin: 8px 0; }
+        .danger p { margin: 0; color: var(--text); font-size: 0.85rem; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 0.85rem; }
+        th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+        th { background: var(--primary); color: white; font-weight: 600; }
+        tr:nth-child(even) td { background: #f9f9fb; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 4px 0 4px 24px; position: relative; font-size: 0.85rem; border-bottom: 1px dashed var(--border); }
+        .checklist li::before { content: '☑'; position: absolute; left: 0; font-size: 0.9rem; color: var(--success); }
+        .checklist li:last-child { border-bottom: none; }
+        .footer { text-align: center; padding: 16px; color: var(--text-secondary); font-size: 0.78rem; }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.3rem; }
+            .sec-body { padding: 12px 14px; }
+            .flow-step { min-width: 60px; font-size: 0.72rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>AI Coding 笔试作战手册</h1>
+    <p>方法论 + 提示词模板 · 考试时按阶段取用</p>
+    <span class="badge">7阶段 · 15模板 · 精简版</span>
+</div>
+
+<div class="container">
+    <div class="nav">
+        <a href="#s0">总览</a>
+        <a href="#s1">①需求</a>
+        <a href="#s2">②拆解</a>
+        <a href="#s3">③实现</a>
+        <a href="#s4">④验证</a>
+        <a href="#s5">⑤修Bug</a>
+        <a href="#s6">⑥批量</a>
+        <a href="#s7">⑦优化</a>
+        <a href="#misc">速记&避坑</a>
+    </div>
+
+    <!-- 0. 总览 -->
+    <div class="section" id="s0">
+        <div class="sec-head h0"><span class="num">0</span> 总体流程</div>
+        <div class="sec-body">
+            <div class="flow">
+                <div class="flow-step">① 通读需求</div><span class="flow-arrow">→</span>
+                <div class="flow-step">② 拆解任务</div><span class="flow-arrow">→</span>
+                <div class="flow-step">③ 逐模块实现</div><span class="flow-arrow">→</span>
+                <div class="flow-step">④ 验证修复</div><span class="flow-arrow">→</span>
+                <div class="flow-step">⑤ 优化提交</div>
+            </div>
+            <div class="warn"><p><b>核心原则：不要把整个需求一次性丢给AI。</b>笔试考察的是拆解问题、逐步引导AI的能力。每个阶段有对应模板，填入花括号内容即可使用。</p></div>
+        </div>
+    </div>
+
+    <!-- 1. 需求分析 -->
+    <div class="section" id="s1">
+        <div class="sec-head h1"><span class="num">1</span> 需求分析（5~8min）</div>
+        <div class="sec-body">
+            <p>拿到需求后<b>不要立刻写代码</b>。先读：项目目标、输入输出规格、核心功能模块、约束条件、样例测试用例。同时检查框架代码的函数签名和已有测试文件。</p>
+            <div class="danger"><p>跳过读需求直接让AI写代码 → 方向错误 → 大量返工。磨刀不误砍柴工。</p></div>
+            <h4>模板 1A：让AI帮你梳理需求</h4>
+            <div class="prompt">
+<span class="label">[角色]</span> 你是一位资深技术架构师，请帮我分析以下项目需求。
+<span class="label">[需求文档]</span> <span class="var">{粘贴 requirements.md 全文或相关段落}</span>
+<span class="label">[已有框架]</span> <span class="var">{粘贴项目目录结构或关键文件内容}</span>
+<span class="label">[请输出]</span>
+1. 项目核心目标（一句话）
+2. 功能模块清单（按依赖顺序）
+3. 每个模块的输入/输出规格
+4. 关键约束条件
+5. 可能的陷阱和边界情况</div>
+            <p class="hint">→ 产出任务清单后，自己过一遍确认，作为后续路线图</p>
+        </div>
+    </div>
+
+    <!-- 2. 任务拆解 -->
+    <div class="section" id="s2">
+        <div class="sec-head h2"><span class="num">2</span> 任务拆解（3~5min）</div>
+        <div class="sec-body">
+            <p>拆成<b>可独立验证的小任务</b>，按依赖顺序排列。原则：自底向上、单一职责、可验证、先核心后边缘。</p>
+            <h4>模板 2A：拆解子步骤</h4>
+            <div class="prompt">
+<span class="label">[总任务]</span> 我需要实现 <span class="var">{模块/功能名称}</span>
+<span class="label">[函数签名]</span> <span class="var">{粘贴框架中已有的签名}</span>
+<span class="label">[需求段落]</span> <span class="var">{粘贴相关部分}</span>
+<span class="label">[请输出]</span> 拆成3~6个可独立验证的子步骤，每个包含：步骤名称、做什么、依赖哪个步骤、如何验证</div>
+            <h4>模板 2B：确认实现思路（写代码前先对齐）</h4>
+            <div class="prompt">
+<span class="label">[任务]</span> 实现 <span class="var">{功能描述}</span>
+<span class="label">[约束]</span> 数据范围 <span class="var">{如 n<=10^5}</span> | 时间 <span class="var">{如 O(n log n)}</span> | 只用标准库
+<span class="label">[请先给出]</span> 1. 2种方案对比  2. 推荐方案伪代码  3. 需注意的边界情况
+<span class="note"># 确认方案后再用模板3A写代码</span></div>
+        </div>
+    </div>
+
+    <!-- 3. 模块实现 -->
+    <div class="section" id="s3">
+        <div class="sec-head h3"><span class="num">3</span> 模块实现（核心阶段）</div>
+        <div class="sec-body">
+            <div class="flow">
+                <div class="flow-step">让AI写<br>单个模块</div><span class="flow-arrow">→</span>
+                <div class="flow-step">阅读代码<br>确认逻辑</div><span class="flow-arrow">→</span>
+                <div class="flow-step">简单输入<br>手动验证</div><span class="flow-arrow">→</span>
+                <div class="flow-step">跑测试<br>有问题→修</div><span class="flow-arrow">→</span>
+                <div class="flow-step">下一个</div>
+            </div>
+            <div class="danger"><p><b>永远不要不看就接受AI生成的代码。</b>快速确认：逻辑是否符合需求、是否处理边界、函数签名是否匹配。</p></div>
+            <h4>模板 3A：标准实现请求（最常用）</h4>
+            <div class="prompt">
+<span class="label">[上下文]</span> 项目目标：<span class="var">{一句话}</span> | 当前任务：实现 <span class="var">{函数名}</span>
+<span class="label">[函数签名]</span> <span class="var">{粘贴框架中的签名}</span>
+<span class="label">[输入/输出格式]</span> <span class="var">{描述参数和返回值类型结构}</span>
+<span class="label">[约束]</span> 数据规模 <span class="var">{如10^6}</span> | 时间 <span class="var">{如<2s}</span> | 边界 <span class="var">{如空文件}</span>
+<span class="label">[需求段落]</span> <span class="var">{粘贴相关描述}</span>
+<span class="label">[已有代码]</span> <span class="var">{粘贴辅助函数/类型定义}</span>
+<span class="label">[要求]</span> 1.不改签名  2.只做这个函数  3.处理所有边界  4.关键逻辑加注释</div>
+            <h4>模板 3B：复杂逻辑分步骤实现</h4>
+            <div class="prompt">
+<span class="label">[任务]</span> 实现 <span class="var">{函数名}</span>，逻辑较复杂，请分步骤：
+步骤1：<span class="var">{如 输入验证和预处理}</span>
+步骤2：<span class="var">{如 核心业务逻辑}</span>
+步骤3：<span class="var">{如 结果格式化和返回}</span>
+<span class="note"># 每步用注释标明，方便逐步检查和print验证</span></div>
+            <h4>模板 3C：串联已实现模块</h4>
+            <div class="prompt">
+<span class="label">[已完成]</span> <span class="var">{模块A}</span>签名<span class="var">{x}</span> | <span class="var">{模块B}</span>签名<span class="var">{y}</span>
+<span class="label">[任务]</span> 实现 <span class="var">{主函数}</span>，串联：输入→调用A→调用B→返回
+<span class="label">[要求]</span> 1.只串联不重写  2.处理类型转换  3.处理中间异常</div>
+        </div>
+    </div>
+
+    <!-- 4. 验证 -->
+    <div class="section" id="s4">
+        <div class="sec-head h4"><span class="num">4</span> 验证</div>
+        <div class="sec-body">
+            <h4>模板 4A：生成测试用例</h4>
+            <div class="prompt">
+<span class="label">[函数]</span> 签名 <span class="var">{粘贴}</span> | 功能 <span class="var">{一句话}</span> | 约束 <span class="var">{范围}</span>
+<span class="label">[请生成]</span> 3个正常 + 3个边界（空/最小/最大）+ 2个异常 + 1个性能用例
+<span class="label">[格式]</span> 每个给出：输入值、期望输出、验证场景</div>
+            <h4>模板 4B：让AI解释执行流程（怀疑逻辑有暗病时）</h4>
+            <div class="prompt">
+<span class="label">[函数代码]</span> <span class="var">{粘贴完整代码}</span>
+<span class="label">[请求]</span> 逐行解释逻辑，回答：
+1. 输入为 <span class="var">{具体值}</span> 时每步中间值是什么？
+2. 最终输出是否等于 <span class="var">{期望值}</span>？不一致在哪步偏离？
+<span class="note"># 让AI"解释"比让AI"修"更容易发现根因</span></div>
+        </div>
+    </div>
+
+    <!-- 5. Bug修复 -->
+    <div class="section" id="s5">
+        <div class="sec-head h5"><span class="num">5</span> Bug修复</div>
+        <div class="sec-body">
+            <div class="tip"><p><b>原则：永远给"输入→期望→实际"三元组。</b>信息越精确，AI修复越快。</p></div>
+            <div class="danger"><p><b>AI修了2~3次还不对就停止！</b>换策略：重写（5C）、换方法（5D）、自己改、让AI先解释（4B）。</p></div>
+            <h4>模板 5A：标准Bug修复（最常用）</h4>
+            <div class="prompt">
+<span class="label">[问题]</span> <span class="var">{函数名}</span> 失败：
+输入：<span class="var">{具体输入}</span>
+期望：<span class="var">{期望结果}</span>
+实际：<span class="var">{实际结果/报错}</span>
+<span class="label">[当前代码]</span> <span class="var">{粘贴函数代码}</span>
+<span class="label">[要求]</span> 1.分析原因  2.给修复方案  3.只改必要部分  4.说明改了什么</div>
+            <h4>模板 5B：报错修复（抛异常时）</h4>
+            <div class="prompt">
+<span class="label">[问题]</span> <span class="var">{函数名}</span> 运行报错：
+错误：<span class="var">{粘贴完整Traceback}</span>
+出错时输入：<span class="var">{输入}</span>
+<span class="label">[当前代码]</span> <span class="var">{粘贴相关代码}</span>
+<span class="label">[要求]</span> 1.分析根因  2.修复  3.确保同类输入不再报错</div>
+            <h4>模板 5C：完全重新实现（修不好时）</h4>
+            <div class="prompt">
+<span class="label">[情况]</span> 反复修改仍未通过，需要重写。
+<span class="label">[函数签名]</span> <span class="var">{粘贴}</span>
+<span class="label">[需求]</span> <span class="var">{粘贴段落}</span>
+<span class="label">[仍失败的用例]</span> <span class="var">{输入→期望→实际}</span>
+<span class="label">[要求]</span> <b>完全重新实现</b>，不用之前代码。换方法（<span class="var">如迭代→递归/暴力→DP</span>）。确保通过所有用例。</div>
+            <h4>模板 5D：换方法（思路层面换方向）</h4>
+            <div class="prompt">
+<span class="label">[当前方法]</span> <span class="var">{如"双重循环暴力匹配"}</span>  问题：<span class="var">{如"n>10^4超时"}</span>
+<span class="label">[代码]</span> <span class="var">{粘贴}</span>
+<span class="label">[要求]</span> 用完全不同的方法重写：<span class="var">{如 暴力→哈希}</span>。保持签名不变。说明新方法核心思路。</div>
+        </div>
+    </div>
+
+    <!-- 6. 批量失败 -->
+    <div class="section" id="s6">
+        <div class="sec-head h6"><span class="num">6</span> 批量测试失败</div>
+        <div class="sec-body">
+            <p><b>分析顺序：</b>①找共性（空输入？大数据？特殊格式？）→ ②看差异（差一个数=off-by-one；完全不同=逻辑错误；报错=类型问题）→ ③二分定位 → ④构造最小复现</p>
+            <h4>模板 6A：批量失败分析</h4>
+            <div class="prompt">
+<span class="label">[失败用例]</span>
+用例1：输入=<span class="var">{x1}</span> → 期望=<span class="var">{y1}</span> → 实际=<span class="var">{z1}</span>
+用例2：输入=<span class="var">{x2}</span> → 期望=<span class="var">{y2}</span> → 实际=<span class="var">{z2}</span>
+<span class="label">[完整代码]</span> <span class="var">{粘贴}</span>
+<span class="label">[请分析]</span> 1.有无共同特征？ 2.同一bug还是不同bug？ 3.一次性修复，说明每个修复点</div>
+            <h4>模板 6B：二分定位（不知哪个函数有问题）</h4>
+            <div class="prompt">
+<span class="label">[调用链]</span> <span class="var">{A}</span> → <span class="var">{B}</span> → <span class="var">{C}</span> → 返回
+<span class="label">[请求]</span> 在每个调用点插入print打印中间值，给出可直接运行的调试代码
+<span class="note"># 跑一遍对比中间值和期望，定位是哪个函数输出不对</span></div>
+            <h4>模板 6C：构造最小复现</h4>
+            <div class="prompt">
+<span class="label">[失败用例]</span> 输入：<span class="var">{复杂输入}</span> 期望：<span class="var">{y}</span> 实际：<span class="var">{z}</span>
+<span class="label">[请求]</span> 提取<b>最小失败用例</b>：去掉不影响结果的部分，只保留核心导致失败的输入（如1~3个元素）</div>
+            <h4>常见陷阱速查</h4>
+            <table>
+                <tr><th>陷阱</th><th>应对</th></tr>
+                <tr><td>空输入/边界值</td><td>函数开头加守卫 <code>if not input: return default</code></td></tr>
+                <tr><td>浮点精度</td><td>用<code>Decimal</code>或整数运算避免精度问题</td></tr>
+                <tr><td>格式不规范</td><td><code>strip()</code>/<code>lower()</code>预处理</td></tr>
+                <tr><td>大数据超时</td><td>set/dict替代list，预处理</td></tr>
+                <tr><td>编码问题</td><td>统一<code>encoding='utf-8'</code></td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- 7. 性能优化 -->
+    <div class="section" id="s7">
+        <div class="sec-head h7"><span class="num">7</span> 性能优化</div>
+        <div class="sec-body">
+            <h4>模板 7A：超时优化</h4>
+            <div class="prompt">
+<span class="label">[问题]</span> 输入 <span class="var">{如n=10^6}</span> 时超时
+<span class="label">[代码]</span> <span class="var">{粘贴}</span>
+<span class="label">[性能]</span> 当前 <span class="var">{如O(n^2)}</span> → 要求 <span class="var">{如O(n log n)}</span>
+<span class="label">[要求]</span> 1.分析瓶颈  2.给优化方案（换数据结构/预处理/剪枝）  3.签名不变  4.逻辑不变  5.说明新复杂度</div>
+            <h4>模板 7B：内存优化</h4>
+            <div class="prompt">
+<span class="label">[问题]</span> 内存超限 限制 <span class="var">{如256MB}</span>
+<span class="label">[代码]</span> <span class="var">{粘贴}</span>
+<span class="label">[要求]</span> 1.分析内存消耗点  2.优化（流式/生成器/分块/就地修改）  3.签名不变  4.结果不变</div>
+        </div>
+    </div>
+
+    <!-- 速记 & 避坑 -->
+    <div class="section" id="misc">
+        <div class="sec-head h0"><span class="num">★</span> 速记 & 避坑</div>
+        <div class="sec-body">
+            <h4>考前Checklist</h4>
+            <ul class="checklist">
+                <li>先读需求5分钟，不要急于写代码</li>
+                <li>拆成可独立验证的小任务清单</li>
+                <li>每个模块单独发Prompt，带签名+约束+需求段落</li>
+                <li>每模块完成后立即用简单输入验证</li>
+                <li>Bug修复给出"输入→期望→实际"三元组</li>
+                <li>多用例失败先找共性</li>
+                <li>AI修2~3次不对就换策略（重写/手改/换思路/先解释）</li>
+                <li>先跑通核心路径再处理边界</li>
+                <li>单模块卡超15分钟就跳过</li>
+                <li>关键约束每次都带，长对话退化时开新对话</li>
+            </ul>
+            <h4>绝对避免</h4>
+            <table>
+                <tr><td><b>✗ 一把梭</b>：整个需求丢给AI一次性写完</td><td>✗ <b>死磕</b>：同一bug让AI反复修10次</td></tr>
+                <tr><td><b>✗ 盲目信任</b>：不看代码直接复制</td><td>✗ <b>信息不足</b>：只说"有bug"</td></tr>
+                <tr><td><b>✗ 上下文爆炸</b>：一个对话堆几千行</td><td>✗ <b>改函数签名</b>：测试全挂</td></tr>
+            </table>
+            <div class="tip"><p><b>记住：笔试考的不是"AI能不能写代码"，而是"你能不能驾驭AI"。</b>你的价值在于判断力、拆解力、验证力。</p></div>
+        </div>
+    </div>
+
+    <!-- 速查表 -->
+    <div class="section">
+        <div class="sec-head h0"><span class="num">⚡</span> 场景速查</div>
+        <div class="sec-body">
+            <div class="prompt">
+<span class="note">刚拿到需求理清思路      </span>→ <span class="label">1A</span>   <span class="note">拆步骤             </span>→ <span class="label">2A</span>   <span class="note">写代码前对齐方案 </span>→ <span class="label">2B</span>
+<span class="note">写某个函数              </span>→ <span class="label">3A</span>   <span class="note">复杂逻辑分步写   </span>→ <span class="label">3B</span>   <span class="note">串联已实现模块   </span>→ <span class="label">3C</span>
+<span class="note">需要测试用例            </span>→ <span class="label">4A</span>   <span class="note">不确定逻辑对不对 </span>→ <span class="label">4B</span>   <span class="note">单个用例失败      </span>→ <span class="label">5A</span>
+<span class="note">代码直接报错            </span>→ <span class="label">5B</span>   <span class="note">修不好→重写      </span>→ <span class="label">5C</span>   <span class="note">换方法实现        </span>→ <span class="label">5D</span>
+<span class="note">多个用例同时挂          </span>→ <span class="label">6A</span>   <span class="note">不知哪个函数有问题</span>→ <span class="label">6B</span>   <span class="note">复杂输入先最小化 </span>→ <span class="label">6C</span>
+<span class="note">超时                     </span>→ <span class="label">7A</span>   <span class="note">内存超限          </span>→ <span class="label">7B</span></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>AI Coding 笔试作战手册 · 精简版 · 考试时按场景选模板填空即可</p>
+    </div>
+</div>
+
+</body>
+</html>

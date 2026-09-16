@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>携程2027届秋招技术笔试备考全攻略</title>
+    <style>
+        :root {
+            --primary: #0a6ed1;
+            --primary-light: #e8f2fd;
+            --accent: #ff6b35;
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text: #1a1a2e;
+            --text-secondary: #555;
+            --border: #e0e0e0;
+            --success: #00c853;
+            --warning: #ff9800;
+            --danger: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            padding: 0;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0a6ed1 0%, #004e8a 100%);
+            color: white;
+            padding: 48px 24px 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 16px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 24px 60px;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .section h2 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section h2 .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .section h3 {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin: 20px 0 10px;
+            padding-left: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .section p, .section li {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .section ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .section li {
+            margin-bottom: 6px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .info-card {
+            background: var(--primary-light);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .info-card .label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .info-card .value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .info-card .value.danger {
+            color: var(--danger);
+        }
+
+        .info-card .value.warning {
+            color: var(--warning);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background: #f9f9f9;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        .tag-high {
+            background: #ffe0e0;
+            color: #c62828;
+        }
+
+        .tag-medium {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .tag-low {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .highlight-box {
+            background: #fff8e1;
+            border-left: 4px solid var(--warning);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: var(--text);
+        }
+
+        .tip-box {
+            background: #e8f5e9;
+            border-left: 4px solid var(--success);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .tip-box p {
+            margin: 0;
+            color: var(--text);
+        }
+
+        .alert-box {
+            background: #ffebee;
+            border-left: 4px solid var(--danger);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .alert-box p {
+            margin: 0;
+            color: var(--text);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 16px;
+            padding-left: 16px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .timeline-item .time {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .timeline-item .desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .code-block {
+            background: #1e1e2e;
+            color: #cdd6f4;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        .resource-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .resource-list li {
+            background: var(--primary-light);
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resource-list a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .resource-list a:hover {
+            text-decoration: underline;
+        }
+
+        .live-stream-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .live-stream-box h2 {
+            color: white;
+            border: none;
+            margin-bottom: 12px;
+        }
+
+        .live-stream-box p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .live-stream-box .expert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .live-stream-box .expert-card {
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .live-stream-box .expert-card .role {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .live-stream-box .expert-card .content {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 8px 0 8px 28px;
+            position: relative;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .checklist li::before {
+            content: '☐';
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.6rem; }
+            .section { padding: 20px 16px; }
+            .info-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>携程 2027届秋招 技术笔试备考全攻略</h1>
+    <p>笔试时间线 / 题型拆解 / 高频考点 / 真题回顾 / 备考资源 一站汇总</p>
+    <span class="badge">更新于 2026年9月4日</span>
+</div>
+
+<div class="container">
+
+    <!-- 昨晚直播内容回顾 -->
+    <div class="live-stream-box">
+        <h2>昨晚直播回顾：秋招首场直播（9月3日 19:00）</h2>
+        <p>你错过的这场直播是携程2027届秋招<b>首场直播</b>，主题为「秋招全程导航 + 内推快速通道」。以下是直播核心内容整理：</p>
+        <div class="expert-grid">
+            <div class="expert-card">
+                <div class="role">校招HR</div>
+                <div class="content">公司业务版图、热门岗位盘点、秋招完整时间线、投递避坑指南</div>
+            </div>
+            <div class="expert-card">
+                <div class="role">算法专家</div>
+                <div class="content">拆解OTA赛道算法真实生态、揭秘秋招考察重点</div>
+            </div>
+            <div class="expert-card">
+                <div class="role">开发专家</div>
+                <div class="content">AI时代新人成长通关指南、秋招实用建议</div>
+            </div>
+            <div class="expert-card">
+                <div class="role">产品专家</div>
+                <div class="content">OTA产品经理进阶真心话、直通最真实职场</div>
+            </div>
+        </div>
+        <p style="margin-top:16px; font-size:0.9rem; opacity:0.85;">直播福利：使用专属内推码投递可快速推进至下一阶段，还有定制周边随机掉落。回放可在牛客网课程-牛客职播查看。</p>
+    </div>
+
+    <!-- 一、笔试基本信息 -->
+    <div class="section">
+        <h2><span class="icon">1</span>笔试基本信息</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="label">考试时间</div>
+                <div class="value">19:00 ~ 21:00</div>
+            </div>
+            <div class="info-card">
+                <div class="label">考试时长</div>
+                <div class="value">2小时</div>
+            </div>
+            <div class="info-card">
+                <div class="label">考试平台</div>
+                <div class="value">牛客网</div>
+            </div>
+            <div class="info-card">
+                <div class="label">编程模式</div>
+                <div class="value warning">ACM模式</div>
+            </div>
+            <div class="info-card">
+                <div class="label">通知方式</div>
+                <div class="value">提前2天邮件</div>
+            </div>
+            <div class="info-card">
+                <div class="label">摄像头</div>
+                <div class="value danger">必须开启</div>
+            </div>
+        </div>
+        <div class="alert-box">
+            <p><b>重要提醒：</b> 笔试需要开启笔记本前置摄像头，使用小程序锁定手机，不可使用本地IDE，不支持双机位。务必提前测试设备、网络和浏览器环境。</p>
+        </div>
+    </div>
+
+    <!-- 二、秋招时间线 -->
+    <div class="section">
+        <h2><span class="icon">2</span>2027届秋招完整时间线</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time">8月26日起</div>
+                <div class="desc">启动网申，投递后2~3天内收到在线测评邮件邀请</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">8月26日起</div>
+                <div class="desc">在线能力测评（北森题库：言语理解 + 资料分析 + 图形推理 + 性格问卷）</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">8月27日起</div>
+                <div class="desc">AI面试（测评通过后2~3天内邀请，72小时有效期，约20~30分钟）</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">9月上旬起</div>
+                <div class="desc"><b>专业笔试（你当前所处阶段）</b> — 仅研发类和设计类岗位</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">9月中旬起</div>
+                <div class="desc">技术面试（多轮业务面试）</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">10月起</div>
+                <div class="desc">发放OFFER</div>
+            </div>
+        </div>
+        <div class="highlight-box">
+            <p><b>注意区分：</b>「在线能力测评」（北森题库，行测+性格）和「专业笔试」（牛客网，编程题+选择题）是两个不同环节。你现在收到的是<b>专业笔试</b>。</p>
+        </div>
+    </div>
+
+    <!-- 三、题型结构 -->
+    <div class="section">
+        <h2><span class="icon">3</span>笔试题型结构（按方向）</h2>
+        <table>
+            <tr>
+                <th>考核方向</th>
+                <th>题型分布</th>
+                <th>重点说明</th>
+            </tr>
+            <tr>
+                <td><b>开发方向</b><br>（后端/前端/测试）</td>
+                <td>4道编程题</td>
+                <td>纯编程考察，无选择题。后端/前端/测试方向的题目为算法方向的<b>子集</b></td>
+            </tr>
+            <tr>
+                <td><b>算法方向</b></td>
+                <td>10道选择题 + 4道编程题</td>
+                <td>选择题涉及ML/DL/概率论；编程题考算法与数据结构</td>
+            </tr>
+            <tr>
+                <td><b>数据开发方向</b></td>
+                <td>10道选择题 + 4道编程题</td>
+                <td>选择题涉及Java/Linux/SQL；编程题含1道SQL编程题</td>
+            </tr>
+            <tr>
+                <td><b>数据分析方向</b></td>
+                <td>10道选择题 + 4道编程题</td>
+                <td>选择题涉及ML/DL/概率论；编程题含1道SQL编程题</td>
+            </tr>
+        </table>
+        <div class="tip-box">
+            <p><b>核心结论：</b>无论哪个方向，编程题都是核心（占比50%以上），选择题侧重基础知识的广度与深度。</p>
+        </div>
+    </div>
+
+    <!-- 四、编程题高频考点 -->
+    <div class="section">
+        <h2><span class="icon">4</span>编程题高频考点 & 算法重点</h2>
+        <p>携程编程题难度集中在<b>中等偏上</b>，以下为高频考察的算法类型：</p>
+        <table>
+            <tr>
+                <th>算法类型</th>
+                <th>出现频率</th>
+                <th>典型题型</th>
+            </tr>
+            <tr>
+                <td>动态规划（DP）</td>
+                <td><span class="tag tag-high">极高频</span></td>
+                <td>字符串解码方案数、资源分配、背包问题</td>
+            </tr>
+            <tr>
+                <td>贪心算法</td>
+                <td><span class="tag tag-high">极高频</span></td>
+                <td>数组排序后贪心、区间问题、素数拆分</td>
+            </tr>
+            <tr>
+                <td>双指针 / 滑动窗口</td>
+                <td><span class="tag tag-high">极高频</span></td>
+                <td>连续子数组、质因数分解+滑动窗口</td>
+            </tr>
+            <tr>
+                <td>二叉树 / 树操作</td>
+                <td><span class="tag tag-medium">高频</span></td>
+                <td>二叉树遍历、层序遍历、路径问题</td>
+            </tr>
+            <tr>
+                <td>链表操作</td>
+                <td><span class="tag tag-medium">高频</span></td>
+                <td>链表反转、合并、环检测</td>
+            </tr>
+            <tr>
+                <td>字符串处理</td>
+                <td><span class="tag tag-medium">高频</span></td>
+                <td>模式匹配、出入栈序列合法性</td>
+            </tr>
+            <tr>
+                <td>数论 / 数学</td>
+                <td><span class="tag tag-low">中频</span></td>
+                <td>阶乘末尾0个数、素数分解、因数个数</td>
+            </tr>
+            <tr>
+                <td>SQL编程</td>
+                <td><span class="tag tag-low">中频</span></td>
+                <td>多表联查、窗口函数、分组统计（数据方向必考）</td>
+            </tr>
+        </table>
+
+        <h3>近期真题回顾（2026年）</h3>
+        <div class="code-block">
+// 2026.03.12 携程算法岗笔试
+// Q1: 求n!的个位数 → n>=5时结果为0
+// Q2: 给定n,m<=1e18，求最大k使n可拆成k个素数之和，
+//     且奇素数个数是m的倍数 → 贪心+奇偶性分析
+// Q3: 资源平衡（两个王国博弈问题）→ 暴力+优化
+// Q4: 单数组交换 → 位运算+预处理
+
+// 2026.03.27 携程开发岗笔试
+// Q1: 查找字符串中'a'的位置（签到题）
+// Q2: 交换一对相邻元素使字符串序列为合法出入栈序列
+// Q3: 动态规划 — dp[i]表示到第i个字符的合法演奏方式数
+//     当前字符非'0'则dp[i]+=dp[i-1]
+//     当前+前一字符构成10~26则dp[i]+=dp[i-2]
+// Q4: 贪心 — 数组排序后从末尾回溯
+
+// 2026.05.10 携程暑期实习笔试
+// Q1: 资源平衡
+// Q2: 实时排名（三元组处理+排名计算）
+// Q3: 寿司
+// Q4: 单数组交换</div>
+    </div>
+
+    <!-- 五、选择题考点 -->
+    <div class="section">
+        <h2><span class="icon">5</span>选择题核心知识点</h2>
+        <h3>通用必考模块</h3>
+        <table>
+            <tr>
+                <th>知识模块</th>
+                <th>高频考点</th>
+                <th>优先级</th>
+            </tr>
+            <tr>
+                <td>数据结构与算法</td>
+                <td>栈/队列/树的基本操作、排序算法复杂度、时间空间复杂度分析</td>
+                <td><span class="tag tag-high">必刷</span></td>
+            </tr>
+            <tr>
+                <td>操作系统</td>
+                <td>进程与线程、内存管理、死锁、文件系统</td>
+                <td><span class="tag tag-high">必刷</span></td>
+            </tr>
+            <tr>
+                <td>计算机网络</td>
+                <td>TCP/UDP、HTTP/HTTPS、三次握手四次挥手、DNS</td>
+                <td><span class="tag tag-high">必刷</span></td>
+            </tr>
+            <tr>
+                <td>数据库</td>
+                <td>SQL语法、索引原理、事务ACID、范式</td>
+                <td><span class="tag tag-medium">重点</span></td>
+            </tr>
+        </table>
+
+        <h3>方向专属模块</h3>
+        <table>
+            <tr>
+                <th>方向</th>
+                <th>额外考察</th>
+            </tr>
+            <tr>
+                <td>算法 / 数据分析</td>
+                <td>机器学习基础（监督/无监督学习、决策树、SVM等）、深度学习（CNN/RNN/Transformer）、概率论与数理统计</td>
+            </tr>
+            <tr>
+                <td>数据开发</td>
+                <td>Java基础（集合框架、多线程、JVM）、Linux命令（文件操作、进程管理、Shell）、SQL高级查询</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- 六、在线能力测评（行测部分）-->
+    <div class="section">
+        <h2><span class="icon">6</span>在线能力测评要点（前置环节）</h2>
+        <p>如果你还没做能力测评，这里也补充一下要点（使用<b>北森题库</b>，全程开摄像头）：</p>
+        <table>
+            <tr>
+                <th>模块</th>
+                <th>题量</th>
+                <th>限时</th>
+                <th>核心技巧</th>
+            </tr>
+            <tr>
+                <td>言语理解</td>
+                <td>10题</td>
+                <td>约10分钟</td>
+                <td>先看题再读材料，盯转折/因果词后半句</td>
+            </tr>
+            <tr>
+                <td>资料分析</td>
+                <td>10题</td>
+                <td>约10分钟</td>
+                <td>先扫图表标题和单位，善用估算和截位直除</td>
+            </tr>
+            <tr>
+                <td>图形推理</td>
+                <td>10题</td>
+                <td>约10分钟</td>
+                <td>数量+位置两个角度切入，超过40秒直接蒙</td>
+            </tr>
+            <tr>
+                <td>性格问卷</td>
+                <td>约98题</td>
+                <td>不限时</td>
+                <td>按第一反应选，保持前后一致，be yourself</td>
+            </tr>
+        </table>
+        <div class="highlight-box">
+            <p><b>关键：</b>前三块每题单题计时60~90秒，到点自动跳下一题，无法回头修改。遇到卡壳的别死磕，蒙一个赶紧走。</p>
+        </div>
+    </div>
+
+    <!-- 七、备考策略 -->
+    <div class="section">
+        <h2><span class="icon">7</span>笔试备考策略（按时间优先级）</h2>
+
+        <h3>第一步：熟悉ACM模式（最优先）</h3>
+        <div class="alert-box">
+            <p>携程笔试采用<b>ACM模式</b>，需要自己写输入输出。输入输出写不明白直接0分！务必先在牛客网练习ACM模式的输入输出格式。</p>
+        </div>
+
+        <h3>第二步：刷笔试模板必刷题单</h3>
+        <p>时间紧迫的话，直接刷牛客「笔试模板必刷题单」，覆盖笔试70%以上常考知识点。把模板题刷明白，考试时把模板写下来也能得50%以上分数。</p>
+
+        <h3>第三步：刷携程近2年真题</h3>
+        <p>通过真题熟悉出题风格，适应真实考试节奏（限时2小时），分析高频考点。</p>
+
+        <h3>第四步：选择题专项突破</h3>
+        <p>每天刷10~20题牛客专项练习，标记错题并总结考点。重点：数据结构 → 计算机网络 → 操作系统 → 数据库。</p>
+
+        <h3>第五步：考前复盘</h3>
+        <ul>
+            <li>复盘错题本，重点看易错知识点</li>
+            <li>过一遍常见算法模板代码（DP、贪心、双指针、滑动窗口）</li>
+            <li>提前测试考试设备：摄像头、网络、浏览器</li>
+            <li>准备安静环境，手机调静音</li>
+        </ul>
+    </div>
+
+    <!-- 八、备考资源汇总 -->
+    <div class="section">
+        <h2><span class="icon">8</span>备考资源汇总</h2>
+        <ul class="resource-list">
+            <li>📌 <a href="https://www.nowcoder.com/exam/company?currentTab=leatest&tagIds=153" target="_blank">牛客网 — 携程笔试真题集</a>（近2年真题，含选择题+编程题+参考答案）</li>
+            <li>📌 <a href="https://www.nowcoder.com/exam/oj?page=1&tab=%E7%AE%97%E6%B3%95%E7%AC%94%E8%AF%95%E9%9D%A2%E7%AF%87&topicId=389" target="_blank">牛客网 — 笔试模板必刷题单</a>（最少时间刷最有价值的题）</li>
+            <li>📌 <a href="https://www.nowcoder.com/exam/oj?page=1&tab=%E7%AE%97%E6%B3%95%E7%AF%87&topicId=383" target="_blank">牛客网 — 新手入门130题</a>（代码基础薄弱者优先刷）</li>
+            <li>📌 <a href="https://www.nowcoder.com/exam/oj?page=1&tab=%E7%AE%97%E6%B3%95%E7%AF%87&topicId=385" target="_blank">牛客网 — 算法入门</a>（有一定基础者刷）</li>
+            <li>📌 <a href="https://www.nowcoder.com/exam/oj?page=1&tab=%E7%AE%97%E6%B3%95%E7%AF%87&topicId=386" target="_blank">牛客网 — 算法进阶</a>（动态规划、贪心、回溯等进阶技巧）</li>
+            <li>📌 <a href="https://www.nowcoder.com/exam/test/581/intelligent" target="_blank">牛客网 — 栈专项</a> / <a href="https://www.nowcoder.com/exam/test/583/intelligent" target="_blank">树专项</a> / <a href="https://www.nowcoder.com/exam/test/590/intelligent" target="_blank">排序专项</a>（选择题基础）</li>
+            <li>📌 <a href="https://www.nowcoder.com/exam/test/607/intelligent" target="_blank">牛客网 — 操作系统专项</a> / <a href="https://www.nowcoder.com/exam/test/146643/intelligent" target="_blank">计算机网络专项</a></li>
+            <li>📌 <a href="https://www.nowcoder.com/exam/oj?page=1&tab=SQL&topicId=83" target="_blank">牛客网 — SQL专项</a>（数据方向必刷，含多表联查、窗口函数）</li>
+            <li>📌 <a href="https://codefun2000.com/problemset/xiecheng" target="_blank">CodeFun2000 — 携程机考编程题库</a>（2022~2026年真题，含C++/Python/Java代码示例）</li>
+            <li>📌 <a href="https://m.nowcoder.com/mianshi/top" target="_blank">牛客网 — 携程面试高频TOP200</a>（笔试后面试准备）</li>
+        </ul>
+    </div>
+
+    <!-- 九、考前Checklist -->
+    <div class="section">
+        <h2><span class="icon">9</span>考前最终Checklist</h2>
+        <ul class="checklist">
+            <li>确认笔试邮件中的考试时间和链接，提前2天收到通知</li>
+            <li>测试笔记本前置摄像头是否正常工作</li>
+            <li>测试网络连接稳定性，建议使用有线网络</li>
+            <li>使用牛客网兼容的浏览器（推荐Chrome最新版）</li>
+            <li>提前安装手机端锁机小程序（考试期间需锁定手机）</li>
+            <li>准备好身份证件，考试可能需要身份核验</li>
+            <li>准备好纸笔（如果允许的话），用于草稿演算</li>
+            <li>复习常见算法模板代码，确保能快速默写</li>
+            <li>练习ACM模式的输入输出（I/O格式）</li>
+            <li>确认考试环境安静无人打扰</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p>祝笔试顺利，拿下心仪Offer！数据来源：牛客网、携程招聘官方信息、CodeFun2000、考生面经复盘</p>
+    </div>
+
+</div>
+
+</body>
+</html>
