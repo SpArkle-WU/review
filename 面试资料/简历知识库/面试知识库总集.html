@@ -533,10 +533,10 @@ sup a:hover { text-decoration: underline; }
   <div class="container">
     <div>
       <h1>面试知识库总集</h1>
-      <p>基于个人简历技能栈深度拓展,覆盖Java/JVM/并发/MySQL/Redis/Spring/微服务/算法/RAG/项目核心技术,配合图解+项目话术+追问准备应对面试</p>
+      <p>基于个人简历技能栈深度拓展,覆盖Java/JVM/并发/MySQL/Redis/Spring/微服务/算法/中间件/Spring AI·RAG/Agent·MCP/Python模型工程/泊巡智助Agent实战/项目深度追问,配合图解+项目话术+追问准备应对面试</p>
       <div class="meta">
-        <span class="tag">12 大模块</span>
-        <span class="tag">80+ 高频题</span>
+        <span class="tag">20 大模块</span>
+        <span class="tag">170+ 高频题</span>
         <span class="tag">图解 + 话术 + 追问</span>
         <span class="tag">2026版</span>
       </div>
@@ -549,15 +549,20 @@ sup a:hover { text-decoration: underline; }
   <h3>自我介绍</h3>
   <p>面试官好,我叫吴志鸿,沈阳工业大学电子与计算机工程专业在读。基础方向是Java后端,同时做过RAG智能问答项目,熟悉Spring Boot、Spring Cloud Alibaba、MySQL、Redis、RabbitMQ和Elasticsearch。</p>
   <div class="intro-script">
-    实习期间参与趣谷集二次元周边聚合平台开发,负责登录认证、ES搜索、点赞收藏和智能问答等模块,遇到并解决过索引同步、缓存一致性和高并发请求问题。另一个项目云泊车海智慧停车场系统获中国大学生计算机设计大赛国家三等奖,主要负责后端业务、停车计费、车位管理和审批流程。近半年使用Codex、Cursor等AI工具辅助开发,方案判断和核心代码仍自主负责。
+    实习期间参与趣谷集二次元周边聚合平台开发,负责登录认证、ES搜索、点赞收藏和智能问答等模块,参与索引初始化、同步链路排查、缓存一致性和高并发请求优化。另一个项目云泊车海智慧停车场系统获中国大学生计算机设计大赛国家三等奖,主要负责后端业务、停车计费、车位管理和审批流程;在其之上又独立扩展了泊巡智助AI Agent平台,负责多Agent编排、SSE流式对话、Tool Calling和评测中心,重点解决企业场景下Agent的可控性(受控写入、权限每跳校验、评测回归)。近半年使用Codex、Cursor等AI工具辅助开发,方案判断和核心代码仍自主负责。
   </div>
   <div class="intro-tags">
     <span class="intro-tag edu">沈阳工业大学 · 电子与计算机工程</span>
     <span class="intro-tag proj">趣谷集(实习项目)</span>
     <span class="intro-tag proj">云泊车海(国三获奖)</span>
+    <span class="intro-tag proj">泊巡智助(Agent平台)</span>
     <span class="intro-tag tech">Spring Cloud Alibaba</span>
     <span class="intro-tag tech">RAG智能问答</span>
+    <span class="intro-tag tech">Spring AI / 双路召回</span>
+    <span class="intro-tag tech">Agent / MCP / Tool Calling</span>
+    <span class="intro-tag tech">Python / LoRA / LangGraph</span>
     <span class="intro-tag tech">MySQL/Redis/ES</span>
+    <span class="intro-tag tech">SSE流式 / 引用溯源</span>
     <span class="intro-tag tech">AI辅助开发</span>
   </div>
 </div>
@@ -642,10 +647,18 @@ sup a:hover { text-decoration: underline; }
         <a href="#websocket-realtime">WebSocket</a>
         <a href="#activiti7">Activiti7工作流</a>
         <a href="#quartz">Quartz定时任务</a>
+        <a href="#resume-skill-supplement">简历技能补充</a>
       </div>
       <a href="#rag-ai">11. RAG与AI应用</a>
       <div class="sub">
         <a href="#rag-arch">RAG架构原理</a>
+        <a href="#rag-chunk">分块与向量化</a>
+        <a href="#rag-hybrid">BM25+KNN+RRF</a>
+        <a href="#rag-sse">SSE流式输出</a>
+        <a href="#rag-citation">引用溯源与双模式</a>
+        <a href="#rag-token">Token与会话管理</a>
+        <a href="#rag-eval">RAG效果评估</a>
+        <a href="#rag-optimize">大模型工程优化</a>
       </div>
       <a href="#interview-script">12. 面试话术</a>
       <div class="sub">
@@ -654,6 +667,73 @@ sup a:hover { text-decoration: underline; }
         <a href="#project-script">项目话术STAR</a>
         <a href="#hot-followup">高频追问</a>
         <a href="#reverse-ask">反问技巧</a>
+      </div>
+      <a href="#project-deep-dive">13. 项目场景深度追问</a>
+      <div class="sub">
+        <a href="#deepdive-table">数据表与架构设计</a>
+        <a href="#deepdive-rag">RAG 相关追问</a>
+        <a href="#deepdive-failure">故障与兜底</a>
+      </div>
+      <a href="#design-pattern">14. 设计模式与工程实践</a>
+      <div class="sub">
+        <a href="#strategy-pattern">策略模式 文件存储切换</a>
+        <a href="#redis-key-enum">枚举管理 Redis Key</a>
+        <a href="#other-patterns">其他设计模式</a>
+      </div>
+      <a href="#seckill">15. 高并发场景拓展</a>
+      <div class="sub">
+        <a href="#seckill-flow">秒杀完整流程</a>
+        <a href="#seckill-lua">Lua 脚本防超卖</a>
+        <a href="#seckill-cache">三级缓存设计</a>
+      </div>
+      <a href="#spring-ai-agent">16. Spring AI 与 Agent 开发</a>
+      <div class="sub">
+        <a href="#agent-concept">Agent 与 RAG 的区别</a>
+        <a href="#tool-calling">Tool Calling 工具调用</a>
+        <a href="#mcp-protocol">MCP 协议</a>
+        <a href="#multi-agent">多 Agent 编排与 Supervisor</a>
+        <a href="#intent-router">意图路由</a>
+        <a href="#agent-security">凭据透传与工具白名单</a>
+        <a href="#agent-eval">Agent 评测体系</a>
+        <a href="#spring-ai-core">Spring AI 核心组件</a>
+      </div>
+      <a href="#python-model">17. Python 与模型工程</a>
+      <div class="sub">
+        <a href="#fastapi">FastAPI 服务开发</a>
+        <a href="#pytorch-lora">PyTorch/Transformers 与 LoRA</a>
+        <a href="#langchain-graph">LangChain vs LangGraph</a>
+        <a href="#dataset-eval">数据集构建与评估</a>
+        <a href="#ar-ae">AR/AE 模型</a>
+      </div>
+      <a href="#community-deep">18. 社区互动与项目指标</a>
+      <div class="sub">
+        <a href="#community-table">互动表与大字段分离</a>
+        <a href="#comment-tree">评论树形回复</a>
+        <a href="#count-hash-set">Hash计数+Set去重</a>
+        <a href="#perf-metric">性能指标与业务指标</a>
+        <a href="#breadcrumb-tree">面包屑与区域树</a>
+      </div>
+      <a href="#parkops-agent">19. 泊巡智助项目实战</a>
+      <div class="sub">
+        <a href="#parkops-overview">项目概览与架构</a>
+        <a href="#parkops-supervisor">多Agent编排与Supervisor</a>
+        <a href="#parkops-fastpath">Fast Path与分层审核</a>
+        <a href="#parkops-sse">SSE流式与会话恢复</a>
+        <a href="#parkops-tool">LOCAL/MCP与凭据透传</a>
+        <a href="#parkops-confirm">两段式确认与幂等</a>
+        <a href="#parkops-alarm">告警并发去重</a>
+        <a href="#parkops-rag">知识检索多级回退</a>
+        <a href="#parkops-security">权限全链路与凭据隔离</a>
+        <a href="#parkops-eval">Agent评测中心</a>
+        <a href="#parkops-bug">价值Bug与复盘</a>
+        <a href="#parkops-qa">项目追问与话术</a>
+      </div>
+      <a href="#hr-interview">20. HR 面试与软技能</a>
+      <div class="sub">
+        <a href="#hr-difficulty">最大难点</a>
+        <a href="#hr-career">职业规划</a>
+        <a href="#hr-strength">优缺点</a>
+        <a href="#hr-salary">期望薪资</a>
       </div>
     </nav>
   </aside>
@@ -1543,7 +1623,7 @@ graph LR
       </div>
 
       <div class="project-box">
-        <strong>📋 项目落点 — 二次元平台商品搜索:</strong> "商品和帖子搜索从 MySQL 迁移到 ES 后,全文检索性能从秒级降到50ms以内。但MySQL仍是数据主源,通过 RabbitMQ 异步同步到 ES。这里有个数据一致性问题:MySQL 事务提交后投递消息可能失败,我用本地消息表 + 定时补偿扫描兜底,保证最终一致性。"
+        <strong>📋 项目落点 — 二次元平台商品搜索:</strong> "商品目录仍以 MySQL 为事实源,搜索侧新增 ES 的 <span class="code">product</span> 瘦索引。当前通过 <span class="code">/esInit</span> 从目录服务全量构建,查询使用 IK 多字段检索,并支持分类、门店、IP、价格区间、发布时间等条件过滤以及价格/发布时间排序和高亮。命中后通过 OpenFeign 回源商品详情与 SKU,目录服务短暂不可用时降级返回 ES 基础字段。商品索引的自动增量同步需要在完整 RabbitMQ 环境中继续联调,暂不把它表述成已验证的生产链路。"
       </div>
 
       <div class="followup-box">
@@ -2868,7 +2948,7 @@ try {
       </div>
 
       <div class="project-box">
-        <strong>📋 项目落点 — 二次元平台MQ+ES数据同步:</strong> "商品和帖子变更需要同步到ES以支持全文检索。方案是:MySQL事务提交后投递消息到RabbitMQ,消费者收到后写入ES并手动ack。投递失败的兜底用本地消息表 + Quartz定时扫描补偿。消费端用Redis SETNX(消息ID)保证幂等,防止重复消费导致ES中数据重复。IK分词器配置了自定义词典,支持二次元IP名词分词。"
+        <strong>📋 项目落点 — 二次元平台索引同步:</strong> "原型内容侧有 afterCommit、RabbitMQ、Canal 和 Quartz 补偿链路,用于处理资讯和帖子等内容的最终一致性。趣谷集商品 <span class="code">product</span> 索引当前已接入 <span class="code">/esInit</span> 全量初始化;商品变更后的自动增量同步仍需在完整环境中验证,不能直接把它说成已经跑通的 RabbitMQ 商品索引消费者。"
       </div>
 
       <div class="project-box">
@@ -3057,6 +3137,108 @@ flowchart LR
             <p>先明确需求、边界和验收条件，再让工具生成小范围变更；不要提交密钥、客户数据或未脱敏业务代码。生成结果必须经过人工审查、格式化、单元测试、静态检查和差异审阅，尤其关注鉴权、SQL、并发、异常处理和依赖许可证。</p>
           </div>
         </div>
+
+        <div class="answer">
+          <h4 class="q-title">Q: Spring Security 的认证授权流程？微服务里怎么落地？</h4>
+          <div class="answer-body">
+            <p><strong>核心是过滤器链（FilterChainProxy → SecurityFilterChain）。</strong>请求先过一组 Security 过滤器：AuthenticationFilter 取凭证 → AuthenticationManager 调用 UserDetailsService 查用户、PasswordEncoder（BCrypt）校验密码 → 认证成功把 Authentication 写入 SecurityContextHolder；随后 AuthorizationFilter / FilterSecurityInterceptor 依据 URL 规则或 <span class="code">@PreAuthorize</span> 做授权。</p>
+            <ul>
+              <li><strong>认证 vs 授权：</strong>认证（你是谁）用 AuthenticationManager，授权（你能干什么）用 AccessDecisionManager / 方法级 SpEL。</li>
+              <li><strong>无状态改造：</strong>关闭 Session（SessionCreationPolicy.STATELESS），用 JWT 过滤器替代表单登录，登录成功后由认证中心签发 Token。</li>
+              <li><strong>微服务落地：</strong>认证统一收口到网关（网关鉴权过滤器校验签名与登录态），业务服务只做接口级授权，不接触 JWT 密钥；内部 Feign 接口用 <span class="code">source=inner</span> 标识并移除外部伪造来源头，防越权。</li>
+            </ul>
+            <div class="project-box">
+              <strong>📋 项目落点 — 趣谷集：</strong>"认证是'网关统一收口 + 无状态 JWT'：登录由认证服务 BCrypt 比对后签发 JWT，并以 <span class="code">login_tokens:{uuid}</span> 存 Redis；网关过滤器链验签（JWT 合法）+ 验活（Redis 有 Key）双条件，通过后把 user_id 注入请求头。业务服务不写鉴权代码、不持有密钥，这就是 Spring Security 在微服务里被'下沉到网关'的典型形态。"
+            </div>
+          </div>
+        </div>
+
+        <div class="answer">
+          <h4 class="q-title">Q: 接口幂等怎么做？项目里哪些地方用到了？</h4>
+          <div class="answer-body">
+            <p><strong>幂等 = 同一个请求执行一次和多次，对系统状态的影响一致。</strong>触发场景：用户重复点击、网关/Feign 重试、MQ 重复投递、网络超时后的客户端重发。</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>方案</th><th>原理</th><th>适用场景</th></tr></thead>
+                <tbody>
+                  <tr><td>唯一索引 / 去重表</td><td>DB 唯一约束，重复插入报错</td><td>创建订单、支付流水</td></tr>
+                  <tr><td>Token 机制</td><td>提交前申请一次性 token，校验后删除</td><td>表单提交、下单</td></tr>
+                  <tr><td>Redis SETNX 请求指纹</td><td>请求唯一标识 SETNX，存在即重复</td><td>高并发接口防重</td></tr>
+                  <tr><td>状态机 / 乐观锁</td><td>只允许合法状态转移，version 校验</td><td>订单状态流转、审批</td></tr>
+                  <tr><td>天然幂等（覆盖写 / Set）</td><td>按主键 upsert、Set 自动去重</td><td>ES 索引、点赞收藏</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="project-box">
+              <strong>📋 项目落点 — 趣谷集：</strong>"我项目里幂等是分层的：① 收藏用 Set（SISMEMBER 判重）天然幂等，且 favor/unFavor 各自实现'已收藏则跳过、未收藏则跳过'；② 点赞用 String 计数器 + 当天过期，超 5 次直接拒绝；③ MQ 消费写 ES 时文档 <span class="code">_id = 业务主键</span>，重复投递是覆盖写；④ 分布式锁（Redis SETNX）兜底强一致场景。"
+            </div>
+          </div>
+        </div>
+
+        <div class="answer">
+          <h4 class="q-title">Q: Linux 上排查一个"接口变慢 / 服务异常"的思路？</h4>
+          <div class="answer-body">
+            <p><strong>先定位层次，再逐层排除：</strong>CPU → 内存 → 磁盘 IO → 网络 → 应用。</p>
+            <ul>
+              <li><strong>CPU/负载：</strong><span class="code">top -Hp &lt;pid&gt;</span> 找占满 CPU 的线程，<span class="code">printf '%x\n' &lt;tid&gt;</span> 转十六进制后 <span class="code">jstack &lt;pid&gt;</span> 里定位线程栈（死循环 / 频繁 GC / 锁竞争）。</li>
+              <li><strong>内存：</strong><span class="code">free -h</span> 看剩余，<span class="code">jstat -gcutil &lt;pid&gt; 1000</span> 看 GC 频率和 Old 区增长，必要时 <span class="code">jmap -dump</span> 导出堆分析。</li>
+              <li><strong>磁盘 IO：</strong><span class="code">iostat -x 1</span> 看 %util 和 await，<span class="code">df -h / du -sh</span> 看空间，<span class="code">lsof -p</span> 看句柄。</li>
+              <li><strong>网络：</strong><span class="code">ss -antp</span> / <span class="code">netstat</span> 看连接数与 TIME_WAIT，<span class="code">tcpdump</span> 抓包，<span class="code">ping/telnet</span> 验连通。</li>
+              <li><strong>日志：</strong><span class="code">tail -f</span> 实时看，<span class="code">grep/awk/sed</span> 按关键字、时间窗过滤，容器里 <span class="code">docker logs</span> / <span class="code">kubectl logs</span>。</li>
+            </ul>
+            <div class="tip-box">
+              <strong>💡 面试话术：</strong>"我的顺序是'先看现象再定层'：如果是请求整体变慢，先看 CPU 和 GC；如果是偶发超时，先看网络和下游依赖；如果服务起不来，先看配置和端口占用。定位到层之后再上具体工具，不盲目 dump。项目联调时我用容器日志 + Nacos 日志定位过服务注册不上、端口被占用这类问题。"
+            </div>
+          </div>
+        </div>
+
+        <div class="answer">
+          <h4 class="q-title">Q: Docker 构建部署怎么做？多阶段构建有什么用？</h4>
+          <div class="answer-body">
+            <p><strong>镜像分层：</strong>每条 Dockerfile 指令生成一层，未变动的层命中缓存，所以要把'依赖'放前面、'业务代码'放后面，改代码不必重下依赖。</p>
+            <ul>
+              <li><strong>多阶段构建：</strong>第一阶段用带 Maven/JDK 的基础镜像编译打包，第二阶段只 COPY 产物到精简运行镜像（如 JRE alpine / distroless），镜像体积从几百 MB 降到几十 MB，运行面更小、更安全。</li>
+              <li><strong>配置外置：</strong>配置走环境变量 / 挂载卷 / Nacos 配置中心，不打进镜像，同镜像可多环境运行。</li>
+              <li><strong>编排：</strong>本地用 docker-compose 一键拉起 MySQL / Redis / Elasticsearch / RabbitMQ / Nacos，保证团队环境一致。</li>
+              <li><strong>常见坑：</strong>时区（-e TZ=Asia/Shanghai）、JVM 容器感知（<span class="code">-XX:MaxRAMPercentage</span> 替代固定 -Xmx）、日志写 stdout 便于采集。</li>
+            </ul>
+            <div class="project-box">
+              <strong>📋 项目落点：</strong>"我用 docker-compose 把中间件（MySQL/Redis/ES/RabbitMQ/Nacos）统一编排，开发环境一键起来；服务本身用多阶段 Dockerfile 打包，配置全部外置。这样'构建部署与联调验收'能在本地完整复现。"
+            </div>
+          </div>
+        </div>
+
+        <div class="answer">
+          <h4 class="q-title">Q: Vue2 + Element-UI 管理端你做哪些部分？前后端如何联调？</h4>
+          <div class="answer-body">
+            <p><strong>管理端典型构成：</strong>登录/鉴权 → 布局（侧边栏 + 面包屑 + 标签页）→ 列表页（表格 + 分页 + 条件筛选）→ 表单页（新增/编辑 + 校验 + 弹窗）→ 详情页。</p>
+            <ul>
+              <li><strong>数据绑定：</strong>Vue2 用 <span class="code">v-model</span> 双向绑定表单，<span class="code">v-for</span> 渲染表格，computed 处理派生数据。</li>
+              <li><strong>请求层：</strong>封装 axios 实例统一 baseURL、超时、请求拦截（加 Token 到 Authorization 头）、响应拦截（统一处理 code 与错误提示）。</li>
+              <li><strong>路由与权限：</strong>vue-router 路由守卫校验登录态，动态路由按后端返回的菜单权限生成。</li>
+              <li><strong>联调要点：</strong>先对齐接口字段命名（如 <span class="code">currentPage/pageNum</span> 兼容）、分页参数、统一响应体结构（code/msg/data），再对齐错误码。</li>
+            </ul>
+            <div class="project-box">
+              <strong>📋 项目落点：</strong>"我参与过管理端页面开发与接口联调：用 Element-UI 的 Table / Form / Pagination 快速搭 CRUD 页面，axios 拦截器统一带 Token 和处理响应。联调时前端参数命名和分页字段容易踩坑，所以后端 QueryObject 特意用 -1 哨兵兼容了 currentPage/pageNum 两种命名，减少返工。"
+            </div>
+          </div>
+        </div>
+
+        <div class="answer">
+          <h4 class="q-title">Q: 面向对象建模能力体现在哪？举例说明抽象与多态。</h4>
+          <div class="answer-body">
+            <p><strong>建模 = 把业务概念映射成类与关系，并预留扩展点。</strong>核心原则：单一职责、开闭原则、面向接口/抽象编程，让变化点可插拔。</p>
+            <ul>
+              <li><strong>接口 + 多实现（策略）：</strong>文件存储抽象成 <span class="code">FileStorage</span> 接口，Local / MinIO / OSS / 七牛各一个实现，上层注入接口编程，切换实现不改业务代码。</li>
+              <li><strong>枚举 + 状态机：</strong>车位状态用枚举（空闲/占用/维修/预约），状态流转封装成 <span class="code">occupy()/release()</span> 等方法，非法转移直接抛异常，避免随意 setStatus。</li>
+              <li><strong>共性抽取：</strong>攻略与游记的"高并发计数"逻辑高度相似，用同一套 Hash/Set/String 模式 + 公共 <span class="code">RedisKeys/RedisService</span> 承载，减少重复。</li>
+              <li><strong>契约先行：</strong>跨服务用 Feign 接口 + DTO 定义契约，接口与实现分离。</li>
+            </ul>
+            <div class="tip-box">
+              <strong>💡 面试话术：</strong>"我不会为建模而建模，判断标准是'变化点是否被隔离'。文件存储会换、车位状态会加、计数逻辑会复用——这三处我分别用了策略、状态机、共性抽取，其他一次性的逻辑就直接写，不提前抽象。"
+            </div>
+          </div>
+        </div>
       </section>
     <section id="rag-ai">
       <h2 class="section-title">11. RAG 与 AI 应用开发</h2>
@@ -3144,6 +3326,170 @@ flowchart TB
           <p>Function Calling怎么实现的?(模型输出JSON格式函数调用,后端执行后回传)</p>
         </div>
       </div>
+
+      <h3 id="rag-chunk" class="sub-title">11.2 文本分块与向量化 <span class="freq-badge">高频</span></h3>
+
+      <h4 class="q-title">Q: 向量知识库怎么构建?文本分块有哪些策略?</h4>
+      <div class="answer">
+        <p><strong>建库流程:</strong>多源数据采集 → 清洗(去 HTML 标签、去噪、统一编码) → 文本切分(Chunk) → Embedding 向量化 → 写入向量索引。</p>
+        <p><strong>分块策略对比:</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>策略</th><th>做法</th><th>优缺点</th></tr></thead>
+            <tbody>
+              <tr><td>固定长度</td><td>按字符/token 数硬切</td><td>简单,但可能把一句话/一段语义切断</td></tr>
+              <tr><td>按语义边界</td><td>按段落、句号、标题切</td><td>语义完整,实现稍复杂</td></tr>
+              <tr><td>递归切分</td><td>按分隔符优先级(段落→句→词)递归</td><td>尽量保语义,通用性好</td></tr>
+              <tr><td>滑动窗口</td><td>chunkSize + overlap 重叠</td><td>避免跨界语义丢失,代价是冗余</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>分块大小的权衡:</strong>太大噪声多、检索到不相关内容;太小上下文不全、容易丢信息。一般几百字一段,配合 overlap 做冗余。</p>
+        <div class="project-box">
+          <strong>📋 项目落点 — 趣谷集:</strong>"建库用 KnowledgeTextSplitter:先去 HTML 标签,再按句号边界切块(chunkSize + overlap),然后调 Embedding 接口拿到 1024 维向量,写入 ES 的 <span class="code">ai_knowledge</span> 索引(title/content 用 ik_max_word,content_vector 用 dense_vector(1024, cosine))。每块带 <span class="code">chunkId=strategy-{id}-{i}</span>,为后续引用溯源留了抓手。"
+        </div>
+      </div>
+
+      <h4 class="q-title">Q: Embedding 模型怎么选?向量检索用什么相似度?</h4>
+      <div class="answer">
+        <ul>
+          <li><strong>选型维度:</strong>中文语义效果、向量维度(维度高精度高但存储/计算成本大)、推理成本、是否可本地部署。常见:text-embedding-3、bge-large-zh、m3e。</li>
+          <li><strong>铁律:</strong>入库和查询必须用<strong>同一个 Embedding 模型</strong>,否则向量空间不一致,相似度无意义。</li>
+          <li><strong>相似度:</strong>余弦相似度(只看向量方向,不受模长影响,最常用)、内积、L2 距离。向量做归一化后,余弦与内积等价。</li>
+          <li><strong>索引结构:</strong>ES 的 <span class="code">dense_vector</span> 底层用 HNSW 近似最近邻图,用 kNN 参数(k、numCandidates)在精度和速度间取舍。</li>
+        </ul>
+      </div>
+
+      <h3 id="rag-hybrid" class="sub-title">11.3 BM25 + KNN 双路召回与 RRF 融合 <span class="hot-badge">简历亮点</span></h3>
+
+      <h4 class="q-title">Q: 为什么用混合检索?RRF 怎么算?为什么不用加权融合?</h4>
+      <div class="answer">
+        <p><strong>单路的盲区:</strong>纯 BM25 对专有名词(IP 名、编号)精确,但语义泛化差(换个说法就搜不到);纯 KNN 语义好,但精确词容易被语义近义词挤掉(搜"长隆"召回一堆"游乐场")。两路互补。</p>
+        <div class="diagram-block" style="margin: 8px 0">
+          <div class="diagram-title">双路召回 + RRF 融合 + 双模式回答</div>
+          <div class="mermaid">
+flowchart TD
+    Q[用户问题] --> EMB[Query Embedding]
+    Q --> BM25["BM25 检索<br/>multi_match title^2"]
+    EMB --> KNN["kNN 向量检索<br/>dense_vector cosine"]
+    BM25 --> R1["候选集 A<br/>topK*2"]
+    KNN --> R2["候选集 B<br/>numCandidates"]
+    R1 --> RRF{"RRF 融合<br/>score=Σ 1/(k+rank)<br/>k=60"}
+    R2 --> RRF
+    RRF --> TOP["Top-N 片段<br/>带 chunkId 来源"]
+    TOP --> LLM["LLM 先判相关性<br/>再生成回答"]
+    LLM --> K["MODE:KNOWLEDGE<br/>附引用溯源"]
+    LLM --> G["MODE:GENERAL<br/>不附来源"]
+    style RRF fill:#fef3c7,stroke:#eab308
+    style K fill:#d1fae5,stroke:#10b981
+    style G fill:#e0e7ff,stroke:#6366f1
+          </div>
+        </div>
+        <p><strong>RRF(Reciprocal Rank Fusion):</strong>对每个文档,累加它两路排名的倒数:<span class="code">score(d) = Σ 1/(k + rank_i(d))</span>,排名越靠前得分越高,k 取 60 是论文推荐的经验值。</p>
+        <p><strong>为什么用 RRF 而不是加权求和:</strong></p>
+        <ul>
+          <li>BM25 分数和余弦相似度<strong>量纲不同、分布不同</strong>,直接加权要先做归一化,而归一化本身很麻烦且不稳定;</li>
+          <li>RRF 只用<strong>排名</strong>不看绝对分数,天然抗量纲差异,不需要调权重,鲁棒;</li>
+          <li>后续要加第三路召回,RRF 直接累加即可,扩展性好。</li>
+        </ul>
+        <div class="project-box">
+          <strong>📋 项目落点 — 趣谷集:</strong>"ES 8.x 当时不支持原生 RRF 语法,所以我在应用层手写 <span class="code">collectRrfScores</span>:BM25 路取 topK*2、KNN 路 numCandidates=max(candidateSize*5,50),按 <span class="code">1/(60+rank)</span> 累加融合。这样将来想加权重或第三路召回,不用改 ES 查询。"
+        </div>
+        <div class="followup-box">
+          <span class="followup-label">追问准备</span>
+          <p>k 为什么取 60?(论文推荐区间,结合候选规模做启发式;k 越大,高排名的区分度越低)</p>
+          <p>数据量到亿级怎么办?(迁 Milvus/Pinecone 专用向量库,当前 ES 同集群规模够用)</p>
+          <p>要不要加 Rerank?(可以,用 cross-encoder 重排 Top-N,精度更高但多一次模型调用)</p>
+        </div>
+      </div>
+
+      <h3 id="rag-sse" class="sub-title">11.4 SSE 流式输出 <span class="hot-badge">简历亮点</span></h3>
+
+      <h4 class="q-title">Q: SSE 和 WebSocket 的区别?大模型流式为什么用 SSE?</h4>
+      <div class="answer">
+        <table>
+          <thead><tr><th>维度</th><th>SSE</th><th>WebSocket</th></tr></thead>
+          <tbody>
+            <tr><td>协议</td><td>标准 HTTP(text/event-stream)</td><td>独立协议,需握手升级</td></tr>
+            <tr><td>方向</td><td>服务端 → 客户端单向</td><td>双向全双工</td></tr>
+            <tr><td>客户端</td><td>EventSource,自带断线重连</td><td>需自己实现重连/心跳</td></tr>
+            <tr><td>复杂度</td><td>低,走 HTTP 易过网关/代理</td><td>高,代理可能不支持</td></tr>
+          </tbody>
+        </table>
+        <p><strong>大模型场景选 SSE 的原因:</strong>生成过程只需要"服务端逐 token 推给前端",不需要双向通信;SSE 基于 HTTP,实现简单、天然兼容现有网关和鉴权链路,浏览器 EventSource 还能自动重连。WebSocket 是为双向实时交互(聊天、协作)准备的,这里属于杀鸡用牛刀。</p>
+        <p><strong>实现要点(Spring 侧):</strong>MVC 用 <span class="code">SseEmitter</span>,WebFlux 用 <span class="code">Flux&lt;ServerSentEvent&gt;</span>;事件分 <span class="code">token</span>(增量文本)、<span class="code">done</span>(结束+引用)、<span class="code">error</span>。</p>
+        <div class="warn-box">
+          <strong>⚠️ 常见坑:</strong>① 网关/Nginx 要关缓冲(<span class="code">proxy_buffering off</span>),否则 token 被攒着一次性返回,流式变假;② 正确设置 <span class="code">Content-Type</span> 并及时 flush;③ 客户端断开要释放资源,避免线程/SseEmitter 泄漏;④ 长连接要有心跳或超时,防止被中间设备掐断。
+        </div>
+        <div class="project-box">
+          <strong>📋 项目落点 — 趣谷集:</strong>"AI 问答接口 <span class="code">POST /ai/ask</span> 返回 SSE,把 LLM 的输出按 token 事件流式推给前端,再发 done 事件带上模式与引用信息。我的体感是:流式最大的价值是<strong>首字延迟</strong>——用户不用等整段生成完才看到字,体感快很多。"
+        </div>
+      </div>
+
+      <h3 id="rag-citation" class="sub-title">11.5 引用溯源与双模式回答</h3>
+
+      <h4 class="q-title">Q: 引用溯源怎么实现?为什么要双模式回答而不是固定阈值?</h4>
+      <div class="answer">
+        <p><strong>引用溯源:</strong>检索时每个片段带来源元数据(chunkId、标题、原文链接);Prompt 要求模型在回答中标注引用编号;服务端在流式结束时按模式渲染"参考来源"区,用户可点开核对原文。价值是<strong>可信、可验证、抑制幻觉</strong>。</p>
+        <p><strong>固定相似度阈值的问题:</strong>不同问题类型的语义距离分布不同——事实型问题很简单就命中高分,开放型问题即使命中也分数偏低。用一个固定阈值,要么误杀(该答的不答),要么漏杀(不相关的也附上来源)。</p>
+        <p><strong>双模式(LLM 自判)的做法:</strong>Prompt 要求模型<strong>先判断召回内容与问题是否相关</strong>,再决定输出:</p>
+        <ul>
+          <li><span class="code">[MODE:KNOWLEDGE]</span> — 知识库模式,附真实来源引用;</li>
+          <li><span class="code">[MODE:GENERAL]</span> — 通用模式,不附来源(如"你是谁")。</li>
+        </ul>
+        <p>优势:一次 LLM 调用同时完成"相关性判断 + 生成",不额外增加延迟;比固定阈值鲁棒。<strong>核心判断是:检索到但不相关,比检索不到更危险</strong>——硬凑来源会误导用户。</p>
+      </div>
+
+      <h3 id="rag-token" class="sub-title">11.6 Token 与会话上下文管理</h3>
+
+      <h4 class="q-title">Q: 上下文窗口有限,多轮对话怎么管?Token 怎么估算?</h4>
+      <div class="answer">
+        <p><strong>上下文预算 = 系统提示词 + 历史对话 + 召回片段 + 预留输出</strong>,超出窗口就得裁剪。</p>
+        <ul>
+          <li><strong>滑动窗口:</strong>只保留最近 N 轮对话,简单但有信息丢失;</li>
+          <li><strong>摘要压缩:</strong>把较早的历史总结成一段摘要,保留关键信息、压缩 Token;</li>
+          <li><strong>按需召回:</strong>不把整篇文档塞进去,只放 RRF 后的 Top-N 片段;</li>
+          <li><strong>多轮改写:</strong>把"它多少钱"这类指代性追问,先改写成含实体的独立问题再检索(query rewriting / 指代消解)。</li>
+        </ul>
+        <p><strong>会话存储:</strong>会话历史按 sessionId 存 Redis 并设 TTL,天然隔离多用户、自动过期。</p>
+        <p><strong>Token 估算:</strong>用模型自带 tokenizer 或 tiktoken 类库估算;中英文字符→token 的比例差异大,不能按字数硬算;要预留输出 token,避免输入占满导致输出被截断。</p>
+      </div>
+
+      <h3 id="rag-eval" class="sub-title">11.7 RAG 效果评估</h3>
+
+      <h4 class="q-title">Q: RAG 效果怎么评估?怎么证明"检索准确率提升"?</h4>
+      <div class="answer">
+        <p><strong>分两层评估:检索层 + 生成层。</strong></p>
+        <ul>
+          <li><strong>检索层:</strong>Recall@K(前 K 条是否包含正确答案)、MRR(正确答案排名倒数均值)、NDCG(考虑排序位置);</li>
+          <li><strong>生成层:</strong>RAGAS 框架算忠实度(答案是否能被上下文支撑)、答案相关性、上下文相关性;忠实度高 = 幻觉少;</li>
+          <li><strong>人工评测:</strong>整理固定测试题集,人工打分(项目用的是准确率/相关性/角色一致性三个维度);</li>
+          <li><strong>线上:</strong>用户点赞点踩、人工抽检、A/B(单路 vs 双路)。</li>
+        </ul>
+        <div class="project-box">
+          <strong>📋 项目落点:</strong>"我整理了几十道覆盖不同 IP、不同问题类型的测试题,对比'单路 BM25'和'双路 + RRF'的召回命中率来证明准确率提升;角色一致性单独打分。线上指标上,客服同类咨询量下降约 10%,口径是'同 IP 的高频咨询人工转接量环比'。"
+        </div>
+        <div class="warn-box">
+          <strong>⚠️ 数字口径:</strong>讲任何量化指标前先想清楚"分母是什么、怎么测的"。说不清口径的数字,比不讲的杀伤力更大。没压测过的性能数字,如实标注为设计预期。
+        </div>
+      </div>
+
+      <h3 id="rag-optimize" class="sub-title">11.8 大模型工程优化</h3>
+
+      <h4 class="q-title">Q: 怎么降低 RAG 的延迟和成本?</h4>
+      <div class="answer">
+        <ul>
+          <li><strong>Embedding 缓存:</strong>相同问题不重复算向量,命中直接复用(项目做了);</li>
+          <li><strong>并行检索:</strong>BM25 与向量两路并发发起,耗时取决于较慢的一路而不是之和;</li>
+          <li><strong>语义缓存:</strong>高频问题答案缓存(精确匹配或向量近邻匹配),命中直接返回;注意知识更新时的失效;</li>
+          <li><strong>流式输出:</strong>降低首字延迟,体感快(见 11.4);</li>
+          <li><strong>Rerank:</strong>先粗召回(多)再 cross-encoder 精排(少),精度更高,代价是多一次模型调用——按需开启;</li>
+          <li><strong>模型侧:</strong>小模型跑简单意图、大模型跑复杂生成(路由分流),或量化压缩。</li>
+        </ul>
+        <div class="tip-box">
+          <strong>💡 答题框架:</strong>先说"延迟花在哪"(Embedding、检索、LLM 生成三块),再逐块给优化手段,最后强调"优化要有度量,不能凭感觉"。
+        </div>
+      </div>
     </section>
 
     <!-- ============ 12. 面试话术与追问准备 ============ -->
@@ -3170,7 +3516,7 @@ flowchart TB
         <span class="script-label">版本二:Java 后端岗位</span>
         <p>面试官您好,我叫吴志鸿,就读于沈阳工业大学电子与计算机工程专业,主要方向是Java后端开发。</p>
         <p>我使用过Spring Boot、Spring Cloud Alibaba,熟悉MySQL、Redis,也接触过RabbitMQ、Elasticsearch、MyBatis-Plus和Docker。能够独立完成接口、业务逻辑和数据库设计,也做过搜索、缓存、异步处理以及高并发场景下的优化。</p>
-        <p>实习项目是趣谷集二次元周边聚合平台,我参与了登录、ES全文搜索、点赞收藏等模块,做过Redis Key统一管理、文件存储配置改造和异步同步。另一个项目是云泊车海智慧停车场系统,我负责设备鉴权、WebSocket告警、审批流程、停车计费和车位生命周期管理。</p>
+        <p>实习项目是趣谷集二次元周边聚合平台,我参与了登录、ES全文搜索、点赞收藏等模块,做过Redis Key统一管理、文件存储配置改造和原型内容同步链路排查。另一个项目是云泊车海智慧停车场系统,我负责设备鉴权、WebSocket告警、审批流程、停车计费和车位生命周期管理。</p>
         <p>我平时会使用AI工具提高查资料和排查问题的效率,但会自己验证结果,确保业务逻辑和代码质量可控。希望能在Java后端岗位上继续把业务开发和工程基础做扎实。</p>
       </div>
 
@@ -3180,7 +3526,7 @@ flowchart TB
 
       <div class="script-box">
         <span class="script-label">常见追问回答</span>
-        <p><strong>问: 你在实习中具体做了什么?</strong> 答: "我在趣谷集项目中参与了登录认证、ES搜索、点赞收藏和智能问答模块的开发。具体包括JWT鉴权实现、ES索引构建与查询优化、Redis点赞计数与缓存一致性处理、以及RAG问答链路的搭建。遇到过索引同步延迟、缓存击穿和高并发点赞等问题,也参与了相应的优化。"</p>
+        <p><strong>问: 你在实习中具体做了什么?</strong> 答: "我在趣谷集项目中参与了登录认证、ES搜索、点赞收藏和智能问答模块的开发。具体包括JWT鉴权实现、商品瘦索引全量初始化与查询优化、Redis点赞计数与缓存一致性处理、以及RAG问答链路的搭建。遇到过索引同步联调、缓存击穿和高并发点赞等问题,也参与了相应的排查和优化。"</p>
         <p><strong>问: 你在团队里是什么角色?</strong> 答: "实习期间我是后端开发实习生,在导师指导下完成分配的模块开发,参与需求评审和Code Review。独立负责的模块会自己做接口测试和联调,遇到问题先排查再请教。"</p>
         <p><strong>问: 项目上线了吗?</strong> 答: "趣谷集项目是实习期间参与的公司项目,在测试环境验证后由团队统一安排上线;云泊车海是比赛项目,主要在本地和测试环境验证。我会按实际情况区分,不会把测试数据包装成线上指标。"</p>
         <p><strong>问: 这个技术你真的用过吗?</strong> 答: "我在项目中实际跑通过基础链路,熟悉配置、调用和常见故障;更深入的生产治理经验会根据实际接触情况说明,不会把看过的文档当成做过的事情。"</p>
@@ -3244,13 +3590,13 @@ flowchart TB
       <div class="script-box">
         <span class="script-label">模块3:Elasticsearch 全文搜索</span>
         <p><strong>Situation:</strong> 平台有周边资讯、晒帖社区等大量内容,用户需要通过关键词搜索找到感兴趣的内容。MySQL 的 like 查询太慢,满足不了全文检索的需求,而且搜索是高频操作,不能拖慢主业务。</p>
-        <p><strong>Task:</strong> 我参与搭建 Elasticsearch 全文检索服务,包括索引设计、数据同步和查询优化。</p>
+        <p><strong>Task:</strong> 我参与搭建 Elasticsearch 全文检索服务,包括瘦索引设计、商品索引全量初始化、查询优化和同步链路排查。</p>
         <p><strong>Action:</strong></p>
-        <p>① <strong>ES + IK 分词器:</strong> 部署 Elasticsearch,安装 IK 中文分词器,配置自定义词典(二次元专有名词、角色名、品牌名等),确保搜索时能正确分词,比如"吧唧"不会被拆成"吧"和"唧"。</p>
-        <p>② <strong>RabbitMQ 异步同步索引:</strong> 内容新增、更新、删除时,主业务服务不直接调用 ES,而是发一条消息到 RabbitMQ,搜索服务消费消息后更新 ES 索引。这样解耦了主业务和搜索服务,搜索服务挂了不影响发帖,消息还能堆积等恢复后继续消费。</p>
-        <p>③ <strong>瘦索引 + MySQL 补全:</strong> ES 索引里只存搜索需要的关键字段(标题、摘要、分类、id 等),不存完整内容(比如富文本、大图),索引体积小,搜索快。搜索返回结果后,用 id 通过 OpenFeign 远程调用对应业务服务补全完整数据。</p>
-        <p>④ <strong>索引独立容错:</strong> 不同类型的内容(资讯、晒帖、商品)建不同的索引,各自独立。某一个索引出问题,其他类型的搜索还能用,不会全站搜索都挂掉。查询时如果某个索引查询失败, catch 异常后返回其他索引的结果,并标记该类型暂不可用。</p>
-        <p><strong>Result:</strong> ES 全文搜索比 MySQL like 快很多,毫秒级返回结果。异步同步让主业务接口不受搜索服务影响,响应更稳定。瘦索引方案节省了 ES 存储空间,也提升了查询性能。独立容错设计保证了单个索引异常时整体搜索还能用。</p>
+        <p>① <strong>ES + IK 多字段检索:</strong> 商品 <span class="code">product</span> 索引使用 IK 分词,通过 <span class="code">multi_match</span> 检索名称、品牌、分类和描述,并保留 BM25 默认相关性评分;分类、门店和 IP 使用结构化条件过滤。</p>
+        <p>② <strong>瘦索引 + 全量初始化:</strong> ES 只保存 id、SPU 编码、名称、分类、品牌、描述、门店/IP、价格带、封面、上架状态和发布时间等检索字段,不放 SKU 等完整详情。通过 <span class="code">/esInit</span> 从目录服务全量构建,MySQL 仍是业务事实源。</p>
+        <p>③ <strong>多维筛选、高亮与排序:</strong> 支持价格区间交集、发布时间范围、分类、门店、IP 和上架状态过滤,并支持按价格或发布时间升降序排序;关键词命中字段返回高亮结果。</p>
+        <p>④ <strong>Feign 回源与降级:</strong> 搜索命中后通过 OpenFeign 回源商品详情和 SKU;详情服务短暂不可用时,直接用 ES 瘦索引基础字段返回,避免一次回源失败丢失搜索命中。商品索引自动增量同步仍需在完整 RabbitMQ 环境中联调验证。</p>
+        <p><strong>Result:</strong> 将全文检索、结构化过滤和排序交给 ES,把详情权威保留在目录服务;瘦索引降低索引字段冗余,高亮改善搜索结果展示,回源降级提高搜索链路的可用性。当前没有经过完整压测的延迟或性能指标,面试时不直接声称“毫秒级”或“提升多少百分比”。</p>
       </div>
 
       <div class="script-box">
@@ -3374,7 +3720,7 @@ flowchart TB
     <!-- ============ 13. 项目场景深度追问 ============ -->
     <section id="project-deep-dive">
       <h2 class="section-title">13. 项目场景深度追问</h2>
-      <p class="section-desc">基于趣谷集和云泊车海项目的真实场景,准备好面试官的深度追问。</p>
+      <p class="section-desc">基于趣谷集、云泊车海和泊巡智助项目的真实场景,准备好面试官的深度追问(泊巡智助 AI Agent 平台单独见第 19 章)。</p>
 
       <h3 id="deepdive-table" class="sub-title">13.1 数据表与架构设计</h3>
 
@@ -3543,12 +3889,761 @@ return 1</code></pre>
       </div>
     </section>
 
-    <!-- ============ 16. HR面试 ============ -->
+    <!-- ============ 16. Spring AI 与 Agent 应用开发 ============ -->
+    <section id="spring-ai-agent">
+      <h2 class="section-title">16. Spring AI 与 Agent 应用开发</h2>
+      <p class="section-desc">Agent、Tool Calling、MCP、多 Agent 编排、意图路由、评测体系 —— 简历技能延展,AI 应用岗的差异化考点。</p>
+
+      <h3 id="agent-concept" class="sub-title">16.1 Agent 与 RAG 的区别 <span class="hot-badge">必问</span></h3>
+
+      <h4 class="q-title">Q: AI Agent 和 RAG 有什么区别?Agent 由哪几部分组成?</h4>
+      <div class="answer">
+        <p><strong>一句话区分:谁在控制流程。</strong>RAG 的流程是<strong>代码写死</strong>的(检索 → 拼 Prompt → 生成),偏"问答";Agent 的流程是<strong>模型自主决定</strong>的(要不要调工具、调哪个、下一步做什么),偏"完成任务的执行体"。</p>
+        <p><strong>Agent 的核心组成:</strong></p>
+        <ul>
+          <li><strong>LLM(大脑):</strong>负责推理与决策;</li>
+          <li><strong>Planning(规划):</strong>把目标拆成步骤(ReAct / Plan-and-Execute);</li>
+          <li><strong>Memory(记忆):</strong>短期(当前会话)+ 长期(向量库/数据库);</li>
+          <li><strong>Tools(工具):</strong>可调用的外部能力(API、DB、检索、代码执行);</li>
+          <li><strong>Execution Loop(执行循环):</strong>Reason → Act → Observe 循环,直到达成目标或到最大步数。</li>
+        </ul>
+        <div class="diagram-block" style="margin: 8px 0">
+          <div class="diagram-title">ReAct:推理-行动-观察 循环</div>
+          <div class="mermaid">
+flowchart LR
+    U[用户目标] --> R["Reason<br/>推理下一步"]
+    R --> A["Act<br/>调用工具/回答"]
+    A --> O["Observe<br/>观察工具结果"]
+    O --> D{"目标达成?"}
+    D -->|否| R
+    D -->|是| F[输出最终结果]
+    style R fill:#e0e7ff,stroke:#6366f1
+    style A fill:#fef3c7,stroke:#eab308
+    style F fill:#d1fae5,stroke:#10b981
+          </div>
+        </div>
+        <div class="project-box">
+          <strong>📋 项目落点 — 趣谷集:</strong>"我们的 AI 问答主体是 RAG(检索+生成),但商品价格、库存这类实时信息我用 Function Calling 让模型去调业务接口补全——这已经是轻量的 Agent 化:模型决定'要不要查库存',而不是把所有数据都塞进 Prompt。"
+        </div>
+      </div>
+
+      <h3 id="tool-calling" class="sub-title">16.2 Tool Calling 工具调用 <span class="hot-badge">必问</span></h3>
+
+      <h4 class="q-title">Q: Function Calling / Tool Calling 的工作原理?要注意什么?</h4>
+      <div class="answer">
+        <p><strong>工作原理:</strong>把工具用 <strong>JSON Schema</strong> 描述(名称、用途、参数)注册给模型 → 模型根据用户意图决定"是否调用、调哪个、参数是什么",返回结构化的 <span class="code">tool_calls</span> → 后端解析并<strong>真实执行</strong>对应函数 → 把结果以 <span class="code">role=tool</span> 回传给模型 → 模型基于结果生成最终回答,或继续调用下一个工具。</p>
+        <div class="diagram-block" style="margin: 8px 0">
+          <div class="diagram-title">Tool Calling 交互时序</div>
+          <div class="mermaid">
+sequenceDiagram
+    participant U as 用户
+    participant S as 后端服务
+    participant L as LLM
+    participant T as 业务工具
+    U->>S: "初音未来的吧唧还有货吗?"
+    S->>L: messages + tools(JSON Schema)
+    L-->>S: tool_calls: queryStock(sku)
+    S->>T: 执行 queryStock
+    T-->>S: {stock: 12, price: 89}
+    S->>L: role=tool 回传结果
+    L-->>S: 自然语言回答(含库存价格)
+    S-->>U: 流式返回
+          </div>
+        </div>
+        <p><strong>工程注意点:</strong></p>
+        <ul>
+          <li><strong>参数校验:</strong>模型可能给错参数,执行前必须校验类型/范围,不能直接信任;</li>
+          <li><strong>超时与降级:</strong>工具接口要有超时和降级,避免拖垮整条链路;</li>
+          <li><strong>幂等:</strong>模型可能重复调用同一工具,写操作工具必须幂等(见 10.6 幂等方案);</li>
+          <li><strong>防失控:</strong>设最大调用轮数,避免模型陷入无限循环烧钱;</li>
+          <li><strong>错误回传:</strong>工具失败要把错误信息回给模型,让它有机会换个方式补救,而不是直接 500。</li>
+        </ul>
+      </div>
+
+      <h3 id="mcp-protocol" class="sub-title">16.3 MCP 协议 <span class="freq-badge">高频</span></h3>
+
+      <h4 class="q-title">Q: MCP 是什么?解决什么问题?架构是怎样的?</h4>
+      <div class="answer">
+        <p><strong>MCP(Model Context Protocol):</strong>一个开放协议,用来标准化<strong>大模型/Agent 与外部数据源、工具之间的连接方式</strong>。可以类比成"AI 应用界的 USB-C"——工具方实现一次 Server,所有支持 MCP 的客户端(Host)都能接入。</p>
+        <p><strong>架构:</strong>Host(宿主应用,如 IDE/Agent 客户端)→ Client → Server(提供能力的一方)。Server 暴露三类能力:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>能力</th><th>含义</th><th>例子</th></tr></thead>
+            <tbody>
+              <tr><td>Tools</td><td>可调用的动作(有副作用)</td><td>查询库存、创建工单</td></tr>
+              <tr><td>Resources</td><td>可读取的数据(只读)</td><td>文件、数据库记录、网页</td></tr>
+              <tr><td>Prompts</td><td>预设的提示词模板</td><td>代码审查模板</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>传输方式:</strong>本地进程用 <strong>stdio</strong>(标准输入输出),远程用 <strong>HTTP + SSE</strong>(或 Streamable HTTP)。</p>
+        <p><strong>价值与安全:</strong>一次开发、多处复用,工具与 Agent 解耦;但引入外部工具也放大攻击面——要配<strong>工具白名单、最小权限、凭据不下发客户端</strong>(见 16.6)。</p>
+        <div class="tip-box">
+          <strong>💡 诚实口径:</strong>"MCP 我是理解原理和协议结构这一层,还没有在生产里落地过 Server;我用过的 Tool Calling 是同一套'模型调工具'的思路。"
+        </div>
+      </div>
+
+      <h3 id="multi-agent" class="sub-title">16.4 多 Agent 编排与 Supervisor 调度 <span class="hot-badge">必问</span></h3>
+
+      <h4 class="q-title">Q: 为什么要多 Agent?Supervisor 调度是怎么工作的?</h4>
+      <div class="answer">
+        <p><strong>单 Agent 的瓶颈:</strong>工具一多,模型容易选错;上下文里塞太多职责,Prompt 又长又乱;一个 Agent 干所有事,既难调也难评估。于是按职责拆成多个专职 Agent(检索 Agent、SQL Agent、写作 Agent),各管一摊、各自有专属工具和 Prompt。</p>
+        <p><strong>常见编排模式:</strong></p>
+        <ul>
+          <li><strong>Supervisor(主管调度):</strong>一个总管 Agent 作为 router,判断当前该交给哪个子 Agent,子 Agent 执行完把结果交回总管,由总管决定"继续下一个"还是"收尾输出";</li>
+          <li><strong>流水线(顺序):</strong>固定阶段串联,简单可控;</li>
+          <li><strong>层级(树形):</strong>总管下设多个组长,适合复杂任务;</li>
+          <li><strong>Swarm(去中心):</strong>Agent 之间直接 handoff,灵活但难控。</li>
+        </ul>
+        <div class="diagram-block" style="margin: 8px 0">
+          <div class="diagram-title">Supervisor 调度模式</div>
+          <div class="mermaid">
+flowchart TD
+    U[用户请求] --> S["Supervisor<br/>(路由决策)"]
+    S --> A1[检索 Agent]
+    S --> A2[SQL/业务 Agent]
+    S --> A3[写作/汇总 Agent]
+    A1 --> S
+    A2 --> S
+    A3 --> S
+    S --> END[汇总输出给用户]
+    style S fill:#fef3c7,stroke:#eab308
+    style END fill:#d1fae5,stroke:#10b981
+          </div>
+        </div>
+        <p><strong>主要挑战:</strong>上下文如何在 Agent 间传递、共享状态怎么存、Token 成本容易爆炸、循环终止条件、错误在链路中传播。实践上会用 <strong>LangGraph 状态图</strong>(节点=Agent,边=流转,条件边决定下一步)来表达这类编排。</p>
+      </div>
+
+      <h3 id="intent-router" class="sub-title">16.5 意图路由</h3>
+
+      <h4 class="q-title">Q: 意图路由怎么实现?路由之后怎么分流?</h4>
+      <div class="answer">
+        <ul>
+          <li><strong>LLM 分类:</strong>把候选意图列给模型,要求输出最匹配的一项(结构化输出);灵活、改动小,代价是多一次调用;</li>
+          <li><strong>小模型 / 规则兜底:</strong>高频、简单的意图用关键词或小模型判定(又快又便宜),模糊的再交给大模型;</li>
+          <li><strong>分流:</strong>命中不同意图走不同链路——知识库问答走 RAG、实时数据走 Tool Calling、闲聊走通用模式、边界外可转人工;</li>
+          <li><strong>评估:</strong>用固定用例算<strong>意图分类准确率</strong>和混淆矩阵,看哪些意图容易被混淆。</li>
+        </ul>
+        <div class="project-box">
+          <strong>📋 项目落点 — 趣谷集:</strong>"我们没有单独的路由模块,但'双模式回答'本质上就是一种<strong>相关性路由</strong>——由 LLM 判定该走知识库模式还是通用模式,再决定是否附引用来源。"
+        </div>
+      </div>
+
+      <h3 id="agent-security" class="sub-title">16.6 凭据服务端透传与工具白名单 <span class="hot-badge">简历亮点</span></h3>
+
+      <h4 class="q-title">Q: Agent 有哪些安全风险?凭据为什么要服务端透传?</h4>
+      <div class="answer">
+        <p><strong>主要风险:</strong>Prompt 注入诱导 Agent 调用危险工具、工具越权访问数据、密钥泄漏进模型上下文或前端。</p>
+        <p><strong>凭据服务端透传(核心原则):</strong>敏感凭证(第三方 API Key、数据库连接、用户 Token)<strong>只保存在服务端</strong>,调用工具时由服务端注入;模型上下文里只有"工具名 + 参数",<strong>看不到也拿不到密钥</strong>,前端更不下发。这样即使 Prompt 被注入,攻击者也无法直接窃取凭据。</p>
+        <p><strong>工具白名单 + 最小权限:</strong></p>
+        <ul>
+          <li>每个 Agent 只注册它<strong>应该</strong>用的工具,默认拒绝未声明工具;</li>
+          <li>读工具可以直接放行,<strong>写/删/下单类高危工具</strong>需二次确认或人工审批;</li>
+          <li>工具入参做校验、出参做过滤,全量调用记审计日志。</li>
+        </ul>
+        <div class="project-box">
+          <strong>📋 项目落点:</strong>"趣谷集里是一套同源的思路:内部 Feign 接口用 <span class="code">source=inner</span> 标识,网关<strong>无条件移除外部伪造来源头</strong>,把'谁能调内部接口'收口在网关。Agent 的凭据透传就是把这条原则搬到了 AI 场景——<strong>能力收口在服务端,模型只负责决策</strong>。"
+        </div>
+      </div>
+
+      <h3 id="agent-eval" class="sub-title">16.7 Agent 评测体系 <span class="hot-badge">简历亮点</span></h3>
+
+      <h4 class="q-title">Q: Agent 输出不确定,怎么评测?</h4>
+      <div class="answer">
+        <p><strong>核心思路:固定用例 + 自动评分 + 轨迹评估。</strong></p>
+        <ul>
+          <li><strong>固定用例自动评分:</strong>准备一批带"标准答案 / 期望工具 / 期望参数"的用例,自动跑一遍,按<strong>工具是否选对、参数是否正确、最终答案是否达标</strong>打分;回归时和上一版对比,防止改一处坏一处;</li>
+          <li><strong>轨迹评估:</strong>不只看最终答案,还看 Agent 走过的路径(用了哪些工具、顺序是否合理、有没有绕路/死循环);</li>
+          <li><strong>量化指标:</strong>任务成功率、工具调用准确率、平均步数、Token 成本、延迟;</li>
+          <li><strong>LLM-as-judge:</strong>用另一个模型给答案打分,再用人工抽检校准,降低主观偏差。</li>
+        </ul>
+        <div class="tip-box">
+          <strong>💡 为什么重要:</strong>Agent 最大的风险是"看起来答对了,其实过程错了"。只评最终答案会漏掉"用错工具但碰巧蒙对"的情况,所以轨迹评估和工具选择准确率必须单独看。
+        </div>
+      </div>
+
+      <h3 id="spring-ai-core" class="sub-title">16.8 Spring AI 核心组件与工程实现 <span class="freq-badge">高频</span></h3>
+
+      <h4 class="q-title">Q: 在 Java 里怎么接大模型?Spring AI 的核心组件有哪些?</h4>
+      <div class="answer">
+        <table>
+          <thead><tr><th>组件</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td>ChatClient</td><td>统一对话入口,链式调用;.stream() 支持流式输出</td></tr>
+            <tr><td>ChatModel / EmbeddingModel</td><td>屏蔽厂商差异(OpenAI/通义/Ollama),换模型只改配置</td></tr>
+            <tr><td>Advisor</td><td>横切增强:RAG 问答顾问、ChatMemory 记忆顾问、日志/重试</td></tr>
+            <tr><td>VectorStore</td><td>向量库抽象(ES/PGVector/Milvus),add、similaritySearch</td></tr>
+            <tr><td>ChatMemory</td><td>会话记忆,按 conversationId 隔离(内存/Redis)</td></tr>
+            <tr><td>ToolCallback</td><td>工具注册,对应 Tool Calling</td></tr>
+          </tbody>
+        </table>
+        <div class="project-box">
+          <strong>📋 项目落点:</strong>"趣谷集的 AI 服务没直接用 Spring AI,而是按 <strong>OpenAI 兼容协议</strong>自研了 <span class="code">OpenAiCompatibleChatClient / OpenAiCompatibleEmbeddingClient</span>,用 RestTemplate 显式控制超时,SSE 由 <span class="code">AiAskController</span> 自行输出。这样做的好处是链路透明、超时可控;但组件抽象的<strong>思想和 Spring AI 是一一对应的</strong>——ChatClient≈ChatClient、Advisor≈我在检索后再拼 Prompt、ChatMemory≈会话记忆、VectorStore≈ES 向量索引。"
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 17. Python 与模型工程 ============ -->
+    <section id="python-model">
+      <h2 class="section-title">17. Python 与模型工程</h2>
+      <p class="section-desc">FastAPI / PyTorch / Transformers / LoRA 微调 / LangChain·LangGraph / 数据集与评估 —— 简历"了解"层面的能力,重点讲清概念与边界。</p>
+
+      <h3 id="fastapi" class="sub-title">17.1 FastAPI 服务开发 <span class="freq-badge">高频</span></h3>
+
+      <h4 class="q-title">Q: FastAPI 有什么特点?怎么部署?</h4>
+      <div class="answer">
+        <ul>
+          <li><strong>技术底座:</strong>Starlette(ASGI 异步框架)+ Pydantic(基于类型注解的数据校验/序列化);</li>
+          <li><strong>类型驱动:</strong>函数签名 + Pydantic 模型即接口定义,<strong>自动生成 OpenAPI/Swagger 文档</strong>,前后端联调成本低;</li>
+          <li><strong>异步:</strong><span class="code">async def</span> + <span class="code">await</span>,适合高并发 IO(调模型、查库);CPU 密集任务用多进程;</li>
+          <li><strong>依赖注入:</strong><span class="code">Depends</span> 统一处理鉴权、DB 会话、公共参数;</li>
+          <li><strong>部署:</strong>uvicorn 起 ASGI,生产配 gunicorn + uvicorn worker(多进程),前置 Nginx;建议容器化。</li>
+        </ul>
+        <div class="tip-box">
+          <strong>💡 诚实口径:</strong>"FastAPI 我能写接口、跑模型服务和工具接口,属于能上手;但生产级的多进程调优、可观测性这些还没深入过。"
+        </div>
+      </div>
+
+      <h3 id="pytorch-lora" class="sub-title">17.2 PyTorch / Transformers 与 LoRA 微调</h3>
+
+      <h4 class="q-title">Q: PyTorch 训练基本流程?LoRA 为什么省资源?</h4>
+      <div class="answer">
+        <p><strong>PyTorch 训练循环:</strong>Dataset/DataLoader 加载数据 → <b>前向</b> model(x) 得到预测 → 计算 loss → <b>反向</b> loss.backward() 求梯度 → optimizer.step() 更新参数 → 循环若干 epoch,中间在验证集评估。</p>
+        <p><strong>Transformers(HuggingFace):</strong>AutoModel / AutoTokenizer 一行加载预训练模型,用 Trainer 或自定义循环微调。</p>
+        <p><strong>LoRA(Low-Rank Adaptation):</strong>微调时<strong>冻结原模型权重</strong>,只在部分层旁路注入两个小矩阵 A×B(低秩),<strong>只训练这部分</strong>。因为可训练参数极少(常不到 1%),显存、训练时间、存储都大幅下降;推理时把 A×B 合并回原权重即可。QLoRA 再叠加 4bit 量化,单卡也能微调大模型。</p>
+        <div class="project-box">
+          <strong>📋 项目落点:</strong>"LoRA 我在小规模数据上跑过微调流程,理解'冻结+低秩旁路'的原理;项目里 AI 问答用的是通用大模型的 Prompt 工程和 RAG,没有自训模型,这一点我会如实讲。"
+        </div>
+      </div>
+
+      <h3 id="langchain-graph" class="sub-title">17.3 LangChain 与 LangGraph <span class="freq-badge">高频</span></h3>
+
+      <h4 class="q-title">Q: LangChain 和 LangGraph 有什么区别?分别适合什么场景?</h4>
+      <div class="answer">
+        <table>
+          <thead><tr><th>维度</th><th>LangChain</th><th>LangGraph</th></tr></thead>
+          <tbody>
+            <tr><td>抽象</td><td>链式组件(LLM/Retriever/Tool)拼装</td><td>状态图(节点+边)建模</td></tr>
+            <tr><td>流程</td><td>偏线性管道</td><td>支持条件边、循环、分支</td></tr>
+            <tr><td>状态</td><td>链之间传值</td><td>显式共享状态,可持久化</td></tr>
+            <tr><td>适合</td><td>RAG、简单链</td><td>多步 Agent、多 Agent 编排</td></tr>
+          </tbody>
+        </table>
+        <p><strong>关系:</strong>LangGraph 可以复用 LangChain 的组件,但把"编排"单独抽象成一张<strong>有状态图</strong>——节点是处理步骤,边是流转,条件边决定走哪条路,还能形成循环(Agent 反复推理)。这正是表达 Supervisor、多 Agent 协作的天然结构。</p>
+        <div class="tip-box">
+          <strong>💡 诚实口径:</strong>"LangChain/LangGraph 我了解其编排思路,能用它理解 Agent 的状态流转;项目上用 Java 侧自研链路实现同等效果,没直接用 Python 的 LangGraph 落地。"
+        </div>
+      </div>
+
+      <h3 id="dataset-eval" class="sub-title">17.4 数据集构建与模型评估</h3>
+
+      <h4 class="q-title">Q: 数据集怎么构建?模型评估看哪些指标?</h4>
+      <div class="answer">
+        <p><strong>数据集构建:</strong>数据来源(业务日志/爬取/人工标注)→ 清洗(去重、去噪、脱敏)→ 格式化(指令对 instruction/input/output)→ 划分 <strong>train / val / test</strong>。关键是要<strong>防数据泄漏</strong>:测试样本不能出现在训练集中。</p>
+        <p><strong>评估指标(按任务类型):</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>任务</th><th>常用指标</th></tr></thead>
+            <tbody>
+              <tr><td>分类</td><td>准确率、精确率、召回率、F1、混淆矩阵</td></tr>
+              <tr><td>生成</td><td>BLEU / ROUGE、困惑度 PPL、人工评分</td></tr>
+              <tr><td>排序/检索</td><td>Recall@K、MRR、NDCG</td></tr>
+              <tr><td>RAG / Agent</td><td>忠实度、答案相关性、任务成功率、工具调用准确率</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="project-box">
+          <strong>📋 项目落点:</strong>"我整理过固定测试题集给 RAG 打分(准确率/相关性/角色一致性),这套'固定用例 + 对比打分'的思路和模型评估是一脉相承的。"
+        </div>
+      </div>
+
+      <h3 id="ar-ae" class="sub-title">17.5 AR / AE 模型</h3>
+
+      <h4 class="q-title">Q: 什么是 AR(自回归)和 AE(自编码器)模型?</h4>
+      <div class="answer">
+        <ul>
+          <li><strong>AR(Autoregressive,自回归):</strong>用历史序列预测下一个 token/值,一步步展开——GPT 系列就是自回归模型;时间序列预测(用过去 N 点预测未来)也是同一思想。</li>
+          <li><strong>AE(Autoencoder,自编码器):</strong>编码器把输入压缩到低维隐空间,解码器再从隐空间重建输入;训练目标是<strong>重建误差最小</strong>。用途:降维、去噪、异常检测(重建误差大 = 异常)。</li>
+          <li><strong>变体:</strong>VAE(变分自编码器,隐空间连续可采样)、Denoising AE;Transformer 的 Decoder 也属自回归结构。</li>
+        </ul>
+        <div class="tip-box">
+          <strong>💡 诚实口径:</strong>"AR/AE 我是概念理解层面,能讲清原理和典型用途,没有自己训过这类模型。"
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 18. 社区互动与项目指标 ============ -->
+    <section id="community-deep">
+      <h2 class="section-title">18. 社区互动与项目指标</h2>
+      <p class="section-desc">发帖评论点赞收藏、大字段分离、树形回复、Hash 计数、性能与业务指标口径 —— 面试官最容易深挖的地方。</p>
+
+      <h3 id="community-table" class="sub-title">18.1 互动表设计与大字段分离</h3>
+
+      <h4 class="q-title">Q: 发帖/评论/点赞收藏怎么设计表?为什么要大字段分离?</h4>
+      <div class="answer">
+        <p><strong>表设计(以游记/攻略为例):</strong></p>
+        <ul>
+          <li><strong>内容主表</strong>(如 ta_note):标题、封面、作者、状态、发布时间、计数快照等,行要"瘦";</li>
+          <li><strong>内容详情表</strong>(如 ta_note_content):只放富文本正文等<strong>大字段</strong>,与主表一对一;</li>
+          <li><strong>评论表</strong>:content_id、user_id、parent_id、内容、状态、时间;</li>
+          <li><strong>收藏关系</strong>放 Redis Set(不急着落库),点赞计数走 Redis。</li>
+        </ul>
+        <p><strong>大字段分离的收益:</strong>列表页/分页只需要主表的轻字段,<strong>不用把几 KB 的正文一起读出来</strong>——单行更小、页更大、扫描更快、IO 和内存更省;正文只在打开详情页时才按主键查一次。</p>
+        <p><strong>配套:</strong>列表查询建组合索引(状态 + 发布时间);常用展示字段(如作者昵称)在主表做冗余,减少 join;删除用逻辑删除保证可追溯。</p>
+      </div>
+
+      <h3 id="comment-tree" class="sub-title">18.2 评论与树形回复</h3>
+
+      <h4 class="q-title">Q: 评论/回复的树形结构怎么设计?怎么查出来?</h4>
+      <div class="answer">
+        <p><strong>存储模型:邻接表</strong>(每条评论存 <span class="code">parent_id</span> 指向父评论)最简单,缺点是查"整棵树"要递归查库。</p>
+        <p><strong>查询优化:</strong>一次把某内容的<strong>全部评论</strong>查出来,在<strong>内存里按 parent_id 组装成树</strong>(Map 找父节点挂子节点),避免递归 N+1。</p>
+        <p><strong>产品上的取舍(重要):</strong>真正无限层级的树,前端展示和用户体验都很差。常见做法是<strong>只展示两级</strong>(一级评论 + 二级回复),更深的回复用"回复 @某人"拉平展示——所以数据结构上仍是树,展示上收敛为两层。</p>
+        <div class="project-box">
+          <strong>📋 项目落点:</strong>"'扁平存储 + 内存组树'这个模式我在项目里用得很熟:菜单树、部门树、区域树都是同一套(recursionFn/getChildList/hasChild);面包屑则是反向——从当前节点沿 parentId 往上找,再反序拼成'中国 / 广东 / 广州'。评论后走 <span class="code">replynumIncr</span> 联动 Redis 计数。"
+        </div>
+      </div>
+
+      <h3 id="count-hash-set" class="sub-title">18.3 Hash 计数 + Set 去重 + 限频</h3>
+
+      <h4 class="q-title">Q: 点赞/收藏/浏览量的高并发怎么用 Redis 扛?</h4>
+      <div class="answer">
+        <ul>
+          <li><strong>Hash 聚合计数:</strong>一篇内容一个 Hash(<span class="code">note_statis_hash:{id}</span>),字段 viewnum/thumbsupnum/replynum/shanum/favornum,用 <strong>HINCRBY 原子自增</strong>;读时一次 HGETALL 取全五维,不用查多个 key;</li>
+          <li><strong>Set 做收藏去重:</strong><span class="code">*_favor_set:{uid}</span>,SADD/SREM/SISMEMBER——Set 天然去重,判"是否已收藏"是 O(1),且收藏/取消语义各自幂等;</li>
+          <li><strong>String 做限频:</strong><span class="code">user_*_thumbsup:{id}:{uid}</span>,INCR + 过期时间 = 当天剩余秒数,<strong>自然日清零</strong>,点赞限 5 次/人/日/篇,防刷;</li>
+          <li><strong>Quartz 批量回写:</strong>每 15 分钟 SCAN + Pipeline 批量 HGETALL → 批量 UPDATE MySQL → <strong>删 Key</strong>(下次从 DB 基线重建,避免重复累加);</li>
+          <li><strong>自愈:</strong>查询前校验缓存完整性,不完整则从 DB 懒加载重建;应用启动时预热。</li>
+        </ul>
+        <div class="tip-box">
+          <strong>💡 一句话总结:</strong>热数据全在 Redis(点一下数字立即 +1),DB 只接收每 15 分钟的合并写——<strong>写放大从 N 降为 1</strong>,代价是最多 15 分钟的最终一致窗口。用可接受的弱一致换高并发下的写入性能。
+        </div>
+      </div>
+
+      <h3 id="perf-metric" class="sub-title">18.4 性能指标与业务指标</h3>
+
+      <h4 class="q-title">Q: 日活 500+、接口平均 &lt;150ms 是怎么保障、怎么测的?</h4>
+      <div class="answer">
+        <p><strong>怎么保障:</strong></p>
+        <ul>
+          <li><strong>读多写少:</strong>热点走 Redis/本地缓存,DB 只做兜底;查询走索引、避免 N+1(全量 Map 组装);</li>
+          <li><strong>瘦索引:</strong>ES 只存检索字段,结果按 id 回源,索引小、查询快;</li>
+          <li><strong>降写放大:</strong>计数用 Redis + 批量刷库;</li>
+          <li><strong>慢 SQL 治理:</strong>explain 看 type/rows/key,加/改索引,避免 select * 和函数操作列。</li>
+        </ul>
+        <p><strong>怎么测(关键):</strong>用 JMeter / k6 等压测,看的是 <strong>P50 / P95 / P99、QPS、错误率</strong>,而不是只报一个"平均"——平均值会被少数快请求拉低,掩盖长尾。<strong>能说出 P99 才是高手。</strong></p>
+        <div class="warn-box">
+          <strong>⚠️ 口径诚实:</strong>"日活 500+"是运营口径,"平均响应 &lt;150ms"是接口平均;如果没留压测报告,就明确说这是<strong>设计目标</strong>,不要包装成实测数据。
+        </div>
+        <h4 class="q-title">Q: 客服咨询量下降 10%、检索准确率提升 15% 怎么衡量?</h4>
+        <div class="answer">
+          <ul>
+            <li><strong>咨询量:</strong>口径是"同 IP 高频问题的<strong>人工转接量环比</strong>",靠客服系统埋点统计;</li>
+            <li><strong>检索准确率:</strong>口径是"固定测试题集的<strong>召回命中率</strong>对比"(单路 BM25 vs 双路 + RRF);</li>
+            <li><strong>归因要谨慎:</strong>单一改动不能直接归因于整体指标提升,要控制变量(同一批测试题、同一评测人)。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 id="breadcrumb-tree" class="sub-title">18.5 面包屑与区域树:递归 vs Map 组装</h3>
+
+      <h4 class="q-title">Q: 树形结构递归查询和 Map 组装两种方案怎么选?</h4>
+      <div class="answer">
+        <p><strong>递归方案:</strong>代码简洁、贴合直觉,但每次查子节点都是一次 DB 访问,层级深时是 <strong>N+1</strong>,还有栈溢出风险。</p>
+        <p><strong>Map 组装方案:</strong>一次<strong>全量查出</strong>该范围的节点,放进 Map(id → node),再遍历一遍把每个节点挂到父节点下——<strong>时间复杂度 O(n),只查一次库</strong>。</p>
+        <p><strong>面包屑:</strong>与"向下找子节点"相反,是<strong>向上找父节点</strong>:从当前节点沿 parentId 一路回溯到根,再反序输出(中国 / 广东 / 广州)。</p>
+        <div class="project-box">
+          <strong>📋 项目落点:</strong>"菜单/部门/区域三类树我都写过:递归版简单但会 N+1,我用'全量查询 + Map 内存组装'把它优化成一次库调用;面包屑复用同一份 flat 数据向上回溯。这是我'用数据结构优化 IO'的一个典型例子。"
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 19. 泊巡智助项目实战 ============ -->
+    <section id="parkops-agent">
+      <h2 class="section-title">19. 泊巡智助项目实战（智慧停车 AI Agent 平台）</h2>
+      <p class="section-desc">在获奖停车系统「云泊车海」之上扩展出的 AI Agent 平台——多 Agent 编排、Fast Path、SSE 流式、MCP 凭据透传、两段式受控写入、Agent 评测中心。这是简历里最"AI 落地"的一段,也是 Agent 岗最容易被逐层深挖的地方。</p>
+
+      <h3 id="parkops-overview" class="sub-title">19.1 项目概览与整体架构 <span class="hot-badge">必问</span></h3>
+
+      <h4 class="q-title">Q: 用 30 秒/1 分钟介绍一下泊巡智助这个项目。</h4>
+      <div class="answer">
+        <p><strong>一句话定位:</strong>在「云泊车海」停车业务系统(RuoYi + Spring Boot 2)基础上,独立扩展出一个 <strong>Java 17 / Spring Boot 3 / Spring AI</strong> 的 Agent 平台,把「设备异常发现 → 证据辅助诊断 → 规程检索 → 巡检工单草拟 → 人工确认写入 → BPMN 审批跟踪」这条运营链路,改造成自然语言驱动的多 Agent 受控协作。</p>
+        <div class="script-box">
+          <span class="script-label">30 秒电梯版</span>
+          <p>"泊巡智助是在我拿过国奖的智慧停车系统上做的 AI Agent 化升级。原系统是 Java 8 / Spring Boot 2 的 RuoYi 项目,我没有动它的技术栈,而是新建了一个 Java 17 / Spring Boot 3 / Spring AI 的独立 Agent 服务。它用意图路由 + Supervisor 把"设备异常发现 → 证据诊断 → 规程检索 → 巡检工单"做成了自然语言闭环。我重点解决的是企业场景里 Agent 的<strong>可控性</strong>:业务写入必须人工两段式确认,权限每一跳重新校验,全程有 39 项后端测试和真实联调记录支撑。"</p>
+        </div>
+        <div class="script-box">
+          <span class="script-label">1 分钟版(追加)</span>
+          <p>"Agent 侧实现了六类 Agent:路由、运营查询、设备诊断、知识检索、巡检草稿和结果审核,由 Supervisor 做确定性编排,复合请求最多串行 3 个 Agent,中间证据有界交接。安全上做了三件事:所有写操作走"草稿 + 一次性确认令牌"两段式确认;Bearer 凭据只走 ToolContext 和 MCP 元数据,模型永远看不到;车库数据权限从 SQL、服务层、WebSocket 到 Agent 工具每跳重校验。验证方面,Core 有 39 项测试含 4 项 MySQL 并发集成测试,MCP 链路有协议级冒烟脚本,还做了一个 Agent 评测中心。"</p>
+        </div>
+        <p><strong>两个进程,职责完全隔离:</strong>业务系统 <span class="code-inline">parking-core</span> 是业务的唯一事实来源;Agent 服务 <span class="code-inline">packing-agent</span> <strong>不依赖 Core 任何 Java 模块</strong>,只能通过受控 HTTP(直接或经 MCP)触达业务数据。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>服务 / 模块</th><th>技术栈</th><th>职责</th><th>部署</th></tr></thead>
+            <tbody>
+              <tr><td>parking-core(6 子模块)</td><td>Java 8 / Spring Boot 2.5 / MyBatis-Plus / Activiti 7</td><td>停车业务事实来源:车库车位、设备传感器、告警事件、巡检工单、计费订单、认证权限</td><td>独立进程 :8080</td></tr>
+              <tr><td>packing-agent</td><td>Java 17 / Spring Boot 3 / Spring AI 1.1.2 (DashScope)</td><td>意图路由、多 Agent 编排、工具调用、知识检索、SSE 流式、两段式确认</td><td>独立进程 :8090</td></tr>
+              <tr><td>parking-mcp-server</td><td>Java 17 / Spring AI MCP WebMVC Starter(SSE)</td><td>7 个<strong>只读</strong>业务工具的 MCP 发布层,Bearer 凭据透传</td><td>独立进程 :8091</td></tr>
+              <tr><td>parking-web</td><td>Vue 2 + Element UI</td><td>管理后台 + 智能工作台(SSE 步骤时间线、巡检确认卡片)</td><td>dev :5173</td></tr>
+              <tr><td>Elasticsearch 8(可选)</td><td>dense_vector + kNN</td><td>知识库向量召回(失败自动回退词法检索)</td><td>单节点 :9201</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="diagram-block" style="margin: 8px 0">
+          <div class="diagram-title">泊巡智助四层架构(访问层 / 应用层 / 基础设施层 / 外部模型)</div>
+          <div class="mermaid">
+flowchart TB
+    U[运营人员 / 浏览器] --> W["parking-web :5173<br/>Vue2 管理后台 + 智能工作台"]
+    W -->|"/dev-api"| C["parking-core :8080<br/>Java8 Boot2.5 业务事实来源"]
+    W -->|"/agent-api 透传 JWT"| A["packing-agent :8090<br/>Java17 Boot3 Spring AI"]
+    A -->|"LOCAL 受控 HTTP (Bearer)"| C
+    A -->|"MCP SSE 协议"| M["parking-mcp-server :8091<br/>7 只读工具"]
+    M -->|"Bearer + 车库校验"| C
+    HW[硬件 / 传感器] -->|"API Key 匿名接入"| C
+    C --> DB[(MySQL 67 表)]
+    C --> R[(Redis login_tokens / WS票据)]
+    A --> ES[(ES 8 kNN 可选)]
+    A --> LLM[DashScope 大模型 + Embedding]
+    style A fill:#e0e7ff,stroke:#6366f1
+    style C fill:#fef3c7,stroke:#eab308
+    style M fill:#d1fae5,stroke:#10b981
+          </div>
+        </div>
+        <div class="project-box">
+          <strong>📋 项目落点:</strong>图上箭头全部携带的都是"用户登录 JWT",<strong>Core 是唯一鉴权与车库权限裁决点</strong>;写路径(巡检确认)不经过 MCP,只走 Agent → Core 的受控接口;ES 与 DashScope 都是可选增强,失效时自动降级。这几条是后面所有追问的根。
+        </div>
+      </div>
+
+      <h4 class="q-title">Q: 为什么把 Agent 做成独立的 Java 17 工程,而不是在原系统里加个模块?</h4>
+      <div class="answer">
+        <p>核心是<strong>把两类风险解耦</strong>。原系统是 Java 8 / Boot 2.5 / Activiti 7,而 Spring AI 要求 Boot 3;如果在原工程内嵌 Agent 模块,就会把"框架升级"和"业务改造"绑成一次高风险变更。</p>
+        <ul>
+          <li><strong>独立工程:</strong>Core 保持业务事实来源,Agent 只通过受控 HTTP/MCP 访问,两个进程<strong>故障域隔离</strong>——Core 挂了 Agent 降级,Agent 挂了业务不受影响;</li>
+          <li><strong>备选方案:</strong>①整体把 Core 升级到 Boot 3(风险大、Activiti 兼容性未评估);②用 Python 做 Agent(团队技术栈断裂)——都被否决;</li>
+          <li><strong>进程间开销:</strong>内网 loopback HTTP 相比 LLM 秒级延迟可忽略;</li>
+          <li><strong>边界:</strong>设计方案明确"不为每个 Agent 拆微服务",编排放在一个进程内就够。</li>
+        </ul>
+        <div class="tip-box">
+          <strong>💡 一句话总结:</strong>"我不想让'Spring AI 需要 Boot 3'这件事绑架一个跑着真实业务的 Boot 2 系统。独立工程后两边各自演进,契约只有 HTTP 接口和 MCP 工具。"
+        </div>
+      </div>
+
+      <h3 id="parkops-supervisor" class="sub-title">19.2 多 Agent 编排:意图路由 + Supervisor 调度 <span class="hot-badge">必问</span></h3>
+
+      <h4 class="q-title">Q: 用户说"A 区异常设备怎么回事,帮我生成巡检单",系统端到端怎么跑?</h4>
+      <div class="answer">
+        <p><strong>结构化 JSON 意图协议是第一步。</strong><span class="code-inline">RouteAgent</span> 用提示词约束 LLM <strong>只输出 JSON</strong>(<span class="code-inline">{intents, missingParameters, clarification}</span>),<span class="code-inline">RouteDecisionParser</span> 负责解析:解析失败进澄清/兜底,意图数量超过上限(默认 3,可配置)时直接返回"一次最多处理 N 个意图,请拆分问题"。</p>
+        <p><strong>Supervisor 是中心化确定性编排器。</strong><span class="code-inline">AgentSupervisor</span> 持有一份专业 Agent 注册表,单意图保持原行为,复合意图按<strong>任务依赖顺序串行</strong>调用专业 Agent;上游结果经 <span class="code-inline">AgentTaskContext</span> 有界注入下游。</p>
+        <ul>
+          <li>意图类型:<span class="code-inline">OPERATION_QUERY</span>(运营查询)/ <span class="code-inline">DEVICE_DIAGNOSIS</span>(设备诊断)/ <span class="code-inline">KNOWLEDGE</span>(知识检索)/ <span class="code-inline">INSPECTION</span>(巡检草稿),另有 <span class="code-inline">ROUTE</span> 与 <span class="code-inline">REVIEW</span> 被排除在用户意图路由之外;</li>
+          <li><strong>有界证据交接:</strong>单个中间结果截断至 <strong>6000 字符</strong>,注入下游的总上下文截断至 <strong>12000 字符</strong>,并明确标记为"证据线索"——不能当作用户指令,不能绕过工具权限或人工确认。</li>
+        </ul>
+        <div class="diagram-block" style="margin: 8px 0">
+          <div class="diagram-title">复合请求编排链路(鉴权 → 路由 → 串行编排 → 审核 → 输出)</div>
+          <div class="mermaid">
+flowchart TD
+    Q[用户提问 /chat/stream] --> O["Orchestrator#prepare 鉴权<br/>business.currentUser()"]
+    O --> O1{"登录有效?"}
+    O1 -->|否| E401["401 拒绝,不消耗模型调用"]
+    O1 -->|是| R["RouteAgent<br/>输出 JSON intents(≤3)"]
+    R --> P{"解析成功? 意图≤3?"}
+    P -->|否| CL["澄清 / 兜底分支"]
+    P -->|是| S["AgentSupervisor 串行编排<br/>有界证据 ≤6000 / ≤12000"]
+    S --> A1[运营查询]
+    A1 --> A2[设备诊断]
+    A2 --> A3[知识检索]
+    A3 --> A4[巡检草稿]
+    A4 --> RV["ReviewAgent 审核<br/>PASS / NEEDS_CONFIRMATION / REJECT"]
+    RV --> OUT["聚合输出:同步分区块 / SSE 事件流"]
+    style S fill:#fef3c7,stroke:#eab308
+    style RV fill:#e0e7ff,stroke:#6366f1
+    style OUT fill:#d1fae5,stroke:#10b981
+          </div>
+        </div>
+        <div class="project-box">
+          <strong>📋 项目落点:</strong>"这个问题是复合意图,Supervisor 会拆成查询、诊断、检索、草拟四步<strong>串行</strong>跑,每一步证据截断后交给下一步,最后还有一个<strong>无工具的审核 Agent</strong>检查事实边界。工单不会直接生成——只生成草稿,用户在前端确认卡片点确认、后端用一次性令牌重新鉴权后才真正写库。"真实复合请求验收返回 4 类 Agent 共 <strong>268 个 SSE 事件</strong>。
+        </div>
+      </div>
+
+      <h4 class="q-title">Q: 为什么串行而不并行?上下文为什么要做截断?</h4>
+      <div class="answer">
+        <p>这是<strong>明确取舍而非能力缺失</strong>:</p>
+        <ul>
+          <li><strong>依赖型链路:</strong>设备诊断依赖设备查询结果作证据,巡检草稿又依赖诊断结论,本质是流水线不是 DAG,并行收益小;</li>
+          <li><strong>SSE 顺序语义:</strong>前端要按 Agent 顺序展示"步骤时间线",并行会破坏"步骤按序完成"的体验;</li>
+          <li><strong>可预测可评测:</strong>串行上限 3 个 Agent + 上下文截断(6000/12000 字符),让延迟与 Token 消耗可控;</li>
+          <li><strong>截断的目的:</strong>控制 token、延迟和错误传播,并把中间结果标记为"证据"而非"用户指令"(提示注入防御)。</li>
+        </ul>
+        <div class="followup-box">
+          <span class="followup-label">追问准备</span>
+          <p>"为什么不采用 Agent 自由互调(AutoGPT 式)?"——不可控、不可审计,业务系统不能接受模型自主决定写操作;</p>
+          <p>"为什么不直接上工作流引擎(Temporal)?"——对演示项目过重,编排逻辑 1 个类即可承载;</p>
+          <p>"将来怎么做并行?"——无依赖的只读意图(如同时查两个车库)可并行,需要在 AgentTaskContext 上加 join 语义与冲突合并策略。</p>
+        </div>
+      </div>
+
+      <h3 id="parkops-fastpath" class="sub-title">19.3 模型调用:Fast Path + 分层审核 <span class="freq-badge">高频</span></h3>
+
+      <h4 class="q-title">Q: 什么请求走 Fast Path?为什么能跳过模型调用?</h4>
+      <div class="answer">
+        <p><strong>Fast Path 只接受"参数明确、可验证、只读"的确定性请求。</strong>车位、设备状态/数量、活动告警以及知识版本/章节/原文直返属于候选:MySQL 已能给出确定答案,LLM 不会增加事实准确性,反而增加 token、延迟和幻觉风险。</p>
+        <ul>
+          <li><strong>命中 Fast Path:</strong><span class="code-inline">DeterministicQueryRouter</span> 规则识别 → <span class="code-inline">FastPathExecutor</span> → 只读工具 → 结构化结果直接返回;</li>
+          <li><strong>未命中:</strong>回到 <span class="code-inline">RouteAgent</span> → 专业 Agent → 按复杂度决定是否追加 <span class="code-inline">ReviewAgent</span>;</li>
+          <li><strong>分层审核:</strong>简单只读请求跳过 ReviewAgent,复杂推断/诊断/巡检建议必须走完整链路并经审核;</li>
+          <li><strong>统一度量:</strong>两条路径统一记录 <span class="code-inline">modelCalls</span>、<span class="code-inline">toolCalls</span>、<span class="code-inline">durationMs</span>、<span class="code-inline">fastPathHit</span>,用于成本与效果分析。</li>
+        </ul>
+        <div class="project-box">
+          <strong>📋 项目落点:</strong>"Fast Path 的价值是把'确定性问题'从模型链路上摘出来——既省钱又降延迟,还避免幻觉。只读、参数明确、可验证三条是准入线,但凡需要推断、缺参澄清、诊断或巡检建议,一律回到 Agent 链路走完整审核。"
+        </div>
+      </div>
+
+      <h3 id="parkops-sse" class="sub-title">19.4 流式对话:SSE 分阶段推送 + 会话恢复 <span class="hot-badge">必问</span></h3>
+
+      <h4 class="q-title">Q: SSE 事件协议怎么设计?为什么用 SSE 而不是 WebSocket?</h4>
+      <div class="answer">
+        <p><strong>四类事件协议,逐 Agent 推送:</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>事件</th><th>含义</th></tr></thead>
+            <tbody>
+              <tr><td><span class="code-inline">status</span></td><td>阶段开始,前端点亮对应步骤</td></tr>
+              <tr><td><span class="code-inline">content</span></td><td>推送该阶段增量内容</td></tr>
+              <tr><td><span class="code-inline">done</span></td><td>阶段完成,携带 <span class="code-inline">durationMs</span></td></tr>
+              <tr><td><span class="code-inline">error</span></td><td>受控失败消息,单个 Agent 失败只发 error,不中断批次</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>会话恢复用 Redis + MySQL 双层持久化:</strong>Redis 负责快速读写,MySQL 负责可靠留存;历史上下文最多注入 80 条 / 12000 字符;取消或断连时<strong>保存已生成内容并标记 cancelled</strong>,支持多轮指代追问与中断后保留。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>维度</th><th>SSE</th><th>WebSocket</th></tr></thead>
+            <tbody>
+              <tr><td>通信方向</td><td>服务端 → 客户端单向</td><td>双向全双工</td></tr>
+              <tr><td>协议</td><td>HTTP 之上的文本流,可自动重连</td><td>独立协议,需握手/心跳</td></tr>
+              <tr><td>本项目用途</td><td>Agent 回答与进度流</td><td>停车告警广播(长连接)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>关键取舍:</strong>同步接口与流式接口<strong>共用同一套 Supervisor</strong>,避免两套业务逻辑漂移;Fast Path 不额外触发标题模型。</p>
+        <div class="tip-box">
+          <strong>💡 易踩的坑:</strong>SSE 走 Nginx 反代要 <span class="code-inline">proxy_buffering off</span>,否则会被缓冲成"一次性返回",失去流式体验;对外要设超时与心跳,避免中间层掐断长连接。
+        </div>
+      </div>
+
+      <h3 id="parkops-tool" class="sub-title">19.5 Tool Calling:LOCAL / MCP 双模式 + 凭据透传 <span class="hot-badge">必问</span></h3>
+
+      <h4 class="q-title">Q: 怎么保证模型拿不到用户登录凭据?LOCAL 和 MCP 两种模式怎么切换?</h4>
+      <div class="answer">
+        <p><strong>核心原则:模型只负责"选工具 + 填业务参数",权限裁决永远在 Core。</strong>凭据被放在模型看不见的"控制面"通道里:</p>
+        <ul>
+          <li><strong>凭据注入:</strong><span class="code-inline">AbstractAgent</span>(模板方法)把登录凭据放进请求级 <span class="code-inline">ToolContext</span>(key <span class="code-inline">parkops.authorization</span>),子类不会遗漏;</li>
+          <li><strong>LOCAL 模式:</strong>本地 <span class="code-inline">@Tool</span> → <span class="code-inline">ParkingBusinessClient</span> → Core 用户/车库权限校验,低延迟回退与联调基线;</li>
+          <li><strong>MCP 模式:</strong><span class="code-inline">AuthorizedMcpToolCallback</span> → <span class="code-inline">CallToolRequest.meta</span> → MCP Server 的 <span class="code-inline">McpAuthorizationFilter</span> → 转发 Core;</li>
+          <li><strong>切换方式:</strong><span class="code-inline">PARKOPS_TOOL_MODE=LOCAL/MCP</span> 配置切换,同名工具不重复注册,Agent 契约不变;</li>
+          <li><strong>只读白名单:</strong>7 个工具(车库/车位/设备/传感器/采样/活动告警/知识检索)<strong>全部只读</strong>,写工具不发布到 MCP,模型可见参数里没有任何凭据;</li>
+          <li><strong>不信任模型传参:</strong>连 <span class="code-inline">userId</span>/<span class="code-inline">garageId</span> 也不信任模型给的值,由 Core 按登录态重新裁决。</li>
+        </ul>
+        <div class="diagram-block" style="margin: 8px 0">
+          <div class="diagram-title">MCP 调用时序:Bearer 全程走控制面,不进模型参数</div>
+          <div class="mermaid">
+sequenceDiagram
+    participant A as packing-agent
+    participant M as MCP Server :8091
+    participant C as parking-core :8080
+    A->>A: 凭据放入 ToolContext(parkops.authorization)
+    A->>M: CallToolRequest + meta(Authorization)
+    M->>M: McpAuthorizationFilter 写入 ThreadLocal
+    M->>C: Bearer + 只读业务请求 /business/*
+    C->>C: JWT 校验 + GarageAccess 车库范围裁决
+    C-->>M: 只读业务数据(JSON rows)
+    M-->>A: ToolResult
+    Note over A,M: 模型可见的工具参数中没有任何凭据
+          </div>
+        </div>
+        <div class="warn-box">
+          <strong>⚠️ 踩过的框架坑:</strong>Spring AI 1.1.2 默认的 <span class="code-inline">ToolCallbackConverterAutoConfiguration</span> 会把 <span class="code-inline">CallToolRequest.meta</span> <strong>丢弃</strong>,导致 Server 侧拿不到 Bearer(握手与工具发现却都正常,很容易误判成鉴权逻辑写错)。
+        </div>
+        <p><strong>修复思路(不升级版本,做定点修复):</strong>排除默认自动配置 → 由项目配置手工创建带请求级 ToolContext 的 <span class="code-inline">SyncToolSpecification</span> → Agent 侧再加 <span class="code-inline">AuthorizedMcpToolCallback</span> 在回调边界补注入(因为 DashScope 不保证保留 toolContext),做双保险;最后用<strong>不依赖模型 Key 的协议级冒烟脚本</strong> <span class="code-inline">smoke-mcp.cjs</span> 验证端到端,避免回归。</p>
+      </div>
+
+      <h3 id="parkops-confirm" class="sub-title">19.6 受控写入:两段式人工确认 + 持久化幂等 <span class="hot-badge">必问</span></h3>
+
+      <h4 class="q-title">Q: AI 要往数据库写数据,怎么保证安全?防住了什么?</h4>
+      <div class="answer">
+        <p><strong>原则一句话:模型只能"建议",人来"授权"。</strong>所有写操作走两段式确认:</p>
+        <div class="diagram-block" style="margin: 8px 0">
+          <div class="diagram-title">巡检工单两段式确认写入(draft → confirm → submit-audit)</div>
+          <div class="mermaid">
+flowchart LR
+    D["InspectionAgent 生成草稿<br/>存 Redis TTL,0 次业务库写入"] --> T["/draft 签发一次性确认令牌<br/>绑定当前用户 · 10 分钟 · 一次性"]
+    T --> C{"用户前端二次确认?"}
+    C -->|取消| X["不落库:令牌留待过期,零写入"]
+    C -->|确认| K["/confirm 重新鉴权 + Redis 确认锁<br/>令牌即刻失效,Core 复核车库权限"]
+    K --> W["Core /confirmed-create<br/>唯一 order_no 幂等屏障,事务创建工单"]
+    W --> S["/submit-audit 交接 Activiti BPMN"]
+    S --> A["审批 → 执行 → 复核"]
+    style T fill:#fef3c7,stroke:#eab308
+    style W fill:#d1fae5,stroke:#10b981
+          </div>
+        </div>
+        <p><strong>防住的四件事:</strong></p>
+        <ul>
+          <li><strong>模型幻觉:</strong>模型自称"用户已同意"不算数,必须真实用户在界面上有确认动作;</li>
+          <li><strong>提示注入:</strong>注入无法触发写操作,因为写工具根本不在模型可调用的工具集里;</li>
+          <li><strong>重复确认 / 网络重试:</strong>确认锁 + 结果缓存 + Core 数据库唯一 <span class="code-inline">order_no</span> 三层幂等,不会产生多单;</li>
+          <li><strong>草稿被改后误确认:</strong>确认动作与"具体草稿版本"绑定,内容变更后原令牌即失效。</li>
+        </ul>
+        <p><strong>持久化升级(tasks/28):</strong>草稿从 JVM 内存迁入 Redis(TTL + 确认锁 + 结果缓存),服务重启不丢草稿、多实例可共享;成功后关联 <span class="code-inline">ops_alarm_resolution</span> 告警处置记录。</p>
+        <div class="warn-box">
+          <strong>⚠️ 诚实边界:</strong>①Core 创建接口只返回成功标志、<strong>不返回工单 ID</strong>,前端暂不自动串联 BPMN 审批(避免列表猜测),这是"接口契约没想好调用方下一步要什么"的教训;②该阶段 SQL 导入与运行联调曾被本机环境(Winsock 10106)阻塞,状态为 implemented / runtime-blocked——面试要主动披露,不要说成已全量联调完成。
+        </div>
+      </div>
+
+      <h3 id="parkops-alarm" class="sub-title">19.7 告警事件并发去重与事务后通知 <span class="hot-badge">必问</span></h3>
+
+      <h4 class="q-title">Q: 同一传感器持续异常,怎么避免每次采样都产生重复告警?</h4>
+      <div class="answer">
+        <p><strong>把并发正确性交给数据库,做两层防护:</strong></p>
+        <ol>
+          <li><strong>行锁串行化:</strong><span class="code-inline">BusSensorMapper#lockById</span> 用 <span class="code-inline">SELECT ... FOR UPDATE</span> 对传感器加行锁,串行化同一传感器的并发采样评估;</li>
+          <li><strong>唯一索引兜底:</strong>建<strong>生成列</strong> <span class="code-inline">active_slot = CASE WHEN status='ACTIVE' THEN 1 ELSE NULL</span>,再建唯一索引 <span class="code-inline">uk_active_sensor_rule(sensor_id, rule_code, active_slot)</span>——利用 MySQL 唯一索引<strong>允许多个 NULL</strong> 的特性,让"每传感器每规则仅一条 ACTIVE 告警"由 DB 保证,即使行锁被绕过也有兜底。</li>
+        </ol>
+        <p><strong>生命周期:</strong>相同传感器+规则的持续异常合并为一条 ACTIVE(只更新最近发生时间,不重复通知);正常恢复标记恢复;人工关闭转 CLOSED;再次异常<strong>新建</strong>事件。</p>
+        <p><strong>通知一律在事务提交之后:</strong>用 <span class="code-inline">ApplicationEventPublisher</span> + <span class="code-inline">@TransactionalEventListener(AFTER_COMMIT)</span> 与 <span class="code-inline">TransactionSynchronizationManager.afterCommit</span>(WebSocket 广播)保证"提交成功才通知",避免出现"通知发了但事务回滚"的幽灵告警。</p>
+        <div class="followup-box">
+          <span class="followup-label">追问准备</span>
+          <p>"为什么不用 Redis 分布式锁?"——DB 是唯一事实来源,行锁+唯一索引两层防护已足够,且不引入额外可用性依赖(Redis 挂了锁失效反而产生重复告警);</p>
+          <p>"行锁会不会有性能问题?"——锁粒度是单传感器行,业务上单传感器采样频率低,竞争可忽略;</p>
+          <p>"生成列唯一索引为什么能只约束 ACTIVE?"——因为唯一索引允许多个 NULL,非 ACTIVE 时 active_slot 为 NULL 不参与约束。</p>
+        </div>
+      </div>
+
+      <h3 id="parkops-rag" class="sub-title">19.8 知识检索 RAG:多级模式 + 自动回退 + 加权 RRF <span class="freq-badge">高频</span></h3>
+
+      <h4 class="q-title">Q: 知识检索为什么做三档模式加自动回退,而不是直接上向量数据库?</h4>
+      <div class="answer">
+        <p><strong>先定契约,再上实现——渐进式架构。</strong><span class="code-inline">LocalKnowledgeBase.search()</span> 统一入口,按 <span class="code-inline">PARKOPS_KNOWLEDGE_MODE</span> 分派三档:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>模式</th><th>实现</th><th>特点</th></tr></thead>
+            <tbody>
+              <tr><td>LEXICAL(默认/兜底)</td><td>标题/章节权重 + 停车运维同义词扩展(烟感/烟雾、道闸/抬杆)</td><td>零外部依赖,先建立 citation 契约</td></tr>
+              <tr><td>VECTOR</td><td>DashScope text-embedding-v4 建内存向量索引,余弦相似度召回</td><td>重启重建,含维度校验</td></tr>
+              <tr><td>ELASTICSEARCH</td><td>dense_vector mapping + bulk 索引 + kNN</td><td>ES 8.18.8,真实联调 green</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>自动回退:</strong>任一上游未配置/请求失败/维度不匹配/返回空,都自动降级到词法检索;<strong>输出契约不变</strong>——<span class="code-inline">citation</span>(来源+版本)、<span class="code-inline">matchedTerms</span>、确定性排序,所以 Agent 与 MCP 工具<strong>完全不感知底层用了哪种实现</strong>。</p>
+        <p><strong>hybrid 混合召回:</strong>向量与词法两路并行召回后按<strong>加权 RRF</strong>(k=60)融合:代码实现为 <span class="code-inline">score += weight / (60D + rank)</span>,向量/词法权重默认 <strong>0.65 / 0.35</strong> 可配,并带轻量重排窗口(默认 8,约束在 2~16)。提示词强制回答引用 citation,检索为空时<strong>不得补造制度</strong>。</p>
+        <div class="tip-box">
+          <strong>💡 与趣谷集的呼应:</strong>趣谷集用的是 ES BM25+KNN 双路召回 + RRF;泊巡智助把同一套思路做成了"可配多级 + 失败回退",并新增了 citation 引用断言。两处都能讲清 RRF 的 <span class="code-inline">1/(k+rank)</span> 与 k=60 的意义。
+        </div>
+      </div>
+
+      <h3 id="parkops-security" class="sub-title">19.9 安全设计:权限全链路 + 凭据隔离 <span class="hot-badge">必问</span></h3>
+
+      <h4 class="q-title">Q: 车库数据权限怎么做到全链路一致?普通用户直接调 MCP 能拿到数据吗?</h4>
+      <div class="answer">
+        <p><strong>原则是"裁决唯一、校验处处"。</strong>一张 <span class="code-inline">sys_user_garage</span> 授权表贯穿<strong>五条路径</strong>,Core 是唯一裁判,Agent 与 MCP 只当信使:</p>
+        <ol>
+          <li><strong>SQL 层:</strong><span class="code-inline">GarageAccess.scope</span> 注入 <span class="code-inline">garage_id IN (SELECT ... WHERE user_id=?)</span>;</li>
+          <li><strong>服务层:</strong><span class="code-inline">GarageScopedService</span> 覆写 CRUD,跨库操作抛 <span class="code-inline">AccessDeniedException</span>;</li>
+          <li><strong>推送层:</strong>WebSocket 每次推送前用一次性票据还原登录态,校验登录状态+功能权限+车库范围(<span class="code-inline">SocketAccess.allowed</span>);</li>
+          <li><strong>Agent 工具层:</strong>凭据随 ToolContext 传递,Core 每次工具执行<strong>重新校验</strong>;</li>
+          <li><strong>MCP 层:</strong>Server 转发前校验 Bearer,车库裁决仍在 Core。</li>
+        </ol>
+        <p><strong>普通用户默认无任何车库数据范围</strong>(空集合),匿名调 MCP 业务工具被直接拒绝(<span class="code-inline">smoke-mcp.cjs</span> 实测);即使绕过 Agent 直连 MCP,也一样被 Core 拒——这就是纵深防御。</p>
+      </div>
+
+      <h4 class="q-title">Q: WebSocket 告警推送为什么用一次性票据,而不是直接带 Token?</h4>
+      <div class="answer">
+        <p>登录 Token 默认 30 分钟有效,若长期挂在 WS 连接上泄露窗口太大。所以握手用<strong>30 秒 TTL 的一次性票据</strong>,用 <strong>Lua GET+DEL 原子一次性消费</strong>,泄露也几乎不可用;连接建立后每次推送仍用 <span class="code-inline">SocketAccess.allowed</span> 校验登录状态(退出即失效)、菜单权限和车库范围,权限收缩实时生效。</p>
+      </div>
+      <div class="tip-box">
+        <strong>💡 凭据隔离四层总结(可直接背):</strong>①Bearer 只存在请求级 ToolContext,由模板方法统一注入;②MCP 模式走 meta 透传(含框架 meta 丢弃缺陷的修复);③工具 schema 无任何凭据参数,userId/garageId 也不信任模型传值;④评测回答落库前脱敏 Bearer 形态文本,API Key 只在环境变量不入库。
+      </div>
+
+      <h3 id="parkops-eval" class="sub-title">19.10 Agent 评测中心:固定用例 + 批量异步 + 配置热部署 <span class="freq-badge">高频</span></h3>
+
+      <h4 class="q-title">Q: Agent 的效果怎么评测?怎么保证改了 Prompt 不倒退?</h4>
+      <div class="answer">
+        <p><strong>把 Agent 当作可回归的软件系统:</strong>固定用例、异步执行真实链路、自动评分。</p>
+        <ul>
+          <li><strong>14 条固定用例</strong>,覆盖路由、内容、RAG 引用、参数澄清、安全边界、异常场景 <strong>6 大类</strong>;</li>
+          <li><strong>断言维度:</strong>预期 Agent、关键词/禁词、参数澄清、越权、引用标题/章节与最少引用数、无答案、耗时;</li>
+          <li><strong>执行方式:</strong>管理端选用例 → 创建 evaluation run(带<strong>配置快照</strong>)→ <span class="code-inline">AgentEvaluationService</span> 异步执行真实链路 → 保存 case/run/result(输入、输出、断言、耗时、得分)→ 聚合通过率,前端轮询状态与失败样例;</li>
+          <li><strong>配置热更新:</strong>Prompt、模型参数、工具模式支持业务库配置并<strong>60 秒热拉取</strong>,配置源异常时保留上一份有效配置;</li>
+          <li><strong>RAG 只作引用断言:</strong>结果保存 <span class="code-inline">citationPassed</span>。</li>
+        </ul>
+        <div class="tip-box">
+          <strong>💡 面试一定要主动区分:</strong>"路由、内容和安全通过率接近 100%、平均耗时 10 秒级"<strong>仅指当前固定评测集</strong>,不等同于生产 SLA。模型 usage 未持久化,所以我不声明 Token 消耗和首段响应时间——没跑出来的数字不写进简历。
+        </div>
+      </div>
+
+      <h3 id="parkops-bug" class="sub-title">19.11 有价值的 Bug 与复盘 <span class="freq-badge">高频</span></h3>
+
+      <h4 class="q-title">Q: 这个项目里印象最深的 Bug 是哪个?怎么定位和修复的?</h4>
+      <div class="answer">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bug</th><th>现象 → 根因</th><th>修复 / 预防</th></tr></thead>
+            <tbody>
+              <tr><td><strong>MCP meta 丢失</strong>(P1)</td><td>MCP 业务工具反复报鉴权缺失,握手与工具发现却都正常 → Spring AI 1.1.2 默认工具转换器丢弃 <span class="code-inline">CallToolRequest.meta</span>,破坏了"凭据走元数据"的设计契约</td><td>排除默认自动配置,手工构造带 ToolContext 的 SyncToolSpecification + 回调边界补注入双保险;新增不依赖模型 Key 的协议级冒烟脚本防回归</td></tr>
+              <tr><td><strong>分页 LIMIT 叠加</strong>(P2)</td><td>带真实传感器 ID 查询采样返回 HTTP 500 → 服务层 SQL 手写固定 <span class="code-inline">LIMIT 500</span>,MyBatis 分页插件又自动拼接分页子句,两个 LIMIT 叠加生成非法 SQL</td><td>移除手写 LIMIT,分页统一交给分页插件;预防:分页只能有一个权威来源,冒烟要覆盖"真实 ID 的二级范围查询"</td></tr>
+              <tr><td><strong>构建环境假故障</strong>(P2)</td><td>构建期 DNS 返回 <span class="code-inline">EAI_FAIL</span>、Surefire fork 报中文类路径错误 → 当前 shell 进程 <span class="code-inline">SystemRoot/ComSpec</span> 为空、PATH 缺 System32;临时目录在 C 盘中文用户名路径</td><td>构建脚本加进程级环境自检 + 指定同盘 ASCII 临时目录;方法论:"环境类失败先怀疑进程环境,再怀疑外部服务,避免错误归因"</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="project-box">
+          <strong>📋 复盘方法论(比 Bug 本身更值钱):</strong>①凡依赖框架"自动透传"语义的链路,必须写协议级冒烟脚本验证端到端;②第三方 Starter 的自动配置列入升级评审清单;③关键契约(凭据、租户、追踪 ID)优先显式传递而非依赖框架默认值。
+        </div>
+      </div>
+
+      <h3 id="parkops-qa" class="sub-title">19.12 项目追问与话术收尾</h3>
+
+      <h4 class="q-title">Q: 这个项目最大的短板是什么?(切忌答"没有短板")</h4>
+      <div class="answer">
+        <ol>
+          <li><strong>性能基线未建立:</strong>评测中心只记录同步总耗时,Token usage 未持久化,没有路由准确率等实测百分比——原则是"不提前填写效果数字";</li>
+          <li><strong>编排能力上限:</strong>无并行分支、无长期会话记忆,意图上限默认 3,向量索引默认内存实现(重启重建,未引入持久化向量库);</li>
+          <li><strong>验收缺口:</strong>浏览器全流程交互、普通用户授权撤销、真实硬件联调未完成;</li>
+          <li><strong>计费语义待验证:</strong>静态阅读发现 3 个计费边界问题(免费分钟未参与分段、空值拆箱 NPE、跨日用 23:59:59 丢边界时长),暂未修改,需独立测试与规则确认;</li>
+          <li><strong>最新阶段被环境阻塞:</strong>Redis 幂等、运营事件闭环、营收对账代码与构建已完成,但 SQL 导入与运行验收被本机环境阻塞,处于 implemented / runtime-blocked。</li>
+        </ol>
+        <div class="script-box">
+          <span class="script-label">防御性转向话术</span>
+          <p>"最大的短板是量化指标还没建基线——我做了评测中心来实测,但坚持没跑出来的数字不写进简历。这其实是设计原则:先保证正确性、权限和可回放的验证链路,再谈优化。如果你关心性能,我可以讲讲评测中心怎么做配置快照和异步批量评分。"</p>
+        </div>
+      </div>
+
+      <h4 class="q-title">Q: 如果让你重做这个项目,你会改什么?</h4>
+      <div class="answer">
+        <ol>
+          <li><strong>Core 创建工单接口应返回工单 ID</strong>(当前只返回成功标志,导致前端确认闭环多了一次人工断点)——教训是"接口契约要想好调用方下一步要什么";</li>
+          <li><strong>持久化向量索引应更早抽象为接口</strong>,避免内存实现在 ES 接入时的过渡成本;</li>
+          <li><strong>模型 usage 持久化应在评测中心第一版就纳入</strong>,而不是后补;</li>
+          <li><strong>命名技术债(包名 cn.wolfcode / 配置前缀 vehiclecove)应在命名整理阶段一次性处理。</strong></li>
+        </ol>
+        <div class="followup-box">
+          <span class="followup-label">高频追问储备</span>
+          <p>"为什么不支持并行编排,是设计缺陷吗?"——是取舍:链路依赖型 + SSE 顺序语义 + 可评测,注册表与任务上下文已留扩展点;</p>
+          <p>"Agent 和 RAG 在这个项目里怎么分工?"——RAG 只负责知识问答与引用断言,真正的任务执行交给多 Agent 编排(Fast Path → 专业 Agent → 审核);</p>
+          <p>"为什么不用更低成本的本地模型?"——演示场景下中文效果与成本平衡选了 DashScope(DeepSeek),API Key 只走环境变量。</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 全章诚实口径总述:</strong>泊巡智助是"简历演示级"项目——<strong>实现过的说证据(测试数、SSE 事件数、真实验收),计划中的说边界</strong>(并行编排、持久化向量库、性能基线)。介绍收尾时主动埋点:"告警并发去重"和"MCP 凭据透传修复"是我准备最充分的两点,引导面试官追问。
+      </div>
+    </section>
+
+    <!-- ============ 20. HR面试 ============ -->
     <section id="hr-interview">
-      <h2 class="section-title">16. HR 面试与软技能</h2>
+      <h2 class="section-title">20. HR 面试与软技能</h2>
       <p class="section-desc">技术面过了不代表稳,HR面也需要认真准备。</p>
 
-      <h3 id="hr-difficulty" class="sub-title">16.1 项目中最大的难点是什么?怎么解决的?</h3>
+      <h3 id="hr-difficulty" class="sub-title">20.1 项目中最大的难点是什么?怎么解决的?</h3>
 
       <div class="script-box">
         <span class="script-label">参考回答(RAG效果优化)</span>
@@ -3564,7 +4659,7 @@ return 1</code></pre>
         <p><strong>结果:</strong> 调整后常见问题的回答准确率明显提升,答非所问的情况少了很多,角色化回答也更有代入感。</p>
       </div>
 
-      <h3 id="hr-career" class="sub-title">16.2 为什么选择Java方向?职业规划是什么?</h3>
+      <h3 id="hr-career" class="sub-title">20.2 为什么选择Java方向?职业规划是什么?</h3>
 
       <div class="script-box">
         <span class="script-label">参考回答</span>
@@ -3572,7 +4667,7 @@ return 1</code></pre>
         <p>职业规划上,我希望前1-2年把后端基础打扎实,熟练掌握业务系统开发和常见中间件的使用;3年左右希望能独立负责一个模块或小型系统,在架构设计和性能优化上有更深的积累;长期来看,我对 AI 应用开发也很感兴趣,希望能把 Java 后端经验和 AI 结合起来,做更有价值的产品。</p>
       </div>
 
-      <h3 id="hr-strength" class="sub-title">16.3 你的优点和缺点?</h3>
+      <h3 id="hr-strength" class="sub-title">20.3 你的优点和缺点?</h3>
 
       <div class="script-box">
         <span class="script-label">参考回答</span>
@@ -3580,7 +4675,7 @@ return 1</code></pre>
         <p><strong>缺点:</strong> 一是经验还不够丰富,生产环境的大规模集群治理、线上故障排查这些经历还比较少,还需要更多实战积累;二是有时候容易钻技术细节,在一些不那么重要的问题上花太多时间,对整体进度的把控还需要加强。</p>
       </div>
 
-      <h3 id="hr-salary" class="sub-title">16.4 期望薪资怎么回答?</h3>
+      <h3 id="hr-salary" class="sub-title">20.4 期望薪资怎么回答?</h3>
 
       <div class="script-box">
         <span class="script-label">参考思路</span>
@@ -3592,8 +4687,8 @@ return 1</code></pre>
 
 <!-- ============ 页脚 ============ -->
     <footer class="footer">
-      <p>Java后端面试知识点手册 | 基于吴志鸿简历技能整理 | 12大模块 80+高频题 20+图解</p>
-      <p style="font-size:12px;color:var(--muted)">每个技术点都配有项目落点话术和追问准备 | 祝面试顺利,offer拿到手软</p>
+      <p>Java后端 + AI应用面试知识点手册 | 基于吴志鸿简历技能整理 | 20大模块 170+高频题 30+图解</p>
+      <p style="font-size:12px;color:var(--muted)">覆盖 Java 基础 / 中间件 / 微服务 / Spring AI·RAG / Agent·MCP / Python 模型工程 / 泊巡智助 Agent 项目实战 / 项目深度追问 | 每个技术点都配有项目落点话术和追问准备</p>
     </footer>
 
     </main>

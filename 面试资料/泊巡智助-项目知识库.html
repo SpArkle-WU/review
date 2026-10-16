@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="9vSRlA8FcdIcYAFCghqkDw">
+<head data-page-node-id="7KFMfi1r6aQonNZb67hFYV">
+<meta charset="UTF-8" data-page-node-id="1ROwz3AB6HxplEPKOWfhEG">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="TljbDaGcTNlG68ebNnUC0l">
+<title>泊巡智助 ParkOps Agent · 项目知识库 v1.1</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#1f2933; --ink2:#52606d; --line:#e4e7eb;
+    --accent:#2563eb; --accent-soft:#eff6ff; --green:#059669; --green-soft:#ecfdf5;
+    --amber:#d97706; --amber-soft:#fffbeb; --red:#dc2626; --red-soft:#fef2f2;
+    --purple:#7c3aed; --purple-soft:#f5f3ff; --mono:"Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:36px 48px 28px}
+  header h1{margin:0 0 6px;font-size:28px}
+  header p{margin:0;opacity:.85;font-size:14px}
+  nav.toc{background:#0f2557;color:#dbeafe;padding:10px 48px;font-size:13px;line-height:2;position:sticky;top:0;z-index:9}
+  nav.toc a{color:#bfdbfe;text-decoration:none;margin-right:14px;white-space:nowrap}
+  nav.toc a:hover{color:#fff;text-decoration:underline}
+  main{max-width:1080px;margin:0 auto;padding:24px 24px 80px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin:22px 0;box-shadow:0 1px 3px rgba(15,37,87,.06)}
+  h2{font-size:21px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--accent);color:#1e3a8a}
+  h3{font-size:17px;margin:22px 0 8px;color:#1e40af}
+  h4{font-size:15px;margin:16px 0 6px;color:var(--ink)}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--accent-soft);color:#1e40af;font-weight:600}
+  tr:nth-child(even) td{background:#fafbfc}
+  code{font-family:var(--mono);font-size:12.5px;background:#f1f5f9;padding:1px 5px;border-radius:4px;color:#0f172a}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.6}
+  pre code{background:none;color:inherit;padding:0}
+  .badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .b-ok{background:var(--green-soft);color:var(--green);border:1px solid #a7f3d0}
+  .b-warn{background:var(--amber-soft);color:var(--amber);border:1px solid #fde68a}
+  .b-plan{background:#f1f5f9;color:var(--ink2);border:1px solid var(--line)}
+  .b-diff{background:var(--purple-soft);color:var(--purple);border:1px solid #ddd6fe}
+  .b-normal{background:var(--accent-soft);color:var(--accent);border:1px solid #bfdbfe}
+  .tag{display:inline-block;font-size:12px;background:#eef2ff;color:#3730a3;border-radius:4px;padding:1px 7px;margin:1px 2px}
+  .evi{font-size:12px;color:var(--ink2);background:#f8fafc;border-left:3px solid var(--accent);padding:6px 10px;margin:8px 0;border-radius:0 6px 6px 0}
+  .hl-card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0;background:#fff}
+  .hl-card h4{margin-top:0;font-size:16px}
+  .note{background:var(--amber-soft);border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:13.5px;margin:10px 0}
+  .qa{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 18px;margin:14px 0;background:#fff}
+  .qa .q{font-weight:700;color:#1e3a8a;margin-bottom:6px}
+  .qa p{margin:6px 0;font-size:14px}
+  .figure{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfdff;overflow-x:auto}
+  .figure svg{display:block;margin:0 auto;max-width:100%}
+  .read-tip{font-size:13px;color:var(--ink2);background:#f8fafc;border-radius:8px;padding:8px 14px;margin-top:8px}
+  .read-tip b{color:#1e40af}
+  .star{color:#f59e0b;letter-spacing:2px}
+  ul,ol{padding-left:22px}
+  li{margin:3px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin:18px 0}
+  .hero-panel{border:1px solid #bfdbfe;border-radius:12px;padding:20px;background:linear-gradient(135deg,#eff6ff,#fff)}
+  .hero-panel h3{margin-top:0}
+  .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+  .metric{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fff;text-align:center}
+  .metric strong{display:block;font-size:21px;color:#1e40af}
+  .metric span{font-size:12px;color:var(--ink2)}
+  .path{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+  .path-step{position:relative;padding:12px 9px;border-radius:8px;background:#f8fafc;border:1px solid var(--line);font-size:12px;text-align:center}
+  .path-step b{display:block;color:#1e40af;margin-bottom:3px}
+  .path-step:not(:last-child)::after{content:'→';position:absolute;right:-10px;top:26px;color:var(--accent);font-weight:bold;z-index:1}
+  .study-card{border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:#fff;height:100%}
+  .study-card h4{margin-top:0;color:#1e3a8a}
+  .study-card p{font-size:13.5px;margin:7px 0}
+  .answer{background:#f0fdf4;border-left:4px solid var(--green);padding:9px 12px;border-radius:0 7px 7px 0;font-size:13.5px}
+  .warning{background:#fff7ed;border-left:4px solid var(--amber);padding:9px 12px;border-radius:0 7px 7px 0;font-size:13.5px}
+  .section-kicker{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  @media(max-width:760px){.grid2,.hero-grid,.metric-grid,.path{grid-template-columns:1fr} header,nav.toc{padding-left:20px;padding-right:20px}.path-step:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-16px}}
+</style>
+</head>
+<body data-page-node-id="c3R22wmqrsmwA1ERVYmUjB">
+<header data-page-node-id="ODXN5UlPU45O200tdBJeHP">
+  <h1 data-page-node-id="MjEBknri3qHU3NhXD2ymMz">泊巡智助（ParkOps Agent）项目知识库</h1>
+  <p data-page-node-id="lupPogIITN8wGvTFGp5uAn">智慧停车运营与巡检 Agent 平台 · 面向面试与学习的可核验文档 · 版本 v1.1（源码对账修订）· 最后更新 2026-09-24 · 深度级别：标准级</p>
+</header>
+<nav class="toc" data-page-node-id="BCZFxBoRApvZCWh6CrAFOb">
+  <a href="#s0" data-page-node-id="ySYiV6rC7SWZpRY5POmXDv">0 项目概览</a><a href="#s1" data-page-node-id="sVgr66HFYbJFWNFW8IvQxZ">1 总体架构</a><a href="#s2" data-page-node-id="35NQHN9JD7b4c1YL3bl4gU">2 模块功能</a><a href="#s3" data-page-node-id="lGJzyayWp21Z8GIkFVcylk">3 亮点速览</a><a href="#s4" data-page-node-id="jaNN0YJlXiCVA7WDLm2ns2">4 亮点与原理</a><a href="#s5" data-page-node-id="Xq7gboa1r8UABot4KK5K2h">5 核心链路</a><a href="#s6" data-page-node-id="qYYHggurjA3gR3CukZ0dfB">6 Bug 与修复</a><a href="#s7" data-page-node-id="Mk8akXcYGqD4bF0lronymA">7 设计模式与安全</a><a href="#s8" data-page-node-id="5Dg2zT426VOWjj8xWnaXVr">8 量化指标</a><a href="#s9" data-page-node-id="Stewb0Hk3Jg74jCuSqQg1h">9 已知边界</a><a href="#s10" data-page-node-id="FYMcNL4nlZokQiIUagr15d">10 术语表</a><a href="#s11" data-page-node-id="pJY6DBqw9ZvNNC8QqcgDZv">11 文档元信息</a><a href="#s12" data-page-node-id="UDZHASnzm4eA5d9QmwRjrF">12 面试题与话术</a>
+</nav>
+<main data-page-node-id="lmaUC2jmFBPe0hZwl6yTpC">
+
+<!-- ============ 学习驾驶舱 ============ -->
+<section id="study-home" class="study-home">
+<div class="section-kicker">PARKOPS AGENT · INTERVIEW PLAYBOOK</div>
+<h2>项目学习面试宝典</h2>
+<div class="hero-grid">
+  <div class="hero-panel"><h3>先记住这条主线</h3>
+    <p><b>业务问题：</b>停车场异常发现后，管理员需要快速拿到事实、判断原因、查规程，并形成可确认的巡检动作。</p>
+    <p><b>技术回答：</b>用独立 Agent 服务承接自然语言；用业务 Core 提供事实和权限；用 Supervisor 控制 Agent 协作；用人工确认守住写入边界。</p>
+    <div class="answer"><b>30 秒项目介绍：</b>我在原有智慧停车业务系统上新增 Java 17 / Spring AI Agent 服务，将运营查询、设备诊断、知识问答和巡检协同串成受控工作流，同时用 Fast Path、SSE、MCP 和评测中心解决成本、交互、安全与回归问题。</div>
+  </div>
+  <div class="study-card"><h4>复习顺序</h4><ol><li>先讲业务闭环</li><li>再画系统架构</li><li>重点讲五条简历亮点</li><li>最后讲 Bug、边界和取舍</li></ol><div class="warning"><b>回答原则：</b>实现过的说证据；计划中的说边界；不要把测试集结果说成生产 SLA。</div></div>
+</div>
+<div class="metric-grid"><div class="metric"><strong>2</strong><span>核心服务：Core + Agent</span></div><div class="metric"><strong>6</strong><span>Agent 类型</span></div><div class="metric"><strong>7</strong><span>MCP 只读工具</span></div><div class="metric"><strong>14</strong><span>固定评测用例</span></div></div>
+<h3>一张图记住请求链路</h3>
+<div class="path"><div class="path-step"><b>1. 入口</b>Vue 工作台<br>JWT / 会话</div><div class="path-step"><b>2. 分流</b>Fast Path<br>或 RouteAgent</div><div class="path-step"><b>3. 编排</b>Supervisor<br>串行调度</div><div class="path-step"><b>4. 取证</b>LOCAL / MCP<br>Core 权限裁决</div><div class="path-step"><b>5. 输出</b>Review / SSE<br>会话落库</div></div>
+<h3>五条简历亮点速记</h3>
+<div class="grid2"><div class="study-card"><h4>01 · 多 Agent 编排</h4><p>结构化意图 + Supervisor 注册表 + 有界证据上下文。</p><a href="#s4a-1">看面试拆解 →</a></div><div class="study-card"><h4>02 · Fast Path</h4><p>确定性查询跳过模型，复杂请求按风险分层审核。</p><a href="#s4a-2">看面试拆解 →</a></div><div class="study-card"><h4>03 · 流式会话</h4><p>SSE 阶段事件、Redis + MySQL、取消后保留部分结果。</p><a href="#s4a-3">看面试拆解 →</a></div><div class="study-card"><h4>04 · Tool Calling</h4><p>LOCAL/MCP 配置切换，Bearer 不进入模型参数。</p><a href="#s4a-4">看面试拆解 →</a></div><div class="study-card"><h4>05 · 评测中心</h4><p>固定用例、异步真实链路、自动评分、配置热更新。</p><a href="#s4a-5">看面试拆解 →</a></div><div class="study-card"><h4>加分项 · 受控写入</h4><p>AI 草稿 + 一次性确认令牌 + 幂等写入，模型不直接改库。</p><a href="#s4a-6">看延伸回答 →</a></div></div>
+</section>
+
+<!-- ============ 0 项目概览 ============ -->
+<section id="s0" data-page-node-id="TQgtE78ZgJRsawoAYpbUFS">
+<h2 data-page-node-id="FieFsl69eNBXDiUfc3aRkZ">0. 项目概览</h2>
+<p data-page-node-id="GOeeHTgJHsvIQhOZEKF4D8"><b data-page-node-id="SkaiWLdVgLPi5gFBSRGENL">一句话定位：</b>在「云泊车海」停车业务系统（RuoYi + Spring Boot 2）基础上，独立扩展出一个 Java 17 / Spring Boot 3 / Spring AI 的 Agent 平台，面向停车场运营人员提供「设备异常发现 → 证据辅助诊断 → 规程检索 → 巡检工单草拟 → 人工确认写入 → BPMN 审批跟踪」的完整业务闭环。</p>
+<p data-page-node-id="T1AkpofoApky2q0vRz3DWm"><b data-page-node-id="MoJZ6ykPAmB1EE7zwVWNz9">核心业务目标：</b>把停车运营中「发现异常到完成巡检」这条链路从人工翻系统、翻手册，改造为自然语言驱动的多 Agent 受控协作，且所有写操作必须经人工二次确认，不信任模型传入的 userId/garageId（依据：<code data-page-node-id="bB5jYsnZx0NvNyT8D3midJ">项目文档/01-ParkOps-Agent-总体设计方案.md</code> 第 3/7 节）。</p>
+
+<h3 data-page-node-id="TCXJN4biVzhrbe8ng6HWlz">里程碑时间线</h3>
+<table data-page-node-id="OVXO4lBUzQccpSFqw3EMb2">
+<tr data-page-node-id="hGzvYD3IYagjIeTCEAcUe0"><th data-page-node-id="eRjJpJR9MJbZVJMXj4JRPY">时间</th><th data-page-node-id="YeVj8g13DFREEwNUKYY9R5">里程碑</th><th data-page-node-id="Ws1WggY0QqgUOfmyFc8KK5">证据位置</th></tr>
+<tr data-page-node-id="heuvZDlnNVpfx3F5k7Ddzv"><td data-page-node-id="fXWpb9lRAQ8sWzAK9hOlON">2025</td><td data-page-node-id="ucfzEKn1P7VSOIqD0PbS3z">上游「云泊车海」获第十八届全国计算机设计大赛物联网-城市管理赛道国家级三等奖（Spring Boot + RuoYi + Vue2 + 微信小程序）</td><td data-page-node-id="a7UtX1wBpDB3siiPTN9Gdo">用户档案 / README.legacy.md</td></tr>
+<tr data-page-node-id="wIITg9qpfjHVdHZNi6x1Ps"><td data-page-node-id="lu6T8FNxab5sjSIS4sZivF">2026-09-17</td><td data-page-node-id="OvvtH42OnZz6jfBj0Vqe51">阶段一/二：代码生成器退出、删除 79 个无关业务文件、工程命名整理（parking-core 六模块）；同日修复构建环境，<code data-page-node-id="Gjpk20DJqLWuOSC3zKgM7g">clean verify</code> 通过</td><td data-page-node-id="I9rxbyLx2iJFnBGezjnHJv">docs/implementation-status.md「第二阶段」「工程命名整理」</td></tr>
+<tr data-page-node-id="vtrfESKHV3XbtxB53H9M29"><td data-page-node-id="kgwI7DG3h0UJjNW4Bqm53L">2026-09-17 23:05</td><td data-page-node-id="yy5qQTYS0TXmqXUUV2r8wG">第三阶段：资产关联、告警事件、车库权限落地；7 个 Maven 工程 31 项测试全部通过（含 4 项真实 MySQL 隔离库集成测试）</td><td data-page-node-id="5zOxc3exLFEXPQH2NKbh9s">docs/implementation-status.md「第三阶段」</td></tr>
+<tr data-page-node-id="J1re8PB5avmo0tnqHtuiXY"><td data-page-node-id="s1NDmzRwfOtN19YAXBGdYR">2026-09-17</td><td data-page-node-id="tPyvQOi8xCwdKbwZCDXyRC">新库初始化 SQL 整合完成：67 张表、补齐 41 个后端功能权限</td><td data-page-node-id="jYwIhhdp2nsnToy1bDHIgA">parking-core/sql/parking-core-init.sql；实施记录「新库初始化 SQL」</td></tr>
+<tr data-page-node-id="boboGK0qkxapHGckaxdq0n"><td data-page-node-id="d2pLTcRgaIzmFnvIZUTOwU">2026-09-19</td><td data-page-node-id="oJGizWCZjcYwei6GAwbVQT">Core 运行启动与基础 HTTP 检查通过</td><td data-page-node-id="ETgBI6Dh8SYrvYw8lcNJF8">AGENTS.md「Progress」</td></tr>
+<tr data-page-node-id="4Epnboujb5Wqy3VxgKNXcg"><td data-page-node-id="IUoz4foT0HVAcPdu8Ll64A">2026-09-20 ~ 09-21</td><td data-page-node-id="4NVSlold5gG5BuAXrc8a8w">P1-1~P1-6：只读运营查询 / 设备诊断 / 知识检索 / 巡检草稿与确认 / 审批交接 / 前端确认闭环；P2-1~P2-5：Supervisor 编排、共享任务上下文、MCP Server、MCP Client、结果审核 Agent</td><td data-page-node-id="CahG8rzKQepUGYPQXr1CHs">实施记录第四~十四阶段</td></tr>
+<tr data-page-node-id="Fic1h5xGv4TV4xCnCHFY9q"><td data-page-node-id="3NrGhRIxPzN1DMwECmb0Ed">2026-09-22</td><td data-page-node-id="TwFQW0DTTSQJzVg9u7HorL">P2-6 MCP 业务权限联调通过（匿名拒绝 + Bearer 调用）；RAG 证据增强、SSE 可观测性、向量 RAG（内存索引）接入</td><td data-page-node-id="l1XvV6nlMPAQmB3UFXTy4O">实施记录第十五~二十三阶段</td></tr>
+<tr data-page-node-id="ktfFMPHocc4EYbZY23lnRS"><td data-page-node-id="tGys1kAfxZJFGdN1OM8NkQ">2026-09-23</td><td data-page-node-id="0jUQiTqpxvSEgTnRc9lsrx">Elasticsearch 8.18.8 单路向量 RAG 联调完成；Prompt 与 Agent 配置管理（60 秒热拉取）；Agent 评测中心上线</td><td data-page-node-id="k8FW6GQ52DHU4QURkOVqLk">实施记录第二十五~二十七阶段</td></tr>
+<tr data-page-node-id="HcwHc0NMCeiPPDBy2tPgf8"><td data-page-node-id="8oygTI2FW1vVPAFMnnErVM">2026-09-23</td><td data-page-node-id="u4CVV53Z2Z1W427u7DjV7C">P2 智慧停车业务增强（tasks/27）：Core 确定性日报统计、Agent 告警处置（/alarm-resolution）与运营日报（/report/daily）、前端智慧运营中心；P0 持久化与幂等（tasks/28）：Agent 草稿迁移 Redis、Core 幂等工单接口、告警处置记录表</td><td data-page-node-id="vYxhGSYapN5mq4ECpYxZfb">tasks/27、tasks/28</td></tr>
+<tr data-page-node-id="lqWFGDg9yVNVjriXm6HqSC"><td data-page-node-id="UyHr2gBYuoDHwiEWYAW5i0">2026-09-23</td><td data-page-node-id="jzJ60v5yQIEyEZTE4aCXk5">P1 日报历史与导出 + RAG 加权 RRF 混合召回 + 评测引用断言（tasks/29）；停车驾驶舱与结构化动作（tasks/30）</td><td data-page-node-id="CdNjhCrJHL4kvBQK8YddeH">tasks/29、tasks/30</td></tr>
+<tr data-page-node-id="AkIHCGYUjcvijATq58zok6"><td data-page-node-id="MNdARkdSnEnGJQ2jlx4HYj">2026-09-24</td><td data-page-node-id="JY7aG6OfvtZpBHafQ8rpFT">运营事件闭环 ops_incident + 不可变时间线 + 确定性派单与补偿扫描（tasks/31，Core 35 项测试）；营收总览、收费异常幂等对账、7 日线性趋势预测（tasks/32，Core 39 项测试）</td><td data-page-node-id="KgNpKreHxaFno4wzgPijBy">tasks/31、tasks/32</td></tr>
+</table>
+
+<h3 data-page-node-id="inWVCFzAQA7nk0g8qISFGJ">服务/模块清单与部署方式</h3>
+<table data-page-node-id="C6BLMAW4neWsx4WDUUyljU">
+<tr data-page-node-id="FN922F7nOGWkfE9ZnPbCyR"><th data-page-node-id="ZT0JchHXG4HcG4VR5YmVxu">服务 / 模块</th><th data-page-node-id="uwsfxdZ6l6wFVEGFfZJkWW">技术栈</th><th data-page-node-id="NdDYGDFDNejHBq0BMbUhpy">职责</th><th data-page-node-id="ruk3S06VHQHIc0Tc0oAm1r">部署方式 / 端口</th></tr>
+<tr data-page-node-id="RLUHNxLHRMSFwQ64EGoLto"><td data-page-node-id="GCMAvLVRGvwGGZHp38CEs2">parking-core（Maven 反应堆，6 子模块）</td><td data-page-node-id="t0rFQGhH8VaZrUssHmkRx1">Java 8 编译目标 / Spring Boot 2.5.15 / MyBatis-Plus 3.4.3.4 / Activiti 7 / Druid</td><td data-page-node-id="kOVMhtAHezaPv8HdOp5O1z">停车业务事实来源：车库区域车位、设备传感器、告警事件、巡检工单、计费订单、认证权限</td><td data-page-node-id="3c5O6uUudAxalHg7gzLc6W">独立进程 <code data-page-node-id="vnjuTKW1lIS0DT8Hbn7BMw">parking-admin.jar</code>，端口 8080；依赖 MySQL 8 + Redis</td></tr>
+<tr data-page-node-id="bWXZq9z9XBYEo7ix5lYeUq"><td data-page-node-id="pjHmOIEalBqOE9le6nS0aT">packing-agent</td><td data-page-node-id="SInhpyeQcAKa61hiMSE1LO">Java 17 / Spring Boot 3 / Spring AI 1.1.2（DashScope）</td><td data-page-node-id="FERi2y1Dzj1bwb1cXIEPqm">Agent 平台：意图路由、多 Agent 编排、工具调用、知识检索、SSE 流式、两段式确认</td><td data-page-node-id="ad8D551RliFNT00VhgyD9p">独立进程，端口 8090；<b data-page-node-id="prGLar3pcZ7RHisz5fpoxY">不依赖</b> parking-core 任何 Java 模块</td></tr>
+<tr data-page-node-id="1dbNzog28vvB4a60t63gHv"><td data-page-node-id="km09Hn8iYrem9J6GxBvs0V">parking-mcp-server</td><td data-page-node-id="6dqhoUehaJVaTfDOJ3tNrH">Java 17 / Spring AI 1.1.2 MCP WebMVC Starter（SSE 协议）</td><td data-page-node-id="1tbIoDSQJviOPnuSJnn4He">7 个只读业务工具的 MCP 发布层，Bearer 凭据透传</td><td data-page-node-id="fEc96fVLTnV7P6XtBlROLl">独立进程，端口 8091</td></tr>
+<tr data-page-node-id="XPfx1SyZLIWJ5FGrLGPCIa"><td data-page-node-id="0cQM99PJv58gb1BgMuLU22">parking-web</td><td data-page-node-id="mcs4ZHLHmndJpqE9WLE0xY">Vue 2 + Element UI（Vue CLI 4）</td><td data-page-node-id="3Yi0R437w1BSgractrbr3K">管理后台 + 智能工作台（SSE 步骤时间线、复合任务进度、巡检确认卡片）</td><td data-page-node-id="kymKABiFB4FiLRBhiyKMM0">dev 端口 5173，代理 <code data-page-node-id="e0BEYa9WiXqngYcJ2lnHO5">/dev-api→8080</code>、<code data-page-node-id="MR0eaM7GwpBLcuyJezsLs1">/agent-api→8090</code>；生产构建 dist</td></tr>
+<tr data-page-node-id="Bkna2KdhkTZCuVzuyiJDDe"><td data-page-node-id="J3OI1oDKmTil5zbsrVUPhh">Elasticsearch 8.18.8（可选）</td><td data-page-node-id="xPQXoHm9UUIPE1GxFByypD">原生单节点，dense_vector + kNN</td><td data-page-node-id="Bt4WRObm5G4unfijJzPT4f">知识库向量召回（<code data-page-node-id="Xe22LhxmlTBIXit5lIBHh0">PARKOPS_KNOWLEDGE_MODE=ELASTICSEARCH</code>）</td><td data-page-node-id="Jt9uk6CaARl2dLSsg59qzb">本机 loopback 9201（9200 被 cpolar 占用）</td></tr>
+<tr data-page-node-id="rOPxiF24RDjXI6pEqjIENa"><td data-page-node-id="GfrsUIpSMooT8aOBMF0x4a">legacy/parking-miniapp</td><td data-page-node-id="j40e1Fu1rccNLmyNTmKZdG">微信小程序</td><td data-page-node-id="jKLyTF8O99l5ZhypLCHhDI">原 C 端小程序存档</td><td data-page-node-id="raecN1OC7M7hStyDTlhhu4">已退出当前交付，不构建</td></tr>
+</table>
+
+<h3 data-page-node-id="kOwpZBxtLsGaF7pJZtVmbE">技术选型动机表</h3>
+<table data-page-node-id="tuSxiSI8nu60qSzjDD3xj4">
+<tr data-page-node-id="SVJECfVAKHAUIlyVUUVkmQ"><th data-page-node-id="t8gPqDYk7JHC2Cobsv2eKd">选型</th><th data-page-node-id="93nSuDQM27bMGqwhzDaAZ2">备选方案</th><th data-page-node-id="3jvZWc53SdPaDoHQejxhpz">选择理由（证据）</th></tr>
+<tr data-page-node-id="1ubbWL8WWhQwZuZ3stwGzY"><td data-page-node-id="GsIdtAztxn11AP4LqIvdtJ">Agent 独立 Java 17 / Spring Boot 3 工程</td><td data-page-node-id="f1GCphfrhaGm9Ap57P9wbO">① 在原 Boot 2 工程内嵌 Agent 模块；② 把 Core 整体升级到 Boot 3</td><td data-page-node-id="66jAuQemoXMH8F3CYOhmTg">原工程为 Java 8 / Boot 2.5 / Activiti 7，框架升级与业务改造解耦，避免一次变更绑定两类风险（设计方案第 4 节）；AGENTS.md 明确「never depend on parking-core Java modules」</td></tr>
+<tr data-page-node-id="Ju11Ch7AgbpMk6reorSQ5y"><td data-page-node-id="IbLstq16CVMQCSo9pSw6hq">Spring AI 1.1.2 MCP（SSE）发布只读工具</td><td data-page-node-id="8sZu9LIVw3MsUGgEv9BfuV">① Agent 进程内本地工具直连 Core HTTP；② 自研 RPC</td><td data-page-node-id="gey1CBqaDiNPpMzd7yv77Q">本地工具已作为 <code data-page-node-id="Q8yhhvnNusCU7idcfxkEOW">LOCAL</code> 模式保留为配置级回退；MCP 让工具边界标准化、可独立部署与被其他 MCP Client 复用（阶段 12/13）；协议握手 <code data-page-node-id="LE0eMmeRn1VapXlKe3PagY">2024-11-05</code>、7 工具发现经真实验证</td></tr>
+<tr data-page-node-id="PtORdYLHDDIHeDSEcwJLTg"><td data-page-node-id="qvkz0JzAQsvbmhBBSUaK6Y">知识检索多级模式 LEXICAL / VECTOR / ELASTICSEARCH + 自动回退</td><td data-page-node-id="Hx2U28bTh5jSpjTGifCAte">① 一步到位上向量数据库；② 只做关键词检索</td><td data-page-node-id="DBippIEJt7G2CAtLmvItwy">先用零依赖词法检索建立 <code data-page-node-id="FyVRc1U0SDn68zGlO2bT4r">citation</code> 证据契约，再按需升级向量；ES/Embedding 失败自动回退词法，不阻塞 Agent 启动（阶段 22/23/25）</td></tr>
+<tr data-page-node-id="CGARrbzbtFVgRFDXFYiEBe"><td data-page-node-id="UwFj0dboYt1Bf0wU8tCmql">Activiti 7 承载巡检审批流</td><td data-page-node-id="oMjBKzAQmOkGHwiBUIcm2A">① 自研状态机；② 钉钉/企微审批</td><td data-page-node-id="1NdZpb8lbJaatxtQ5XYacP">上游已内置 Activiti，复用现有部署/待办/审批记录能力，只补齐巡检 BPMN（设计方案第 2 节）</td></tr>
+<tr data-page-node-id="jMP4CYIRYGVOFTecCT8mpc"><td data-page-node-id="y2TWzgaXpLPIcIj5bCXiJW">JWT（HS512）+ Redis 会话，WebSocket 一次性票据</td><td data-page-node-id="uPZyKVkV4sR2AA5u5ZOYEK">① Session 粘滞；② WS 直接带登录 Token</td><td data-page-node-id="HAxPQ6tjmIz7b2VbRwTzBN">无状态 API 便于多实例；WS 票据 30 秒 TTL、Lua GET+DEL 原子一次性消费，避免登录令牌长期暴露在 WS 连接上（<code data-page-node-id="PziePo7fRSNh6NIHjIgCbF">SocketAccess</code>）</td></tr>
+<tr data-page-node-id="5LldLDfdKmm2YGnsQQd9WN"><td data-page-node-id="5g3ODIPuphfCczYuD3Xs9A">DashScope（默认 deepseek-v4-pro-0813，Embedding text-embedding-v4）</td><td data-page-node-id="aBpH5THEa8fVMgQmOI1Bok">① OpenAI 兼容网关；② 本地开源模型</td><td data-page-node-id="OLYmocwiCIEIVTzbuq4GwW">简历演示场景下中文效果与成本平衡；API Key 只走环境变量 <code data-page-node-id="yFim22HiTL7Vuhro7b36oy">AI_DASHSCOPE_API_KEY</code>，不进数据库（阶段 26）</td></tr>
+</table>
+</section>
+
+<!-- ============ 1 系统总体架构 ============ -->
+<section id="s1" data-page-node-id="Ak3fLlNGxICItuzeyCDZTA">
+<h2 data-page-node-id="K5NP9ICrgJDKLdWsMIj02c">1. 系统总体架构</h2>
+<p data-page-node-id="rPG10HlLX35Z0hF8XY7C00">本仓库为多服务代码库（parking-core 6 模块 + 2 个独立 Java 服务 + 1 个前端 + 1 个存档小程序），按「大规模代码库处理规则」：<b data-page-node-id="SK0DSkB7VHNtLBZVg3PUzb">已深入分析模块</b>＝parking-business、parking-framework、packing-agent、parking-mcp-server、parking-web 智能工作台、database/migrations；<b data-page-node-id="VPA8oKFo4CaMSSvSUZvlAo">仅列表模块</b>＝parking-system（标准 RuoYi 用户/角色/菜单）、parking-common、parking-quartz、parking-admin（启动壳）、legacy/parking-miniapp（已退出交付）。</p>
+
+<div class="figure" data-page-node-id="VUWyGOj1phawEezwAVmOnC">
+<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif" data-page-node-id="swARyUujt1TUmYRHC67F7u">
+  <defs data-page-node-id="tfnMhRdChuS20HvP7tkHmi">
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" data-page-node-id="Jl3LW6jowvsVcyVZJPWLdT"><path d="M0,0 L9,4.5 L0,9 z" fill="#475569" data-page-node-id="sJbn6bBWtEBaljhuDiYGKj"/></marker>
+    <marker id="arB" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" data-page-node-id="Uo0yFUbH8vOvnoN2aiPyOM"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb" data-page-node-id="DSIfepIRyF7jXqjvh0qWpB"/></marker>
+    <marker id="arG" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" data-page-node-id="13fhTDZAP97Tz8m8KaHGOC"><path d="M0,0 L9,4.5 L0,9 z" fill="#059669" data-page-node-id="o90yXoIeloHRTLrToPRfBW"/></marker>
+  </defs>
+  <!-- 用户层 -->
+  <rect x="30" y="24" width="240" height="56" rx="10" fill="#eff6ff" stroke="#2563eb" data-page-node-id="tX3P9wilqosFXy9dnEwaVd"/>
+  <text x="150" y="47" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af" data-page-node-id="YpybFxDcwAo4CQ5NqHDnoD">运营人员（浏览器）</text>
+  <text x="150" y="67" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="Zmo1PHcctWwcMxGAdUueKB">登录态 JWT 在请求头中透传</text>
+  <rect x="700" y="24" width="250" height="56" rx="10" fill="#fffbeb" stroke="#d97706" data-page-node-id="gKNdtl4M82cM8rI5YNbB95"/>
+  <text x="825" y="47" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e" data-page-node-id="JxAa2w5WJDBxM8SXUENMld">硬件设备 / 传感器</text>
+  <text x="825" y="67" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="zDnEZmF2x4LAaLwMn1Zdep">匿名接入 /api/hardware（API Key）</text>
+
+  <!-- 前端 -->
+  <rect x="30" y="130" width="240" height="70" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.5" data-page-node-id="Ehw6zvDdyVF4RjIeO5bB0S"/>
+  <text x="150" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a" data-page-node-id="AHcCRqbRNJ7tfHOnniKBsh">parking-web（Vue 2）</text>
+  <text x="150" y="174" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="SQ0AzZNOShLSRlPpVSqLwl">管理后台 + 智能工作台 :5173</text>
+  <text x="150" y="190" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="guvfJRX70VlUakl0OqWx3z">代理 /dev-api→8080  /agent-api→8090</text>
+
+  <!-- Core -->
+  <rect x="330" y="110" width="300" height="130" rx="12" fill="#fff" stroke="#1e3a8a" stroke-width="2" data-page-node-id="KlNK3yeT1VMPq3hFD3bCWI"/>
+  <text x="480" y="134" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a" data-page-node-id="mBQMgcQn75XRmG8HVw5Dh9">parking-core 业务服务 :8080</text>
+  <text x="480" y="152" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="90GRSz6lHZaonXNd2YeXVn">Java 8 / Spring Boot 2.5 / 业务唯一事实来源</text>
+  <rect x="344" y="162" width="130" height="30" rx="6" fill="#eff6ff" stroke="#93c5fd" data-page-node-id="FqweztAZmyZ3EoA1uyZHsg"/><text x="409" y="181" text-anchor="middle" font-size="10.5" fill="#1e40af" data-page-node-id="jDyEhj2iP7wHp48TJW2DEg">认证/车库权限</text>
+  <rect x="486" y="162" width="130" height="30" rx="6" fill="#eff6ff" stroke="#93c5fd" data-page-node-id="nm7Wk8wA03tDuDzxB5z3l1"/><text x="551" y="181" text-anchor="middle" font-size="10.5" fill="#1e40af" data-page-node-id="M2M4eiKFrL1Gtd979nHkqg">告警事件/巡检/计费</text>
+  <rect x="344" y="198" width="130" height="30" rx="6" fill="#eff6ff" stroke="#93c5fd" data-page-node-id="S6sImS9artygreTVuiFP0u"/><text x="409" y="217" text-anchor="middle" font-size="10.5" fill="#1e40af" data-page-node-id="p4Zw9eH72iyrxvZExysKjL">Activiti BPMN</text>
+  <rect x="486" y="198" width="130" height="30" rx="6" fill="#eff6ff" stroke="#93c5fd" data-page-node-id="GmjGkjewfItiRoj3TZxHOJ"/><text x="551" y="217" text-anchor="middle" font-size="10.5" fill="#1e40af" data-page-node-id="GdBw5JqbFQy3EHIgfBRMku">WebSocket /ws/parking</text>
+
+  <!-- Agent -->
+  <rect x="330" y="310" width="300" height="130" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2" data-page-node-id="7H4rmamXSnADu2KOMB8MpC"/>
+  <text x="480" y="334" text-anchor="middle" font-size="15" font-weight="bold" fill="#6d28d9" data-page-node-id="kOgYQCGV6YyGIq1nVcpFAi">packing-agent Agent 服务 :8090</text>
+  <text x="480" y="352" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="Gkz7FWl2xAsIBXKdrq3ipT">Java 17 / Spring Boot 3 / Spring AI 1.1.2</text>
+  <rect x="344" y="362" width="130" height="30" rx="6" fill="#f5f3ff" stroke="#c4b5fd" data-page-node-id="zYViBeogEdkr4DLWg3EnBj"/><text x="409" y="381" text-anchor="middle" font-size="10.5" fill="#6d28d9" data-page-node-id="nM5izUAvu8gHM5Tnv8NCp7">RouteAgent 意图路由</text>
+  <rect x="486" y="362" width="130" height="30" rx="6" fill="#f5f3ff" stroke="#c4b5fd" data-page-node-id="RKDEyH5fpViRX81tIzdLoH"/><text x="551" y="381" text-anchor="middle" font-size="10.5" fill="#6d28d9" data-page-node-id="UlMXkaLnKwurEBdvRnG2Yb">AgentSupervisor 编排</text>
+  <rect x="344" y="398" width="130" height="30" rx="6" fill="#f5f3ff" stroke="#c4b5fd" data-page-node-id="UHL9j1T7Y9Leg32zNcncGp"/><text x="409" y="417" text-anchor="middle" font-size="10.5" fill="#6d28d9" data-page-node-id="fjA4T5e8xkrSxtDVudqWDz">知识检索 RAG 多级回退</text>
+  <rect x="486" y="398" width="130" height="30" rx="6" fill="#f5f3ff" stroke="#c4b5fd" data-page-node-id="VUbPb81NqyCNxG9MnMfX5n"/><text x="551" y="417" text-anchor="middle" font-size="10.5" fill="#6d28d9" data-page-node-id="Eogb5QOZ2kmo6NtVXnbvW8">SSE / 两段式确认</text>
+
+  <!-- MCP -->
+  <rect x="700" y="310" width="250" height="90" rx="12" fill="#fff" stroke="#059669" stroke-width="2" data-page-node-id="AJUKQHnr90IlztFq0lXRtJ"/>
+  <text x="825" y="336" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857" data-page-node-id="Ux4mK3Njk5sAc8nlLW7W51">parking-mcp-server :8091</text>
+  <text x="825" y="354" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="4gBB80hDzr6QE7oHtYg2f1">MCP SSE 协议 2024-11-05 · 仅 tool 能力</text>
+  <text x="825" y="372" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="RhieNXbgh3pGKERBA3lygS">7 个只读工具 · Bearer 元数据透传</text>
+  <text x="825" y="388" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="xfAcBZLxlqTOp1k95YRbTM">写操作不发布到 MCP</text>
+
+  <!-- 基础设施 -->
+  <rect x="60" y="300" width="180" height="52" rx="10" fill="#f8fafc" stroke="#64748b" data-page-node-id="qAcl38HjfFAVEvyuLjoFH0"/>
+  <text x="150" y="322" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155" data-page-node-id="I5LVokGGMSKlfieRaAOi8M">MySQL（parking-core 库）</text>
+  <text x="150" y="341" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="pNRuxpCnIdDsVLdvx89ENL">67 表 · V001 唯一索引 · 生成列</text>
+  <rect x="60" y="368" width="180" height="52" rx="10" fill="#f8fafc" stroke="#64748b" data-page-node-id="lUkZQDmG3e7pxJX8sAuyeJ"/>
+  <text x="150" y="390" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155" data-page-node-id="zStTkwMwAHVHJFmMAX69O2">Redis</text>
+  <text x="150" y="409" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="Ay5etkS32nEx7XCjPFyBDI">login_tokens / WS 票据 / 配置缓存</text>
+  <rect x="700" y="460" width="250" height="52" rx="10" fill="#f8fafc" stroke="#64748b" data-page-node-id="nkBJ8TF6en78lEsQNITPrj"/>
+  <text x="825" y="482" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155" data-page-node-id="YRMIW7beMQH8oBMAa6EYqq">Elasticsearch 8.18.8 :9201（可选）</text>
+  <text x="825" y="501" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="9UpjBrlfCrGSnIKYMmQRWV">dense_vector + kNN，失败回退词法检索</text>
+  <rect x="330" y="470" width="300" height="52" rx="10" fill="#f8fafc" stroke="#64748b" data-page-node-id="iE24aBqZzfhhWv50Di0CNe"/>
+  <text x="480" y="492" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155" data-page-node-id="uEtMXXgFGkICoEJT2FwcE8">DashScope（外部模型 API）</text>
+  <text x="480" y="511" text-anchor="middle" font-size="11" fill="#52606d" data-page-node-id="8xeJTc86WmhF0VFbepZC6s">chat + text-embedding-v4，Key 仅在环境变量</text>
+
+  <!-- 连线 -->
+  <line x1="150" y1="80" x2="150" y2="130" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)" data-page-node-id="rawSmnnw8hkqUTNwO0SzFm"/>
+  <line x1="270" y1="160" x2="330" y2="160" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)" data-page-node-id="dQGG1aaVEn8PDqEkWCIW5i"/>
+  <text x="300" y="152" text-anchor="middle" font-size="10" fill="#475569" data-page-node-id="ChZZ2ML20rlo1IOVWCS6Ev">HTTP+JWT</text>
+  <line x1="270" y1="190" x2="330" y2="380" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#ar)" data-page-node-id="n368SLte66Y3pJFYtVGiGN"/>
+  <text x="262" y="290" text-anchor="middle" font-size="10" fill="#7c3aed" data-page-node-id="CYqEk5ocGKRdin14saMSVs">/agent-api 透传令牌</text>
+  <line x1="760" y1="80" x2="620" y2="110" stroke="#d97706" stroke-width="1.5" marker-end="url(#ar)" data-page-node-id="iJDiDNTjrZuAjdIUxjEgAt"/>
+  <text x="720" y="100" text-anchor="middle" font-size="10" fill="#92400e" data-page-node-id="7TYoFjoFffkPHQ9Hcq8D7w">采样/心跳</text>
+  <line x1="240" y1="330" x2="330" y2="220" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)" data-page-node-id="527wq5CxtKEysq3sdapIDl"/>
+  <line x1="240" y1="394" x2="330" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)" data-page-node-id="3fTuXxcaxUEEHRCBTX1I4g"/>
+  <line x1="480" y1="240" x2="480" y2="310" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arB)" data-page-node-id="u3NM2W1DZm2GkRZ52DdDvM"/>
+  <text x="560" y="278" font-size="10" fill="#2563eb" data-page-node-id="SbjTSlZL9uXmj7lF45Ud9m">受控业务 HTTP（Bearer+车库校验）</text>
+  <line x1="630" y1="355" x2="700" y2="355" stroke="#059669" stroke-width="1.5" marker-end="url(#arG)" data-page-node-id="UStMfjiN48nK66KkNx5wRF"/>
+  <text x="665" y="345" text-anchor="middle" font-size="10" fill="#047857" data-page-node-id="hJ96D0TeD9AHNWKFIkMEtU">MCP SSE</text>
+  <line x1="825" y1="310" x2="660" y2="210" stroke="#059669" stroke-width="1.5" marker-end="url(#arG)" data-page-node-id="kwZFuKAbbKFBr0DyXSCfYH"/>
+  <text x="780" y="255" text-anchor="middle" font-size="10" fill="#047857" data-page-node-id="Cv9BnjGe4z0aAwxGwxHhJT">转发 Core /business/*</text>
+  <line x1="480" y1="440" x2="480" y2="470" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)" data-page-node-id="seRbbRyNXI2oCCKsBKbfNM"/>
+  <line x1="630" y1="430" x2="760" y2="460" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)" data-page-node-id="oQrxG1j5DEZ4IABwChKUuE"/>
+  <text x="700" y="440" font-size="10" fill="#475569" data-page-node-id="KJE9tCv571RXNjHsJDlP2O">kNN（ELASTICSEARCH 模式）</text>
+</svg>
+<div class="read-tip" data-page-node-id="SiOXbL9OmF4bQ1hJeBpjJC"><b data-page-node-id="uliDbESVIIh0D97kQHhyzv">读图说明：</b>自上而下分四层——访问层（浏览器/硬件）、应用层（前端 + 三个后端进程）、基础设施层（MySQL/Redis/ES）、外部模型（DashScope）。核心要点：① Agent 与 Core 是两个独立进程，Agent 只能通过受控 HTTP（直接或经 MCP）触达业务数据；② 所有箭头上的凭据都是「用户登录 JWT」，Core 是唯一鉴权与车库权限裁决点；③ 写路径（巡检确认）不经过 MCP，只走 Agent → Core 的受控接口；④ ES 与 DashScope 均为可选增强，失效时自动降级。</div>
+</div>
+
+<p data-page-node-id="z69qz0LBjQD4I76Z9vCbZz"><b data-page-node-id="IJFwj3VXUDxlWyJKkQita5">认证权限凭据链路：</b>用户登录（<code data-page-node-id="LLCEF9qPRSLoyTjh4G0UXE">SysLoginController#login</code> → <code data-page-node-id="hI2LuCnlTCQNuvHi2g0bgj">TokenService#createToken</code>，JJWT HS512）→ JWT 写入 Redis <code data-page-node-id="yYqlNEonBAbTCAZAVwibpt">login_tokens:{uuid}</code>（默认 30 分钟）→ 前端请求 Core 或经 <code data-page-node-id="Wv3n2ngE9EORr03HZcowmO">/agent-api</code> 透传至 Agent → Agent 把凭据放入请求级 <code data-page-node-id="L6RYuSeug8bDx1opRrtQ7a">ToolContext</code>（key <code data-page-node-id="63Fl9nVE7n02zNrRvgLB2F">parkops.authorization</code>）→ 本地工具直取 / MCP 模式经 <code data-page-node-id="2iTkWPAPxdTHwEmkBXFfuy">CallToolRequest.meta</code> 透传至 MCP Server → MCP Server <code data-page-node-id="mytexjwlhcCYGY4EQCC4p3">McpAuthorizationFilter</code> 校验后转发 Core → Core 的 <code data-page-node-id="90seFQqJvsfFVWNmhVLAMz">JwtAuthenticationTokenFilter</code> + <code data-page-node-id="x3QHhDZutuQ2VKOUNqVgY4">GarageAccess</code> 完成身份与车库数据范围校验。<b data-page-node-id="HM8e11uaBWXw1mTeDrkv56">凭据从不作为模型可见的工具参数</b>（阶段 13/19）。</p>
+</section>
+
+<!-- ============ 2 模块功能图解 ============ -->
+<section id="s2" data-page-node-id="BGu4ApDaghVluKgnIFPsqT">
+<h2 data-page-node-id="Q2xeSvR8eokDdfi7emu6LX">2. 模块功能图解</h2>
+<table data-page-node-id="6DsdPK2euBZLDyjXqRSnGL">
+<tr data-page-node-id="E0CV5egcZ7LEICKtLXSgmw"><th data-page-node-id="19uyTuB7AHMVm77pz0e5as">模块</th><th data-page-node-id="IlIx3vC797dbUUS1vxA0Ak">职责</th><th data-page-node-id="IGH1qCawIysvrBF2SsDhPh">关键类（按调用链排序）</th><th data-page-node-id="In1NpC4MrQlgCUt4eWybVb">边界</th></tr>
+<tr data-page-node-id="XiGkpBuGul4bGjnWi0DjXl"><td data-page-node-id="qRQGJEYDmA9ano6ALFTOz9"><b data-page-node-id="Yb1qVQ9iBgWqQPuopbm0tQ">parking-business</b>（深入）</td><td data-page-node-id="HpPScx9AvIQVUAQ2ZtBHX4">全部停车业务：车库/区域/车位、设备/传感器/采样、告警事件、巡检工单、停车订单计费、流程管理、硬件接入、WebSocket；后期扩展：告警处置记录、运营事件闭环（ops_incident）、运营日报统计、营收对账、Agent 配置与评测中心</td><td data-page-node-id="C3IkEv8EnHF7zt0k6d53VZ">入口：<code data-page-node-id="FiysDv1a4imycriBXE1rj8">HardwareApiController</code>、<code data-page-node-id="xp5jltCKBA5eNtCcrVjzbF">BusSensorDataController</code>、<code data-page-node-id="10P0yim1WHU4AUiteULU80">AlarmEventController</code>、<code data-page-node-id="XPgpFTgvYLpGp0CZyA5FXL">BusInspectionOrderController</code>、<code data-page-node-id="MQG1LeSfj7pr3Q4fWRb4Lp">OperationsIncidentController</code>、<code data-page-node-id="zkZhTilN6EkBS4XVmDN4Bc">OperationsDailyReportController</code>、<code data-page-node-id="zDFnY92yLx0j22CAM4FLKD">RevenueOperationsController</code>、<code data-page-node-id="KtODHDoJ2CjCg5Lyzb5bbn">AgentEvaluationController</code>；服务：<code data-page-node-id="W9BQ5iGExWscWdrO7Mohw3">BusSensorDataServiceImpl</code>（告警评估）、<code data-page-node-id="WkrwWnTJyJ4he92yas793V">AlarmEventService</code>（合并/恢复/关闭）、<code data-page-node-id="U01xI6Cf4xza4mMSU8Yg50">OperationsIncidentService</code>（事件状态机/派单/幂等）、<code data-page-node-id="1XRORKtHnB7heY6r2qHlAZ">IncidentAutomationCoordinator</code>（提交后自动建单+分钟级补偿扫描）、<code data-page-node-id="IXRjCPRylwKoKDYUCcW0Q2">GarageScopedService</code>（车库边界）、<code data-page-node-id="Ax0ACmKlM4ZgXdLH04M8bQ">ParkingWebSocketServer</code>；数据：<code data-page-node-id="0qjNHz9iTLPmlISHnqi7tv">BusSensorMapper#lockById</code>（FOR UPDATE）</td><td data-page-node-id="lsRoJ4JhDZJHZ07QTRpaLU">不感知 Agent 存在；只暴露 HTTP，库表归 Core 独占</td></tr>
+<tr data-page-node-id="Bbv3IN5JidAFzIafni7OPT"><td data-page-node-id="ubXG7ObBcGH7deOLemfM5q"><b data-page-node-id="jW98Wo3IZmRjex4OhJtsUz">parking-framework</b>（深入）</td><td data-page-node-id="hoCylQ5EZyJF8TDJYiEABe">安全认证与框架配置</td><td data-page-node-id="KKITF9fRlWfpPZGnfIFOd7"><code data-page-node-id="ErUSlYLKcVS1xiQubiZVuQ">SecurityConfig</code>（STATELESS + 白名单）、<code data-page-node-id="PX18w3FgNfO5n5O51YwU8h">JwtAuthenticationTokenFilter</code>、<code data-page-node-id="zWxXuSaLtscuTaND2QavUi">TokenService</code>、<code data-page-node-id="Ac4HpVuZkIelwnCPrfHhKu">SysLoginService</code>、<code data-page-node-id="j1d6aO7SPDwlJIO5SgyERt">DataScopeAspect</code></td><td data-page-node-id="00tY7z91uSvfxPo5HtKfqs">放行 <code data-page-node-id="ZG79YXY8fObsjlZJ018m5b">/login /api/hardware/** /ws/**</code> 等；业务车库权限在 business 层</td></tr>
+<tr data-page-node-id="kd124wEJdrwixHViQetnbz"><td data-page-node-id="rnMdgLijkipNn6qzTkPYv6"><b data-page-node-id="2AlHlUETdehbBbo1H0PbtV">packing-agent</b>（深入）</td><td data-page-node-id="zuoa7VFVuFz4qRq7QRthCJ">意图路由、多 Agent 编排、工具调用（LOCAL/MCP 双模式）、知识检索、SSE、巡检两段式确认（Redis 草稿）、运营日报生成、会话摘要、运行指标</td><td data-page-node-id="9jsphAKXwDHpBtmn5sCreI">入口：<code data-page-node-id="SUnFBHpnckAckkfTZmKd8Z">AgentController</code>（/api/agent/chat、/chat/stream）、<code data-page-node-id="r8EnxZK3zHcJf5PCbY3xYN">InspectionController</code>（draft/confirm/submit-audit）、<code data-page-node-id="IqdGZeY7pxzW1YLm5gbQ2S">P2BusinessController</code>（/alarm-resolution、/report/daily）、<code data-page-node-id="vAG6bEpzLP4p1rCdWBNA4f">SessionSummaryController</code>、<code data-page-node-id="eiw07hAGduH3LiPG9fHblg">AgentMetricsController</code>；核心：<code data-page-node-id="9vBZLltc2MJlAxiXzaeksx">ParkingWorkflowOrchestrator</code>（先鉴权后路由）、<code data-page-node-id="2Bim56naLKadM4bVbEgvy0">RouteAgent</code>+<code data-page-node-id="u2j7CmaXVwJh5gOlBpA23V">RouteDecisionParser</code>（意图上限校验）、<code data-page-node-id="aJTaHjSZRegyda21Zv1o6H">AgentSupervisor</code>（注册表编排）、<code data-page-node-id="r11mBGFLGj0Md4nQOiPv5G">AgentTaskContext</code>（证据交接）、<code data-page-node-id="RpMPfqzSv3rYMm5IFyLgqQ">ReviewAgent</code>、<code data-page-node-id="Cz9LyywJuxp9YVUVHVXD6o">DailyReportAgent</code>（独立日报 Agent）、<code data-page-node-id="l4IUbn15hWVirvjaC7F4Xj">DailyReportWorkflowService</code>；工具：<code data-page-node-id="HVQXgqfnMvIaHnG5qn3fWG">ParkingQueryTools</code>、<code data-page-node-id="8093BtjKxHuy68topqZ9tj">ParkingDiagnosisTools</code>、<code data-page-node-id="RvplrWWdBbu3agaJdw5DeK">AuthorizedMcpToolCallback</code>；检索：<code data-page-node-id="PXIppyoxoyG8Eyf3jdH46E">LocalKnowledgeBase</code>（RRF 融合）、<code data-page-node-id="CoyOmesoLAni69R9BvDodL">ElasticsearchKnowledgeVectorStore</code></td><td data-page-node-id="Vwd6SsS00COCVIio5XgqRr">不直连 MySQL；不持有业务写权限（写必须经确认接口）；无长期会话记忆</td></tr>
+<tr data-page-node-id="0bPFAasBo3JGXRcdihULRj"><td data-page-node-id="IcnHcE9fNUGaiwSR9JhXfK"><b data-page-node-id="NgFAfS3iNtg9fpHV3D4zFB">parking-mcp-server</b>（深入）</td><td data-page-node-id="w6GaEhipCKs4mMOR3FJENh">以 MCP SSE 协议发布 7 个只读工具，凭据透传</td><td data-page-node-id="JiiBfe4iI9geuho4g6pRH0"><code data-page-node-id="VeyqvRPhOjNAknBhOXeCvl">ParkingReadOnlyMcpTools</code>（listGarages/listParkingSpots/listDevices/listSensors/listSensorData/listActiveAlarms）、<code data-page-node-id="GHP4zaUyf20mcFteuZjkdq">KnowledgeReadOnlyMcpTools#searchKnowledge</code>、<code data-page-node-id="cgy7iqaIC9zZQZ2xuWDxxA">McpAuthorizationFilter</code>、<code data-page-node-id="QeKWvK5xHtGtp0JCHRkz1D">McpRequestContext</code>（ThreadLocal）、<code data-page-node-id="1r6Ky6smItDOmSj8KxXRZ4">ParkingCoreClient</code>（RestClient）</td><td data-page-node-id="iLZOcS5qw9vCmn5BExJgFS">只读；能力仅开 tool（关闭资源/提示词/补全）；无写工具</td></tr>
+<tr data-page-node-id="Ireejn9K5wsf2sAiXi2lje"><td data-page-node-id="imoJ18BM8FY0tD0Y0olG1Z"><b data-page-node-id="BXZxyaxtD0c6NAyEHubGJj">parking-web</b>（深入）</td><td data-page-node-id="As12mBZDUi5P1LpUSK0CXR">管理后台 + 智能工作台</td><td data-page-node-id="eeOM3bJ6460ktTzhjzIR6Z">智能工作台页面（SSE 步骤时间线、复合任务进度条、巡检草稿确认卡片）、<code data-page-node-id="IHU1CmPXUdAHPOdGtJuFll">/agent-api</code> 代理配置</td><td data-page-node-id="PbR6MMTfUBWOjaiKlKmTPp">确认令牌不写入浏览器持久存储；对话不落本地</td></tr>
+<tr data-page-node-id="bDjsWTM88RYNhAWPWUK2XZ"><td data-page-node-id="EnnxRH5H75qk3kUmJc2DAd"><b data-page-node-id="tRjx4qN5hiOTf0TVEyGgBk">database/migrations</b>（深入）</td><td data-page-node-id="uUE6AGGBhAvCeHtTXbubar">15 份显式升级 SQL（人工审查执行，无自动迁移器）</td><td data-page-node-id="fULkQgGTASPOx2yuum2aGy"><code data-page-node-id="iykDSTh3EcxV8D34mm7Yk1">V000__retire_generator_menu.sql</code>、<code data-page-node-id="Y7PZL3BQwo7SJ5KuCS9Z4y">V000_1__retire_legacy_business.sql</code>、<code data-page-node-id="Ji5oNestkvnNZ1Xvc9CSwG">V001__parking_operations.sql</code>（告警事件+车库授权+唯一索引）、<code data-page-node-id="QIq2aKaMgxiCQvBcfHG5je">智能体Prompt与配置管理.sql</code>、<code data-page-node-id="WVnlvCEh5tLFy8iTypZAfB">智能体评测中心.sql</code> 等</td><td data-page-node-id="lVSDtygqbFVQsDtIIxnZ87">新库直接用 67 表完整初始化脚本，不重复执行 V000/V001</td></tr>
+<tr data-page-node-id="AdSFSJDGfrxCOSdEnBXE7h"><td data-page-node-id="jqhTBwAmfz3lug2iyGs6gR">parking-system / parking-common / parking-quartz / parking-admin（列表）</td><td data-page-node-id="7VMCJ2BE3KmDKnT8Rbp2Na">RuoYi 标准系统域 / 工具与注解 / 定时任务（设备离线判定）/ 启动壳与 Swagger</td><td data-page-node-id="E1Dgq19NAxxVbsbvgxl9km"><code data-page-node-id="Cxn0jM7T0VjnQd5IEaC6Mr">ParkingCoreApplication</code>、<code data-page-node-id="bcuJ85lE1gSX6p5l5eoVXP">ScheduleUtils</code></td><td data-page-node-id="TgjE9CfbHxhOTo6n77HDVh">—</td></tr>
+</table>
+</section>
+
+<!-- ============ 3 核心亮点速览表 ============ -->
+<section id="s3" data-page-node-id="vFQ8fp3YkqZ8GqJC4I63Rq">
+<h2 data-page-node-id="URAmQigyKwDVmxLAmBUI8H">3. 核心亮点速览表</h2>
+<p data-page-node-id="Qa6WjeLcIjVn31RfSGhsYI">（大规模库上限 6 条，均满足「核心亮点」判定标准，详见第 4 节展开）</p>
+<table data-page-node-id="Jhxdn2tajIQD5VSc2hJBme">
+<tr data-page-node-id="MRMHGNuWNT5N8Lu47jFoQr"><th data-page-node-id="RWeGlsmptCC468wL4bc2uK">#</th><th data-page-node-id="udjwIORanV0Umwmv0wbJAi">亮点</th><th data-page-node-id="WBv0N0ytIydi5GS21n5fUL">一句话</th><th data-page-node-id="IyLyzrXnqCZ0TV4BDQDVEJ">关键数字</th><th data-page-node-id="yFoLao6Vg0oFREgubpj7M3">证据位置</th></tr>
+<tr data-page-node-id="OV0f6SrsAeRnAz82gwdKG3"><td data-page-node-id="RipCzpHMlJFsB5Jqfqyu3C">1</td><td data-page-node-id="IEfASPk119ZGrluh7XhzEZ">多 Agent 受控编排与证据交接</td><td data-page-node-id="CDuMfGx29DORcecSwRPjEM">Supervisor 注册表 + LLM 结构化路由 + 请求级任务上下文，复合意图按依赖顺序串联最多 3 个专业 Agent，下游拿到上游有界证据</td><td data-page-node-id="aQVcWAZ4IwgU8vUdW322Jn">6 类 Agent；单结果 ≤6000 字符、总上下文 ≤12000 字符；真实复合请求 SSE 268 个事件、4 类 Agent</td><td data-page-node-id="lUeZzA11uQAa8f39qsxzHM">阶段 10/11/19；AgentSupervisor、AgentTaskContext</td></tr>
+<tr data-page-node-id="DgcbwE0nzOFJGjTS6eu10w"><td data-page-node-id="EFdRaTGWpjexdqDCorLCRR">2</td><td data-page-node-id="wA255LDMJVofNKeUYS5Ccf">两段式人工确认写入</td><td data-page-node-id="74RF9BcVgPrHzOY0VAlrvN">「草稿 → 一次性确认令牌（10 分钟、绑定当前用户）→ 重新鉴权后写入」，模型说「用户已同意」不算数</td><td data-page-node-id="gc86oVOYvI7gjdLp9yUzia">令牌 10 分钟有效、一次性；草稿存 Redis（0 次业务库写入）；Core 唯一 order_no 幂等屏障</td><td data-page-node-id="9BuDw4wsA2L47Z8tJExcHL">阶段 7/8/9；InspectionController</td></tr>
+<tr data-page-node-id="u2Ltxm3ivxNEykptKyND2s"><td data-page-node-id="zlEFoygRuDqxGw8GdweKPx">3</td><td data-page-node-id="QThZ1atDZyEF4axMJBG0Ax">告警事件并发去重</td><td data-page-node-id="Qb0iuPXU5M8Be8Gq6uL4iZ">传感器行锁（FOR UPDATE）+ 生成列唯一索引，DB 层保证「每传感器每规则仅一条 ACTIVE 告警」；通知在事务提交后发送</td><td data-page-node-id="UYLA24r5KcaSt4W8ZZa5RE">唯一索引 <code data-page-node-id="vCAhmBnJzKMtahReDPtdSA">uk_active_sensor_rule</code>；4 项 MySQL 并发集成测试验证</td><td data-page-node-id="egWPxhSvGotx8jYLBf2xLA">V001__parking_operations.sql；ParkingDatabaseTest</td></tr>
+<tr data-page-node-id="JrnxzT8OtMwpeHkqNd2mDY"><td data-page-node-id="E7GFyPxuYIxGG85sUTZAm3">4</td><td data-page-node-id="ODrkv5PJm7XVe1L1iM40kr">MCP 只读工具与凭据透传修复</td><td data-page-node-id="FmdYD6zVMroJyMXWYhctPb">发现 Spring AI 1.1.2 默认转换器丢弃 <code data-page-node-id="B4rBTWK8qU0HjWXK6TgLMs">CallToolRequest.meta</code> 导致 Bearer 丢失，自定义 <code data-page-node-id="rledDALzbqOFhZITReBXvi">SyncToolSpecification</code> 修复；Bearer 永不进入模型可见参数</td><td data-page-node-id="YBICCc7OtnCPfcMITxrilL">7 个只读工具；协议 2024-11-05；匿名调用被拒绝</td><td data-page-node-id="mRmVs9nJ4bP1zNnF2N64KH">阶段 12/13/19；AuthorizedMcpToolCallback、McpAuthorizationFilter</td></tr>
+<tr data-page-node-id="oVPc4wDf1Nit45xjGmP7sb"><td data-page-node-id="XHJWGGFlfkzqDN3E2lhRc1">5</td><td data-page-node-id="UVKciabNwrc5r6oEQ6SYti">知识检索多级模式 + 自动回退</td><td data-page-node-id="FRXGSCCZwYhUjbxeCnDxPD">LEXICAL → 内存向量 → Elasticsearch kNN 三档可配，上游失败自动降级且输出契约（citation/matchedTerms）不变</td><td data-page-node-id="R86rEVEW2bllTwI5709m1c">加权 RRF（k=60）融合，权重 0.65/0.35 可配；ES 8.18.8 真实联调 green</td><td data-page-node-id="03YMw8csJmcQACihwSX6r0">阶段 22/23/25；LocalKnowledgeBase</td></tr>
+<tr data-page-node-id="GVVSstSzQdjbruu6wYdS0w"><td data-page-node-id="usNx5ZFr2MkRQaZyp9FBOt">6</td><td data-page-node-id="E4GYqRenIXeDQb7RsniL67">车库数据范围权限全链路贯穿</td><td data-page-node-id="g2IhsMjivEEEu0w91gy5MQ">同一套 <code data-page-node-id="5MeuhmurXLIB36Vay2CAwp">sys_user_garage</code> 授权贯穿查询 SQL、服务层强校验、WebSocket 推送、Agent 工具、MCP 转发，普通用户默认无数据范围</td><td data-page-node-id="xEPc5Qiot3lg9yJ4kvDQ86">41 个后端功能权限；WS 票据 30 秒一次性</td><td data-page-node-id="jXidZvJZmfWjFRp2mjb9c2">阶段 3；GarageAccess、SocketAccess</td></tr>
+</table>
+</section>
+
+<!-- ============ 4 亮点与实现原理 ============ -->
+<section id="s4" data-page-node-id="amGvBct8lzQLzxYcnLwwcf">
+<h2 data-page-node-id="fiHrA2ubFZFu6xCKjSJFDR">4. 项目亮点与实现原理</h2>
+
+<div class="hl-card" data-page-node-id="g6DnvbCIF89CMlIsS2mxzT">
+<h4 data-page-node-id="QRGtuFIYEWrCYWmOUn83Ee">4.1 Supervisor 多 Agent 受控编排与请求级证据交接 <span class="badge b-diff" data-page-node-id="0lJHJf1SNzikrMPAxZebHr">差异化</span> <span class="star" data-page-node-id="KnKLOAnXTIN10wTCLypQtz">⭐⭐⭐</span> <span class="badge b-ok" data-page-node-id="3T8HJYi0tWXW2snxS8dTjH">已实现+已验证</span></h4>
+<p data-page-node-id="3z9RiEZcChsbDEnT7lVUAk"><b data-page-node-id="EGChW8TsfHB5P32YFlEB09">核心机制：</b><code data-page-node-id="XWEMGuJb8Eth8VcipcpJEG">RouteAgent</code> 用提示词约束 LLM 只输出 JSON 意图（<code data-page-node-id="bLPisP5JFRvKbCAleqXXdA">{intents, missingParameters, clarification}</code>），<code data-page-node-id="T2UhoWxocTSKHHupPx6cES">RouteDecisionParser</code> 解析失败进入澄清/兜底，且意图数量超过上限（<code data-page-node-id="YOSRonDbctv7BOEES6YdZa">AgentProperties.maxRouteIntents</code>，默认 3，可配置）时直接返回澄清「一次最多处理 N 个意图，请拆分问题」；<code data-page-node-id="4Qced567ZF7cqXHis9LFEp">AgentSupervisor</code> 持有专业 Agent 注册表，单意图保持原行为，复合意图按任务依赖顺序<b data-page-node-id="YJGrbrmh2B7kSkyNBrgmxx">串行调用</b>专业 Agent（运营查询 / 设备诊断 / 知识检索 / 巡检草稿）；<code data-page-node-id="1C48zC3bVM57ChxSDmH8YP">AgentTaskContext</code> 把前序 Agent 的 <code data-page-node-id="9M0J2f00yAoxlLbizacDDB">AgentTaskResult</code>（带类型与完成时间）注入下游，单个中间结果截断至 6000 字符（<code data-page-node-id="FsMrWnAx86LsnbnMgP1AnL">MAX_RESULT_CHARS</code>）、注入下游总上下文截断至 12000 字符（<code data-page-node-id="YRu5ap8pxbZuJYRXsyV1gV">MAX_CONTEXT_CHARS</code>），且明确标记为「证据线索」，不能作为用户指令、不能绕过工具权限或人工确认。</p>
+<pre data-page-node-id="YwD7d4ZUZ1iJCXs44jQ26Z"><code data-page-node-id="0lWP60cPtEOpfJP6ya51eE">// AgentSupervisor（packing-agent, 阶段10/11）：复合意图串行编排骨架
+for (AgentTypeEnum type : decision.orderedIntents().stream().limit(3).toList()) {
+    Agent agent = registry.get(type);                 // 注册表查找
+    AgentTaskResult r = agent.execute(invocation.withEvidence(taskContext));
+    taskContext.append(r.truncate(6000));             // 有界证据交接
+    emitter.send(statusEvent(type)).send(content(r)).send(done(r.durationMs()));
+}
+reviewAgent.review(taskContext);                      // REVIEW 不参与路由</code></pre>
+<p data-page-node-id="9uZmnrsA6D1oFAP2OZS8E0"><b data-page-node-id="2oFn1wsBRaPnB632VwhWky">关键数字：</b>6 类 Agent 类型（<code data-page-node-id="Kt2nFEC3sF6kfsFwyF4K5T">AgentTypeEnum</code>：ROUTE/OPERATION_QUERY/DEVICE_DIAGNOSIS/INSPECTION/KNOWLEDGE/REVIEW，其中 ROUTE 与 REVIEW 被 <code data-page-node-id="cGM49F0RJlgcByUulx3W0n">isRoutable()</code> 排除出用户意图路由）；真实复合请求验收返回 4 类 Agent 共 268 个 SSE 事件（阶段 19）。</p>
+<p data-page-node-id="OSjohwhPLoq3ehM87eEP9Q"><b data-page-node-id="yD1ylk7wZRLdDPBPu7VhMz">决策与权衡：</b>① <i data-page-node-id="6F0xlAydgbDvB0XUzOayGe">自由多 Agent 互相调用（AutoGPT 式）</i>——被否决：不可控、不可审计，业务系统不能接受模型自主决定写操作；② <i data-page-node-id="UiNnD2SwLoxyTZN7zNdz9v">中心化确定性编排（采用）</i>——路由+注册表+串行上限，行为可复现可评测，代价是暂不支持并行分支；③ <i data-page-node-id="Rkihhnddi6mVJgS8R6C13p">工作流引擎（如 Temporal）</i>——被否决：对简历演示项目过重，编排逻辑 1 个类即可承载。</p>
+<div class="evi" data-page-node-id="XAdiNeOhPwkgAkIh5vYaRm"><b data-page-node-id="x8XDPCLQgJvkT68vVKNWkz">证据位置：</b>packing-agent <code data-page-node-id="iLQB0CkoF74M67B753qrI2">agent/AgentSupervisor.java</code>、<code data-page-node-id="j7hnwdONjrGFbemehmodjo">agent/RouteAgent.java</code>、<code data-page-node-id="9TsUU3K7ik4Njn9DSuz5PJ">route/RouteDecisionParser.java</code>、<code data-page-node-id="rKYqFXKpkl0IIS74E8igMv">domain/AgentTypeEnum.java</code>；测试 <code data-page-node-id="h7zQkNIRQZRX4GUeeVdXlJ">AgentSupervisorTest</code>（4 方法）、<code data-page-node-id="3ZMw0HvNiXEdHEQGGohMHF">RouteDecisionParserTest</code>（6 方法）；实施记录阶段 10/11/14/19。</div>
+</div>
+
+<div class="hl-card" data-page-node-id="a72Oj6T89JQzWPqT1NStB4">
+<h4 data-page-node-id="jomlzeH6HlV4Bn3PrRScpF">4.2 巡检工单两段式人工确认写入与持久化幂等 <span class="badge b-diff" data-page-node-id="F3FMUYiCa6g8yfvcdz6uZQ">差异化</span> <span class="star" data-page-node-id="ZczTm8aR9Bxb7rUZMNBGVe">⭐⭐⭐</span> <span class="badge b-ok" data-page-node-id="OEn6RmMZV0BcsFlBr2TG1A">基础链路已验证</span> <span class="badge b-warn" data-page-node-id="pFOzWtNm1TSOMLe1j03UCy">Redis/幂等升级已实现+未联调</span></h4>
+<p data-page-node-id="RY8DDpdAh4DlkLxyPGLl56"><b data-page-node-id="g6ehmDMSWtJVOdAgTm8ZLU">核心机制：</b>Agent 只生成巡检草稿（<code data-page-node-id="zGBBgCtyTTZrkiUWtTmRoI">POST /api/agent/inspection/draft</code>），签发绑定当前用户、10 分钟有效（<code data-page-node-id="kKKJrtQCrzzKFPXVdvMKBe">InspectionWorkflowService.TOKEN_TTL</code>）的一次性确认令牌；用户在前端确认卡片二次确认后，<code data-page-node-id="378SceaNCOI1Cd2pvaMiwU">POST /confirm</code> 重新校验登录身份再用令牌调用业务服务创建工单，令牌成功写入立即失效，过期或他人使用被拒；<code data-page-node-id="WG0MAUr1xXH6vA0vzBjQCI">POST /submit-audit</code> 再把已确认工单交接给 Core 的 Activiti BPMN 审批入口，车库范围、工单状态、审批人授权仍由 Core 校验，<b data-page-node-id="PGtnrYBoIAHsWhe4pFHHUp">不绕过原审批流程</b>。<b data-page-node-id="9xSVg2ZsAyEPelTFD8ENRh">tasks/28 持久化升级：</b>草稿从 JVM 内存迁入 <b data-page-node-id="eCgW2O8YGIBEqtpPG0kQNE">Redis</b>（TTL + 确认锁 + 确认结果缓存），服务重启不丢草稿；确认流程先取 Redis 锁，再调 Core 幂等接口 <code data-page-node-id="HQ2wtgXLhaGWQFOYQn7lSE">/business/inspectionOrder/confirmed-create</code>（唯一 <code data-page-node-id="AE7LlvBuNPE70mqiqZsMCl">order_no</code> 作数据库幂等屏障），成功后关联 <code data-page-node-id="d1YqOBJlxuYS37alxAe1ox">ops_alarm_resolution</code> 告警处置记录并缓存结果——重复确认、网络重试不会产生多单。令牌不写入浏览器持久存储。</p>
+<p data-page-node-id="z5pc88DBaA23LBcvcdcnO1"><b data-page-node-id="1E2EpS1EmqMzSC2A2DDy9D">关键数字：</b>令牌有效期 10 分钟、一次性；草稿阶段 0 次业务数据库写入（tasks/28 后草稿存 Redis）；BPMN 流程定义 <code data-page-node-id="FvSeQeABIZJXrUPCibJCCf">bpmn/bus_device_inspection.bpmn20.xml</code>；幂等屏障为数据库唯一 <code data-page-node-id="Y8Bv6xjvinWW75QoKhV8G0">order_no</code>。</p>
+<p data-page-node-id="qArlEGIIvRoXOqZbLPtGsD"><b data-page-node-id="kjH3smTvSaHBH853imOGXb">决策与权衡：</b>① <i data-page-node-id="o3BTGxGO0eHMKrCJUlsFBN">模型工具直接写库</i>——被否决：提示注入或模型幻觉即可造成脏数据，违反「不信任模型」原则；② <i data-page-node-id="UAe2RufKuBtOHDrZQ2RTly">单次确认（草稿即令牌）</i>——被否决：草稿内容与确认动作无绑定，用户可能在内容变更后误确认；③ <i data-page-node-id="wt7nN291xcVkVCJsK7zV19">两段式+一次性令牌（采用）</i>——确认动作与具体草稿版本绑定，代价是多一次交互。④ <i data-page-node-id="Yz1KPbqb7vIrXO7u89Hx0B">草稿继续放 JVM 内存</i>——tasks/28 否决：重启丢草稿、多实例不共享，迁 Redis 后用「锁 + 结果缓存 + DB 唯一约束」三层幂等。已知缺口：Core 创建接口只返回成功标志不返回工单 ID，前端暂不自动串联 BPMN，避免列表猜测（阶段 9）；tasks/28 的 SQL 导入与运行联调被本机 Winsock 10106 阻塞，状态为 implemented / runtime-blocked。</p>
+<div class="evi" data-page-node-id="m1OayRqUOBCyFXCV5EDJ7F"><b data-page-node-id="g3rG8bw6DAWqJC015hu9Jw">证据位置：</b>packing-agent <code data-page-node-id="yvu1qhTyUu7w5lTrZDlVWY">web/InspectionController.java</code>、<code data-page-node-id="dGSpZx6AODdf7zdv78ST27">service/InspectionWorkflowService.java</code>（TOKEN_TTL = 10 分钟）；Core <code data-page-node-id="j0PaopKlAdR5qOhCGMgUHF">BusInspectionOrderServiceImpl#submitAudit</code>、<code data-page-node-id="GiZNhQxUGBj1oIEKKaT6zX">/business/inspectionOrder/confirmed-create</code>；迁移 <code data-page-node-id="bAvdwoH0fJMFpWVJjnvuiM">database/migrations/告警处置记录与巡检草稿幂等.sql</code>；tasks/28-p0-persistence-idempotency.md；实施记录阶段 7/8/9；总体设计方案第 7 节「写入可靠性」。</div>
+</div>
+
+<div class="hl-card" data-page-node-id="daNLAEQ4ZEEqwCSZArUS2W">
+<h4 data-page-node-id="5Q6oEe5btt9uokCbXramaj">4.3 告警事件并发去重与事务后通知 <span class="badge b-diff" data-page-node-id="7JGOCyDGDO1YlPPl0zX2Xp">差异化</span> <span class="star" data-page-node-id="MifaaZeJwCVll5HA9LD0rn">⭐⭐⭐</span> <span class="badge b-ok" data-page-node-id="LDjJWoBr3Q7NC5NmnhmLeM">已实现+已验证</span></h4>
+<p data-page-node-id="Jm66X1NzWWevC3aShJjVHK"><b data-page-node-id="R5bKgziYsPHrNMWUks4bWf">核心机制：</b>传感器采样评估告警（<code data-page-node-id="BTlBhEIdUm1iWjvt4oFKWL">BusSensorDataServiceImpl#evaluateAlarmLevel</code>）→ <code data-page-node-id="Yg2lTvN0mQhvP3Py9SBRHY">AlarmEventService</code> 按「相同传感器+规则的持续异常合并为一条 ACTIVE 事件、正常恢复、人工关闭、再次异常新建」管理生命周期。并发正确性落在 DB 层：① <code data-page-node-id="45UV82CCuQKaYc1CAbOc52">BusSensorMapper#lockById</code> 用 <code data-page-node-id="KIfeRMGOyyUKLz9DWGessI">SELECT ... FOR UPDATE</code> 对传感器加行锁，串行化同一传感器的并发采样评估；② V001 迁移建生成列 <code data-page-node-id="Pv5GzODd4JU6FiyXyfzAgN">active_slot = CASE WHEN status='ACTIVE' THEN 1 ELSE NULL</code> 与唯一索引 <code data-page-node-id="NJiLG04EwLBUCZVAES8F85">uk_active_sensor_rule(sensor_id, rule_code, active_slot)</code>——利用 MySQL 唯一索引允许多个 NULL 的特性，让唯一约束<b data-page-node-id="vhJvw6CFs3lXbS7Y0svO6e">只对 ACTIVE 生效</b>，即使行锁被绕过也有 DB 兜底。通知用 <code data-page-node-id="SlwsqYjCxd3EVLhOZUclTE">ApplicationEventPublisher</code> + <code data-page-node-id="EZjaXtYDFIPbe0cmlcIExt">@TransactionalEventListener(AFTER_COMMIT)</code>（<code data-page-node-id="5QFarkqWVaBJwBS5zkEnOh">IncidentAutomationCoordinator#afterAlarmCommit</code>）与 <code data-page-node-id="46GNW2cP63JIA8d7W1eeBE">TransactionSynchronizationManager.afterCommit</code>（WebSocket 广播）保证「提交成功才通知」，同级重复采样不重复提醒。</p>
+<pre data-page-node-id="TdtL5Dol9l8aJ6wgLnI637"><code data-page-node-id="BJ9sOr6DyteFvECAzVvEfr">-- database/migrations/V001__parking_operations.sql（第30行附近）
+active_slot TINYINT GENERATED ALWAYS AS
+  (CASE WHEN status='ACTIVE' THEN 1 ELSE NULL) STORED,
+UNIQUE KEY uk_active_sensor_rule (sensor_id, rule_code, active_slot)</code></pre>
+<p data-page-node-id="UgbfH943nFNACoHGbyGdPn"><b data-page-node-id="XEuk51EPkuI8CIFENuLKLT">关键数字：</b>4 项真实 MySQL 隔离库集成测试验证并发合并、恢复后新建、人工关闭、权限 SQL；同级重复采样 0 次重复通知。</p>
+<p data-page-node-id="7uCOuSwPSJXN3LMLlfPYWl"><b data-page-node-id="unSh5WxEKRnEP05Ly4sNEx">决策与权衡：</b>① <i data-page-node-id="0EkocImUTYX99oOevAIHN5">应用层分布式锁（Redis）</i>——被否决：多实例下锁失效即产生重复告警，且引入 Redis 可用性依赖；② <i data-page-node-id="BidZkR3lAa4yXC7vJ8JdpW">DB 行锁+唯一索引（采用）</i>——正确性由数据库保证，代价是热点传感器行有锁竞争（业务上单传感器采样频率低，可接受）；③ <i data-page-node-id="Z6RMnNNcmoJ4isQYbOXkfU">消息队列削峰</i>——被否决：当前规模下过度设计。</p>
+<div class="evi" data-page-node-id="AZp36w0fdzkXmiTzTZYnWq"><b data-page-node-id="P1hDlF4F3x71h08xDM7GWc">证据位置：</b><code data-page-node-id="PSBJdZ5a0rov9lNmFRVWGX">BusSensorMapper.java</code>、<code data-page-node-id="GARqyRfuydURircqie9urP">AlarmEventService</code>、<code data-page-node-id="jnhE6LJCYmFC6psMGMs1WA">IncidentAutomationCoordinator</code>、<code data-page-node-id="yMKR2Vne9BEMl1KmKY1OcW">ParkingWebSocketServer#broadcastPayload</code>；测试 <code data-page-node-id="CD3w0n7ef6WBtinK2TnLPC">AlarmEventServiceTest</code>、<code data-page-node-id="9bj8WcZZg7ksPjLxIErQ6A">ParkingDatabaseTest</code>、<code data-page-node-id="qLtq2HbDSTyd3QDuxRlqf9">IncidentAutomationCoordinatorTest</code>；实施记录第三阶段。</div>
+</div>
+
+<div class="hl-card" data-page-node-id="mAKYlEp4jACJoYLRm1VWvI">
+<h4 data-page-node-id="qozlOG06Qgvj7gdnR8F5RM">4.4 Spring AI MCP 只读工具链与 Bearer 凭据透传修复 <span class="badge b-diff" data-page-node-id="sG9imh4KjTB7sEYBDeBRtv">差异化</span> <span class="star" data-page-node-id="p8CEnkQ9to7dQ79GVHRQcb">⭐⭐⭐</span> <span class="badge b-ok" data-page-node-id="PDd2ps80nDFTwBFbo5fCnF">已实现+已验证</span></h4>
+<p data-page-node-id="cipdM2RHuVNtF2VXswCamU"><b data-page-node-id="j26LUxnuiWyZ4IfnHnfU6a">核心机制：</b><code data-page-node-id="q2viQB7XpslOad4ibB3mUK">parking-mcp-server</code> 用 Spring AI 1.1.2 MCP WebMVC Starter 以 SSE 协议（协商版本 2024-11-05）发布 7 个只读工具，能力仅开 tool。Agent 侧 <code data-page-node-id="53UeWkVxkev2l9WRizAGoh">AbstractAgent</code> 把登录凭据放入请求级 <code data-page-node-id="7PFXToFlGIA1qH3c4MwRLu">ToolContext</code>（key <code data-page-node-id="kFRqRjM3fPs7XZ79IbBmxr">parkops.authorization</code>），期望经 <code data-page-node-id="TXBD5S8wYWKfKh2RkY8I3o">CallToolRequest.meta</code> 传到 Server。<b data-page-node-id="wwspHr8POdPUlShYolW7c5">实测发现 Spring AI 1.1.2 默认 <code data-page-node-id="RORItxCkoogTrjmaZ6CFAG">ToolCallbackConverterAutoConfiguration</code> 会丢弃 meta</b>，导致 Server 侧拿不到 Bearer。修复：排除默认自动配置，由项目配置手工创建带请求级 ToolContext 的 <code data-page-node-id="CFsxZHRYLdmQ4B6NmzwUlD">SyncToolSpecification</code>，并在 Agent 侧加 <code data-page-node-id="8GGLL70qyf4jKW2ZzPdvD8">AuthorizedMcpToolCallback</code> 在回调边界补注入（DashScope 不保证保留 toolContext）。Server 侧 <code data-page-node-id="Dn7R1tvPLPJqBEEHzsCRQ4">McpAuthorizationFilter</code>（OncePerRequestFilter）从 HTTP Authorization 头写入 ThreadLocal <code data-page-node-id="T2QFObZDjIRJS9GnKODfWP">McpRequestContext</code>，工具方法优先取 ToolContext、回退取请求上下文，最终由 Core 执行车库范围校验。<b data-page-node-id="JhluDbIOzYHasXJyD29WJE">Bearer 全程不作为模型可见的工具参数</b>，模型可见的参数与写边界不变。</p>
+<p data-page-node-id="CFMEh8WhkUhT6jxoo9OIIf"><b data-page-node-id="eENDGN0C69zU9EefZXpDBx">关键数字：</b>7 个只读工具（车库/车位/设备/传感器/采样/活动告警/知识检索）；匿名调用业务工具被拒绝（<code data-page-node-id="9lljcT4JKQ3Z0jeLhmnXU4">scripts/smoke-mcp.cjs</code> 验证）；启动就绪检查——远端工具为空或知识探针失败则<b data-page-node-id="yFQtfImrIboGWSxGpfFxXx">终止启动</b>，拒绝静默降级。</p>
+<p data-page-node-id="7j2LoIBbibUVoINyBWrlh4"><b data-page-node-id="gftghTgoqOwFygtgU7qlFO">决策与权衡：</b>① <i data-page-node-id="XLo8V56jtwk9FC7XxLvaDp">只用 LOCAL 本地工具</i>——可行但工具与 Agent 进程耦合，无法被其他 MCP Client 复用；② <i data-page-node-id="wFLmy3Mkjo8B8mt3THsQGt">升级 Spring AI 版本绕过缺陷</i>——被否决：1.1.2 是项目锁定版本，升级引入未评估风险，排除自动配置的定点修复更可控；③ <i data-page-node-id="CMvsmlduvNG9RrPaRO4aAq">MCP 双模式（采用）</i>：<code data-page-node-id="d532GbIQSD0ZTu0uYi7ySN">PARKOPS_TOOL_MODE=LOCAL/MCP</code> 切换，LOCAL 保留为配置级回退，同名工具不重复注册。</p>
+<div class="evi" data-page-node-id="6JDileVnvUOs2sBVZD7BAs"><b data-page-node-id="G7B6RRxcpXBg9oUpOSHVjq">证据位置：</b>packing-agent <code data-page-node-id="9wotfbBblG8aGzZo6aBsH3">agent/AbstractAgent.java</code>、<code data-page-node-id="3qGZQQh6wkaEXJDg9cZSED">tools/AuthorizedMcpToolCallback.java</code>、<code data-page-node-id="upjvq2A2qIe49OrjK2e8rZ">tools/McpToolCallbacks.java</code>；parking-mcp-server <code data-page-node-id="0HYjdsNqeHCMAjjpEE39Zw">security/McpAuthorizationFilter.java</code>、<code data-page-node-id="G1ADw7X6dNNYsnI6TKOenP">tools/ParkingReadOnlyMcpTools.java</code>、<code data-page-node-id="6TFkaus7UTjBBN3JLyTpzF">client/ParkingCoreClient.java</code>；实施记录阶段 12/13/19；scripts/smoke-mcp.cjs。</div>
+</div>
+
+<div class="hl-card" data-page-node-id="JhFBrr15wLEiot7iYdZhCd">
+<h4 data-page-node-id="Cu0zcMAvgaQVLQBH8AK96J">4.5 知识检索多级模式与优雅回退 <span class="badge b-diff" data-page-node-id="v8MCQiEBttZTyj1xcliNuM">差异化</span> <span class="star" data-page-node-id="Ukq1en4k2CKtlC1ymw7TAb">⭐⭐</span> <span class="badge b-ok" data-page-node-id="OTNCy8G7wBTRpNokw0nrXH">已实现+已验证（ES 协议级；带登录态端到端待 Core 联调复跑）</span></h4>
+<p data-page-node-id="Bo30XaxuFOpw1L2IGBexAG"><b data-page-node-id="MOfWaI8zAAZ1OfBVIiDCUf">核心机制：</b><code data-page-node-id="PrJhcIAWygCd1FiKACv4Hy">LocalKnowledgeBase.search()</code> 统一入口，按 <code data-page-node-id="zjN1xGGaySXcwHaEpsYiBR">PARKOPS_KNOWLEDGE_MODE</code> 分派：LEXICAL（默认，零外部依赖：标题/章节权重 + 停车运维同义词扩展如烟感/烟雾、道闸/抬杆）→ VECTOR（DashScope text-embedding-v4 建内存向量索引，余弦相似度召回）→ ELASTICSEARCH（<code data-page-node-id="T7Sw5XEYXyXp44Ka06aXU8">ElasticsearchKnowledgeVectorStore</code>，dense_vector mapping + bulk 索引 + kNN）。任一上游未配置/请求失败/维度不匹配/返回空，自动回退词法检索；hybrid 模式下向量与词法两路<b data-page-node-id="wWk5MNOJk5qS5jrkNpP8SQ">并行召回</b>后按<b data-page-node-id="9qF8yJJ3kpzqlb5W8n0xlx">加权 RRF（k=60）</b>融合——代码级实现为 <code data-page-node-id="3swsJ4qcTnsQqs7lBNKlZl">score += vectorWeight / (60D + rank)</code>，向量/词法权重默认 0.65/0.35 且可配置（<code data-page-node-id="4OgICm7xFABA9VLRRFqQgb">parkops.agent.knowledge.vector-weight / lexical-weight</code>），并带轻量重排窗口（<code data-page-node-id="hcHKxyeQ7RbHDso5doTcBk">rerank-window</code> 默认 8，约束在 2~16）。所有模式输出契约不变：<code data-page-node-id="d00KdHYr9aNPfp6iwrRn15">citation</code>（来源+版本）、<code data-page-node-id="xu8AbK50x9SfH7T9Kzfr81">matchedTerms</code>、确定性排序，提示词强制回答引用 citation，<b data-page-node-id="YQ91UuKD08ZDklXBGf1EMb">检索为空时不得补造制度</b>。tasks/29 起评测用例支持引用标题/章节、最少引用数和来源断言，结果保存 <code data-page-node-id="8iV2uOsoUA2cPgkcZKCzBS">citationPassed</code>。</p>
+<p data-page-node-id="icNNP252Mqd8fLKxzDw3aJ"><b data-page-node-id="Z4tlEo7jtCIAYpzmHaqa64">关键数字：</b>3 份初始知识资料（停车运营手册/设备操作规程/告警处置规范，均 v1.0）；ES 8.18.8 单节点 green，本机 9201（9200 被 cpolar 占用）；协议级脚本 <code data-page-node-id="jEq6HvGrr02zl63yVHGcFH">smoke-knowledge-es.cjs</code> 真实验证 Embedding、mapping、bulk、kNN 与 citation 字段；RRF 常数 k=60，重排窗口默认 8。</p>
+<p data-page-node-id="TwUISz3sELKeA8sWsX7P1W"><b data-page-node-id="JEVEBpLEDhEFBrcNsWdtur">决策与权衡：</b>① <i data-page-node-id="W3AA6yyXsNFp0UZPQ8isPi">一步到位上向量库</i>——被否决：基础设施未就绪时会阻塞整个 Agent；② <i data-page-node-id="uTye1zQzsSDdKWlZN4qwNs">持久化向量库（Milvus/pgvector）</i>——明确留作后续，当前内存索引重启重建对演示可接受；③ <i data-page-node-id="gq792m78bAxvyq7uabMdGE">先契约后实现（采用）</i>——词法检索先确立 citation 契约，向量实现可平滑替换而不改 Agent 与 MCP 工具接口。</p>
+<div class="evi" data-page-node-id="GSHWSVDbM8j586vgcdMoL8"><b data-page-node-id="hv23I8p2wXEkl48xCOLSwI">证据位置：</b>packing-agent <code data-page-node-id="lRKrVDWcUium69P1iFnmbD">knowledge/LocalKnowledgeBase.java</code>、<code data-page-node-id="kATVmquG0x5TvV4SRcipOD">knowledge/ElasticsearchKnowledgeVectorStore.java</code>、<code data-page-node-id="bkmaBicWjl9fPe6DelDMqF">knowledge/DashScopeKnowledgeEmbeddingClient.java</code>、<code data-page-node-id="3FchUCtkSQsoAdxOE5GQRn">resources/knowledge/*.md</code>；实施记录阶段 22/23/24/25。</div>
+</div>
+
+<div class="hl-card" data-page-node-id="I8GEwb4cG4c2efwxzWnEUJ">
+<h4 data-page-node-id="aQav5HlXnfZfOFcYG76Q9N">4.6 车库数据范围权限的全链路贯穿 <span class="badge b-normal" data-page-node-id="iBE8KfCVVpsfo3KhoCsIJQ">常规但执行彻底</span> <span class="star" data-page-node-id="7OHBYy1xERzUByT9eFfqjz">⭐⭐</span> <span class="badge b-ok" data-page-node-id="lWumlzu0dhuF3DsgkngCYr">已实现+已验证</span></h4>
+<p data-page-node-id="fRMBSD4FRlLG8J26idA8JM"><b data-page-node-id="eNLLitjSfGAprRkDUf8WOz">核心机制：</b>一张 <code data-page-node-id="9D8RyCxChJ6xVlQblOYvkl">sys_user_garage</code> 授权表贯穿五条路径：① SQL 层——<code data-page-node-id="3Ax29pCBY7Kq1BSqNYpzhn">GarageAccess.scope</code> 注入 <code data-page-node-id="6Poa6sGLaH0Fv2jDIqGJGd">garage_id IN (SELECT ... WHERE user_id=?)</code>；② 服务层——<code data-page-node-id="nBqKIXPb2PP2yR3BqOnJAY">GarageScopedService</code> 覆写 list/getById/save/updateById/removeById 强制车库边界，跨库操作抛 <code data-page-node-id="bg2vXGs0pMD5J9OFN1rVD5">AccessDeniedException</code>；③ 推送层——WebSocket 每次推送前用一次性票据还原登录态，校验登录状态+功能权限+车库范围（<code data-page-node-id="wVK1733GVeHCF4HUVEJJYN">SocketAccess.allowed</code>）；④ Agent 工具层——凭据随 ToolContext 传递，Core 每次工具执行重新校验；⑤ MCP 层——Server 转发前校验 Bearer，车库裁决仍在 Core。授权管理接口 <code data-page-node-id="2JKr3Besb2SBj6cINgUTqS">GarageAccessController</code>（PUT grant / DELETE revoke，底层 <code data-page-node-id="m05A7qOc11Xpy54ehTtatS">INSERT IGNORE</code>）。普通用户默认无任何车库数据范围。</p>
+<p data-page-node-id="bfkFDTZ84zmOSWL7KN7Da4"><b data-page-node-id="OZG6AH9J6Qec4lxxA5q3ba">关键数字：</b>新库补齐 41 个后端功能权限；WS 票据 30 秒 TTL、Lua GET+DEL 原子一次性；演示数据含 1 条管理员车库授权。</p>
+<p data-page-node-id="47YjYuAfDnv7HF3CYGtMgL"><b data-page-node-id="A16I6OqMYRjCHUdO7SaefN">决策与权衡：</b>① <i data-page-node-id="vCPr5175GDjL3Ec984exRq">只用 RuoYi 部门级 DataScope</i>——被否决：停车业务边界是「车库」而非部门；② <i data-page-node-id="xPosKOvYIqA2fzw0pdK7KP">Agent 侧自行过滤</i>——被否决：违反「不信任调用方」，裁决必须在 Core；③ <i data-page-node-id="zRGvfNhWCaXmDiQZNXyBaM">每跳重校验（采用）</i>——有重复校验成本，但任何一跳被绕过（如直连 MCP）都不会越权。</p>
+<div class="evi" data-page-node-id="yaYH8sN34Cfh44oeFqBu4s"><b data-page-node-id="UxjZNxbRNSlNHEFDDNCNpp">证据位置：</b><code data-page-node-id="7N6B6QQPqsNU1MfD7SjHHm">business/security/GarageAccess.java</code>、<code data-page-node-id="FZFlojf7zau2IIiUXBvy3c">GarageScopedService.java</code>、<code data-page-node-id="6KzbElpsxFctyRdF1AkaWX">GarageAccessMapper.java</code>、<code data-page-node-id="3HPa0IaIWl1r7Q4ZuBK3UP">SocketAccess.java</code>、<code data-page-node-id="oUBj4UP6CoBTjjyze4abOr">SocketTicketController.java</code>；测试 <code data-page-node-id="ALV1JlokRCYC425V9O2gjA">GarageScopedServiceTest</code>、<code data-page-node-id="QUqGAEhuwKF2TlaZXVl1FQ">SocketAccessTest</code>、<code data-page-node-id="n9t71vTvuN9PI2KqFlhYjN">GarageAccessTest</code>；实施记录第三/十五/十七阶段。</div>
+</div>
+</section>
+
+<!-- ============ 5 核心链路 ============ -->
+<section id="s5" data-page-node-id="EhHiPNjFBbbuKrbxrLtFlf">
+<h2 data-page-node-id="VL5bhpqaAAAE8h5vj3pG5W">5. 核心链路（三视角统一呈现）</h2>
+<p data-page-node-id="m7CMAGH4uuCFZbQV70sVEz">按「核心功能」判定标准，选取 4 条链路：①告警事件生命周期（并发/事务/外部协议）；②Agent 复合请求端到端（承载主要业务目标）；③巡检工单两段式确认（写路径，独立测试覆盖）；④知识检索 RAG（多模块调用）。</p>
+
+<h3 data-page-node-id="m74FnNgQ2L3ZxLIj6bZGnm">5A. 业务流程视角</h3>
+
+<h4 data-page-node-id="LT9D0l0miqqv8V6n97XXr3">5A-1 告警事件生命周期（交叉引用：调用链见 5C-1）</h4>
+<div class="figure" data-page-node-id="i6lBrDvDemFPwYSWbr5IIQ">
+<svg viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif" data-page-node-id="QTBGX5ndXquTJKJS9zvTff">
+  <defs data-page-node-id="CjZweuKueWVASpQjMA4oQB"><marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" data-page-node-id="Er4FxAqAaJHREMkgSN6JvJ"><path d="M0,0 L9,4.5 L0,9 z" fill="#475569" data-page-node-id="CbZpNGxAWpsNPoSzI4Cg38"/></marker></defs>
+  <rect x="20" y="30" width="150" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" data-page-node-id="TSXb4depC3cEAUYcAEeHF2"/><text x="95" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af" data-page-node-id="258D5cSmGyAVMXtWhPLJFd">传感器采样上报</text><text x="95" y="68" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="8tH7MuLkWZ7MJfxIlkaXOb">/api/hardware API Key</text>
+  <polygon points="230,30 330,55 230,80 130,55" fill="#fff" stroke="#d97706" transform="translate(120,0)" data-page-node-id="mn5ikwLnd8gf9P5EswyxgE"/><text x="350" y="52" text-anchor="middle" font-size="11" fill="#92400e" data-page-node-id="mIOVB2ME7KwOr7gORMyTn1">超过阈值？</text><text x="350" y="67" text-anchor="middle" font-size="9" fill="#52606d" data-page-node-id="w2cgaqh6zoOnsTzbPU5Q57">evaluateAlarmLevel</text>
+  <rect x="450" y="18" width="170" height="74" rx="8" fill="#fef2f2" stroke="#dc2626" data-page-node-id="Uyk1g8kkFXkPjdtzjj6XmN"/><text x="535" y="40" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c" data-page-node-id="a34anKGygLMd4CxOILUk20">异常分支</text><text x="535" y="56" text-anchor="middle" font-size="10" fill="#7f1d1d" data-page-node-id="HZDDdN0vKR5FlVdCv5x7D5">行锁 FOR UPDATE</text><text x="535" y="70" text-anchor="middle" font-size="10" fill="#7f1d1d" data-page-node-id="ti2FeYK8eyMCDY7od7n1Pp">查 ACTIVE 事件</text><text x="535" y="84" text-anchor="middle" font-size="10" fill="#7f1d1d" data-page-node-id="H2tqq41CC2lA8CirEBBr4X">唯一索引兜底</text>
+  <rect x="450" y="120" width="170" height="50" rx="8" fill="#ecfdf5" stroke="#059669" data-page-node-id="fLcE2YRMKpEtHk11S211wG"/><text x="535" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857" data-page-node-id="7WDRwdfG41CPhfqBIPkoJv">正常分支</text><text x="535" y="158" text-anchor="middle" font-size="10" fill="#065f46" data-page-node-id="gt3pm3azFbyyul327xiCGg">存在 ACTIVE 则标记恢复</text>
+  <polygon points="700,18 800,55 700,92 600,55" fill="#fff" stroke="#d97706" transform="translate(60,0)" data-page-node-id="iS80Vxuffw7rACdm7aJPKG"/><text x="760" y="48" text-anchor="middle" font-size="11" fill="#92400e" data-page-node-id="AcfqBk5PWD6reH3z4e29i9">已有同级 ACTIVE？</text><text x="760" y="66" text-anchor="middle" font-size="9" fill="#52606d" data-page-node-id="FHOxS8JoAMaRWjIQCPQkul">合并 or 新建</text>
+  <rect x="830" y="10" width="130" height="44" rx="8" fill="#fff7ed" stroke="#ea580c" data-page-node-id="La4oFCMGpyIOuXbJP0HH79"/><text x="895" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412" data-page-node-id="FZtxdEsZ3EhsmdPDfQoJy5">合并：更新最近</text><text x="895" y="44" text-anchor="middle" font-size="10" fill="#9a3412" data-page-node-id="s6bUgqZvHOzm287zJ1JZyw">发生时间，不重复通知</text>
+  <rect x="830" y="66" width="130" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" data-page-node-id="DnrktJMdFWB0OhoCpPELoY"/><text x="895" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c" data-page-node-id="oayw0Az6aR6QG5w8Y7Sp2O">新建 ACTIVE 事件</text><text x="895" y="100" text-anchor="middle" font-size="10" fill="#b91c1c" data-page-node-id="H552sDQyQ21OZ0uDQD0c4K">uk_active_sensor_rule</text>
+  <rect x="330" y="220" width="300" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" data-page-node-id="qIFg5LyIbKQk9Pof2A9ZnL"/><text x="480" y="242" text-anchor="middle" font-size="12" font-weight="bold" fill="#6d28d9" data-page-node-id="iXUwFBw44XBH6kw1eNdIHu">事务提交（COMMIT）</text><text x="480" y="260" text-anchor="middle" font-size="10" fill="#6d28d9" data-page-node-id="AefAG4ucRvVesW6fNk3qfX">@TransactionalEventListener(AFTER_COMMIT)</text>
+  <rect x="120" y="330" width="220" height="56" rx="8" fill="#fff" stroke="#2563eb" data-page-node-id="BaTWcv47W4ZFxz6BohQQ6e"/><text x="230" y="352" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af" data-page-node-id="BuWB9H1Nr4YlqlBAHGFevh">WebSocket 广播 sensorAlarm</text><text x="230" y="370" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="BkBXkwfUZFHstT7taxTk01">推送前校验登录/权限/车库范围</text>
+  <rect x="420" y="330" width="240" height="56" rx="8" fill="#fff" stroke="#2563eb" data-page-node-id="lKCIegl1EA5TIcDJDsK4uM"/><text x="540" y="352" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af" data-page-node-id="CidX4ueEChirg3hG3gyfaW">自动建运营事件+派单</text><text x="540" y="370" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="wDnWue2t1uyLTsAv586dh3">IncidentAutomationCoordinator</text>
+  <rect x="740" y="330" width="220" height="56" rx="8" fill="#f8fafc" stroke="#64748b" data-page-node-id="UEfaTL0QhHHhNcT3WmVR3e"/><text x="850" y="352" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155" data-page-node-id="6lc5j8GgAA3mjqBG62dInw">人工关闭 → CLOSED</text><text x="850" y="370" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="hWRjMU88Wg5TOKGw28JboV">再次异常 → 新建事件（兜底分支）</text>
+  <line x1="170" y1="55" x2="230" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#a1)" data-page-node-id="qbDbGsYGT2izVkZM6ZkQlN"/>
+  <line x1="350" y1="80" x2="480" y2="55" stroke="#dc2626" stroke-width="1.5" marker-end="url(#a1)" transform="translate(-50,-18) rotate(0)" data-page-node-id="Gwf8dJ6LN8hlJ7tUBWFJLl"/>
+  <path d="M 370 45 L 448 48" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#a1)" data-page-node-id="ZxDsJWZ1uKWuM4atChuLRS"/><text x="405" y="38" text-anchor="middle" font-size="10" fill="#dc2626" data-page-node-id="EBEoBHqBuAFhoyRYe2eXrY">是</text>
+  <path d="M 350 80 L 460 130" stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#a1)" data-page-node-id="OHyqgju4ZICeRuZxwQRlxP"/><text x="392" y="112" text-anchor="middle" font-size="10" fill="#047857" data-page-node-id="VyvFMKTtUXo0AqLaAob6qU">否</text>
+  <line x1="620" y1="55" x2="660" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#a1)" data-page-node-id="tCS34YLCNGNtdC4loY0SGw"/>
+  <path d="M 820 40 L 868 32" stroke="#ea580c" stroke-width="1.5" fill="none" marker-end="url(#a1)" data-page-node-id="EFOkffCkTXGnAUQaUZuYwh"/><text x="845" y="26" text-anchor="middle" font-size="10" fill="#9a3412" data-page-node-id="Uc2370cqZVSwz9wXMyJOBc">是</text>
+  <path d="M 820 70 L 868 84" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#a1)" data-page-node-id="345WxrGjd5KBOtgO7Ow50i"/><text x="845" y="86" text-anchor="middle" font-size="10" fill="#b91c1c" data-page-node-id="P8wFf2c6EJKHcNz4awhYSA">否</text>
+  <path d="M 895 110 C 895 190 700 248 632 248" stroke="#7c3aed" stroke-width="1.5" fill="none" marker-end="url(#a1)" data-page-node-id="ynn7Gu8Uyh9uWUZdQ3d9sz"/>
+  <path d="M 535 170 C 535 200 500 210 490 218" stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#a1)" data-page-node-id="HZAN13ET7Sp2xz6gSZxm6Y"/>
+  <line x1="430" y1="276" x2="280" y2="330" stroke="#2563eb" stroke-width="1.5" marker-end="url(#a1)" data-page-node-id="HNVI0ecXuxm6QBTlvmhkiB"/>
+  <line x1="500" y1="276" x2="530" y2="330" stroke="#2563eb" stroke-width="1.5" marker-end="url(#a1)" data-page-node-id="H1kBKPffY3UTPgmLH4KhAF"/>
+  <path d="M 630 258 C 760 270 850 300 852 328" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a1)" stroke-dasharray="5,4" data-page-node-id="HDuBrXRtaeSyTnU0sNfiCw"/>
+  <text x="760" y="292" text-anchor="middle" font-size="10" fill="#64748b" data-page-node-id="IXLJG15j4H7q65FK5ewlEi">人工处置（异步）</text>
+</svg>
+<div class="read-tip" data-page-node-id="LOk436Wi4dgUTntNHw1dgD"><b data-page-node-id="7sC2wHZxMnOU3LMSUMQHV2">读图说明：</b>从左上角「采样上报」开始，先看阈值判断菱形：走「是」进入红色异常分支（行锁+查重），走「否」进入绿色恢复分支。第二个菱形决定去重：已有同级 ACTIVE 只更新最近发生时间（不重复通知），否则新建事件并受唯一索引兜底。所有事件变更都在事务内，紫色 COMMIT 节点之后才发出通知（WebSocket 广播 / 自动建单），保证不会出现「通知发了但事务回滚」。右下角灰色为人工关闭兜底：关闭后再次异常会新建事件而非复活旧事件。</div>
+</div>
+
+<h4 data-page-node-id="6ARNiKQez53zAu4pAhkydm">5A-2 Agent 复合请求端到端（交叉引用：数据流见 5B-1，调用链见 5C-2）</h4>
+<div class="figure" data-page-node-id="19v15VJItSO44CClByIE6B">
+<svg viewBox="0 0 980 400" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif" data-page-node-id="mVUBMv7vXdN8C3B3gpUOyM">
+  <defs data-page-node-id="NiHLnpWkWoqF9RyLAhAG1t"><marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" data-page-node-id="NQC2A6dbHZPCWHMxRCDROW"><path d="M0,0 L9,4.5 L0,9 z" fill="#475569" data-page-node-id="rapRhhOy3CXVxeqBI0JfX4"/></marker></defs>
+  <rect x="20" y="40" width="140" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" data-page-node-id="KGkJk1VALNbXOdevpugdxC"/><text x="90" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af" data-page-node-id="blB91hA63GYCZp91arwtTU">用户提问</text><text x="90" y="78" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="Xda9CfAHBXT3VqOQfjm6Gc">/chat 或 /chat/stream</text>
+  <rect x="200" y="40" width="150" height="52" rx="8" fill="#fff" stroke="#1e3a8a" data-page-node-id="Xa6Te8pVXUawoYcLAmRrA6"/><text x="275" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a" data-page-node-id="GIb361WLZxxOLBJSdzT4zY">Orchestrator 鉴权</text><text x="275" y="78" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="vwrVKL4tiwbe00oXB2kF32">business.currentUser()</text>
+  <polygon points="430,36 540,66 430,96 320,66" fill="#fff" stroke="#d97706" transform="translate(120,0)" data-page-node-id="U3DadXk4KJWoMrmeQ5wHwY"/><text x="550" y="62" text-anchor="middle" font-size="11" fill="#92400e" data-page-node-id="HIxZVMQ8aokQ2akjehv1D8">登录有效？</text>
+  <rect x="640" y="14" width="130" height="40" rx="8" fill="#fef2f2" stroke="#dc2626" data-page-node-id="klbKVkfa2sUs6zJ7qlB7LE"/><text x="705" y="30" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c" data-page-node-id="KjRYF2cHUCQ9PQrRAhC7IC">401 拒绝</text><text x="705" y="46" text-anchor="middle" font-size="9" fill="#7f1d1d" data-page-node-id="1eelTMG8cfsrHsEvm1CvUL">异常分支：不进入路由</text>
+  <rect x="620" y="80" width="150" height="52" rx="8" fill="#f5f3ff" stroke="#7c3aed" data-page-node-id="EZgMXC6IoHTjqUIj5IFABH"/><text x="695" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#6d28d9" data-page-node-id="Xjo7HOwQxCVlcUljqI6o9G">RouteAgent 路由</text><text x="695" y="118" text-anchor="middle" font-size="10" fill="#6d28d9" data-page-node-id="QMR6xOaAsb7smkHeLEoLNn">JSON intents（≤3）</text>
+  <polygon points="820,76 930,106 820,136 710,106" fill="#fff" stroke="#d97706" data-page-node-id="YcitJZXABN9EIRCZZFlj1F"/><text x="820" y="102" text-anchor="middle" font-size="11" fill="#92400e" data-page-node-id="W5lhnsfBfosU0XdVWqCAUA">缺必要参数？</text>
+  <rect x="800" y="160" width="160" height="44" rx="8" fill="#fffbeb" stroke="#d97706" data-page-node-id="8YgOSMpQQAFmdHwl7SZHyd"/><text x="880" y="178" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e" data-page-node-id="fcaJSvnifDIzbnC9ZUUTkm">澄清/兜底分支</text><text x="880" y="194" text-anchor="middle" font-size="9" fill="#92400e" data-page-node-id="EDCBQR6TtP73QlKl5crMBe">解析失败同样进入此分支</text>
+  <rect x="80" y="220" width="220" height="66" rx="8" fill="#f5f3ff" stroke="#7c3aed" data-page-node-id="wjOgP5obxKMEN08JbmBXcW"/><text x="190" y="242" text-anchor="middle" font-size="12" font-weight="bold" fill="#6d28d9" data-page-node-id="BcKH7APl4SFykwfIgvTZfu">Supervisor 串行编排</text><text x="190" y="258" text-anchor="middle" font-size="10" fill="#6d28d9" data-page-node-id="ZzDzO5HwxncGcA8yKLNwt2">查询→诊断→知识→巡检草稿</text><text x="190" y="274" text-anchor="middle" font-size="10" fill="#6d28d9" data-page-node-id="67EvvrPNA04HBjLvek9Bjj">证据交接 ≤6000/12000 字符</text>
+  <rect x="380" y="220" width="200" height="66" rx="8" fill="#fff" stroke="#059669" data-page-node-id="dM3jjwEvXfCkl3pOCoJuuM"/><text x="480" y="242" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857" data-page-node-id="0xACGA0X7Wrw06PUSKN8ht">ReviewAgent 结果审核</text><text x="480" y="258" text-anchor="middle" font-size="10" fill="#065f46" data-page-node-id="aQ7U5qvf79YvNs6Y3IH9DJ">PASS / NEEDS_CONFIRMATION</text><text x="480" y="274" text-anchor="middle" font-size="10" fill="#065f46" data-page-node-id="UtBcr6f22lAjktcmbdyMZK">/ REJECT（无工具、不参与路由）</text>
+  <rect x="660" y="220" width="240" height="66" rx="8" fill="#fff" stroke="#2563eb" data-page-node-id="CkeRWkPJyqWPItWCGoURVS"/><text x="780" y="242" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af" data-page-node-id="clrAawZJdfsb4ogJr9wa3k">聚合输出</text><text x="780" y="258" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="YudztTSpFvEjL2UqfQl7Kw">同步：带标题区块</text><text x="780" y="274" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="YtfRs9Rurl1QnB6Q8NUBDE">SSE：每 Agent 状态/内容/完成事件</text>
+  <rect x="300" y="330" width="380" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" data-page-node-id="xzH44LA5HtkiohqZie6cmE"/><text x="490" y="350" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c" data-page-node-id="iHmApNM5UPnJJdvwStjL9c">兜底：任一 Agent 异常</text><text x="490" y="368" text-anchor="middle" font-size="10" fill="#7f1d1d" data-page-node-id="khqJwUBrdCxQ6dPsETxleX">发送 error 事件（受控消息），Supervisor 继续后续审核/收尾，同步接口结构不变</text>
+  <line x1="160" y1="66" x2="200" y2="66" stroke="#475569" stroke-width="1.5" marker-end="url(#a2)" data-page-node-id="UbpzpCwZHcpH5HvJU2DAHU"/>
+  <line x1="350" y1="66" x2="430" y2="66" stroke="#475569" stroke-width="1.5" marker-end="url(#a2)" data-page-node-id="h1YCtxb4w1otyeVmqqdIDv"/>
+  <path d="M 585 50 L 640 36" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#a2)" data-page-node-id="CdMGi1izLtdVct6A7YgFzM"/><text x="610" y="34" text-anchor="middle" font-size="10" fill="#dc2626" data-page-node-id="LWeuKVi2mX975HJDX224HA">否</text>
+  <path d="M 600 82 L 620 96" stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#a2)" data-page-node-id="ZtTs7T37gz04KB0x50rX9d"/><text x="606" y="100" text-anchor="middle" font-size="10" fill="#047857" data-page-node-id="TkURG93Byi5WiJWEzCpMyL">是</text>
+  <line x1="770" y1="106" x2="710" y2="106" stroke="#475569" stroke-width="1.5" marker-end="url(#a2)" data-page-node-id="rQvo4A9QoAjn8nu51dw5Se"/>
+  <path d="M 840 136 L 866 160" stroke="#d97706" stroke-width="1.5" fill="none" marker-end="url(#a2)" data-page-node-id="9P86rZAERENu9hqwAyjuT2"/><text x="866" y="146" text-anchor="middle" font-size="10" fill="#92400e" data-page-node-id="yZCY73Tg5VzBdFzk68K4N3">是</text>
+  <path d="M 740 130 C 500 170 300 190 210 218" stroke="#7c3aed" stroke-width="1.5" fill="none" marker-end="url(#a2)" data-page-node-id="XFwPRd5u8TG4ZMNLUZi2In"/><text x="480" y="182" text-anchor="middle" font-size="10" fill="#6d28d9" data-page-node-id="AZaxQ1vfolg6ufPlYcBCKt">否，进入编排</text>
+  <line x1="300" y1="253" x2="380" y2="253" stroke="#475569" stroke-width="1.5" marker-end="url(#a2)" data-page-node-id="N9NDR6G5ArHMb5ZQCWhfmO"/>
+  <line x1="580" y1="253" x2="660" y2="253" stroke="#475569" stroke-width="1.5" marker-end="url(#a2)" data-page-node-id="reKq3iUrOlDU8avRPffekP"/>
+  <path d="M 300 280 L 380 330" stroke="#dc2626" stroke-width="1.2" fill="none" marker-end="url(#a2)" stroke-dasharray="5,4" data-page-node-id="ZmUmFAnhRcZ4DFyiACLehi"/>
+</svg>
+<div class="read-tip" data-page-node-id="Mujtx9HwUjvZEDKVHHee00"><b data-page-node-id="DiMriiaXhtuM0ce1RsLks0">读图说明：</b>先盯两个菱形——「登录有效？」是硬门槛，未登录直接 401，不消耗模型调用；「缺必要参数？」决定是否先澄清。紫色链路是主干：路由 → Supervisor 串行编排（最多 3 个专业 Agent，证据有界交接）→ 无工具的 ReviewAgent 审核 → 聚合输出。红色虚线是兜底：单个 Agent 失败只产生 error 事件，不中断批次，Supervisor 继续审核与收尾。</div>
+</div>
+
+<h4 data-page-node-id="XCJH2C3BtNiI1pKL6kEbLD">5A-3 巡检工单两段式确认（交叉引用：调用链见 5C-3）</h4>
+<div class="figure" data-page-node-id="y29l9iCoTi8Oq1fI2eGMU0">
+<svg viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif" data-page-node-id="WC1W0xdCF2G4E48kFQmBxd">
+  <defs data-page-node-id="AoQWOtUKhsn4SJSaZLqgCQ"><marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" data-page-node-id="0ae7MPW1HzekZzlrlUGC5n"><path d="M0,0 L9,4.5 L0,9 z" fill="#475569" data-page-node-id="aDpfw0Lqzf6OOlfSnoIbrL"/></marker></defs>
+  <rect x="20" y="100" width="150" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" data-page-node-id="ZQoAWVF4UWNMjDlXhMmyKn"/><text x="95" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#6d28d9" data-page-node-id="2661oSh8CHzBLTOKhEUAqE">InspectionAgent 草稿</text><text x="95" y="140" text-anchor="middle" font-size="10" fill="#6d28d9" data-page-node-id="Tnv9NJeKxboRzZAyNVTdSp">Redis 存储（TTL），0 次业务库写入</text>
+  <rect x="220" y="100" width="170" height="56" rx="8" fill="#fff" stroke="#2563eb" data-page-node-id="Woap7f5aPG3jdohrAiDCfO"/><text x="305" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af" data-page-node-id="oGCIfayRuPBisNDI2YZbFH">/draft 签发确认令牌</text><text x="305" y="140" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="ZI1Wcgi7L0vqWJwulCxb3q">绑定用户 · 10 分钟 · 一次性</text>
+  <polygon points="480,96 590,128 480,160 370,128" fill="#fff" stroke="#d97706" data-page-node-id="iQeGxCNrkejIVmMFHwtmRO"/><text x="480" y="124" text-anchor="middle" font-size="11" fill="#92400e" data-page-node-id="zvD9shqVgsfjv83prL5STz">用户界面二次确认？</text>
+  <rect x="380" y="200" width="200" height="46" rx="8" fill="#f8fafc" stroke="#64748b" data-page-node-id="KPGc6vYraMLZeHrHIGYt9g"/><text x="480" y="220" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155" data-page-node-id="VpAndJFXhswcVqGtkEIEkX">取消分支：不落库</text><text x="480" y="236" text-anchor="middle" font-size="9" fill="#52606d" data-page-node-id="IkmpW0ybq12EOd6FajZ9BN">令牌留待过期，不产生任何写入</text>
+  <rect x="640" y="100" width="160" height="56" rx="8" fill="#fff" stroke="#059669" data-page-node-id="YaZyJCebvESA6xmWZdmG2H"/><text x="720" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857" data-page-node-id="NmbZGm4f0MBuIvtRLUdyTL">/confirm 重新鉴权</text><text x="720" y="140" text-anchor="middle" font-size="10" fill="#065f46" data-page-node-id="GnlVcnUKNAc5KcKDwLTzFA">令牌即刻失效；Core 复核车库权限</text>
+  <rect x="830" y="100" width="130" height="56" rx="8" fill="#ecfdf5" stroke="#059669" data-page-node-id="B374O4V1vl8p0MxiNBrg9b"/><text x="895" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857" data-page-node-id="V4uHnxBQYLxw5jtIPtZzql">创建工单</text><text x="895" y="140" text-anchor="middle" font-size="10" fill="#065f46" data-page-node-id="C1S7AKq9wd0fDyDylSqE3c">初始化状态</text>
+  <rect x="720" y="200" width="200" height="52" rx="8" fill="#fff" stroke="#1e3a8a" data-page-node-id="vJvqfNDvj2oJsniLRaJlPS"/><text x="820" y="222" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a" data-page-node-id="lXwdPlDoRejZIQHRr5tA03">/submit-audit 交接 BPMN</text><text x="820" y="240" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="QIZuEdaFEPXT4dNAuXhxiB">Activiti 审批→执行→复核</text>
+  <line x1="170" y1="128" x2="220" y2="128" stroke="#475569" stroke-width="1.5" marker-end="url(#a3)" data-page-node-id="4jpGLqMC9tnnHW90ZCeOlH"/>
+  <line x1="390" y1="128" x2="370" y2="128" stroke="#475569" stroke-width="1.5" marker-end="url(#a3)" data-page-node-id="o4lDR5tlicObeXYW9OUFdR"/>
+  <path d="M 520 148 L 640 128" stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#a3)" data-page-node-id="ndbLXAwR8tqzLuUy3zmEkI"/><text x="585" y="130" text-anchor="middle" font-size="10" fill="#047857" data-page-node-id="AA6I1fwdPQqcXj3v2AgjMU">确认</text>
+  <path d="M 480 160 L 480 200" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#a3)" data-page-node-id="F2o1PQikAYXduLtamFHvmH"/><text x="495" y="182" text-anchor="middle" font-size="10" fill="#64748b" data-page-node-id="corgl3piFmmlkEblERWniw">取消</text>
+  <line x1="800" y1="128" x2="830" y2="128" stroke="#059669" stroke-width="1.5" marker-end="url(#a3)" data-page-node-id="SCobTJumOuL6JnRslwW60q"/>
+  <path d="M 895 156 C 895 190 860 200 922 200 L 922 226" stroke="#1e3a8a" stroke-width="1.5" fill="none" marker-end="url(#a3)" transform="translate(-102,0)" data-page-node-id="OCuyWpYsmQ025jqB0FPkDT"/>
+</svg>
+<div class="read-tip" data-page-node-id="ONxAuxLYZgJAP1szzVbyWu"><b data-page-node-id="MWBTU6pa4zMVPX87DJOfHS">读图说明：</b>横向从左到右读。要点：① 草稿阶段只写 Redis（TTL + 确认锁 + 结果缓存），取消分支完全不落业务库；② 菱形是唯一的写入闸门——确认动作绑定具体草稿与一次性令牌，过期/换人/重复使用都会被拒；③ 创建走 Core 幂等接口（唯一 order_no 屏障），重复确认不多单；创建后仍需显式 submit-audit 才进入 Activiti 审批，审批人、车库范围由 Core 再次校验，模型全程没有写权限。</div>
+</div>
+
+<h3 data-page-node-id="VaBDz5tQkey43yToOhjdpM">5B. 数据流视角</h3>
+
+<h4 data-page-node-id="UvlHrh5v1yPShfhZT2uXDD">5B-1 Agent 复合请求数据流（交叉引用：业务流程见 5A-2）</h4>
+<div class="figure" data-page-node-id="Y8wffe02D5P1AlNnEOFS2p">
+<svg viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif" data-page-node-id="VlwtWuU57ykKmDFO6KEDxU">
+  <defs data-page-node-id="h8xPjGjpjZ25ctNp5gjHBe"><marker id="b1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" data-page-node-id="1xoSVecKA33GmRq1qkARkE"><path d="M0,0 L9,4.5 L0,9 z" fill="#475569" data-page-node-id="sLL1q1LW2j6yGzN4yBtuZg"/></marker></defs>
+  <rect x="15" y="120" width="130" height="70" rx="8" fill="#eff6ff" stroke="#2563eb" data-page-node-id="qRzswMbx7mw8rSa3UzQYar"/><text x="80" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af" data-page-node-id="gpzRT1tGuSlKcwRdxtZAP9">浏览器</text><text x="80" y="164" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="BqAGcy0bKWnDTnsBn0Twlv">问题文本</text><text x="80" y="180" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="z9G6DKG9zoDgDEEOuj50eq">+ JWT（请求头）</text>
+  <rect x="205" y="120" width="150" height="70" rx="8" fill="#f5f3ff" stroke="#7c3aed" data-page-node-id="ICV2UfpgSWBXf1lLfP47kL"/><text x="280" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="#6d28d9" data-page-node-id="6FcdLsG7N8wHfiJ7ZFCaCP">Agent :8090</text><text x="280" y="158" text-anchor="middle" font-size="10" fill="#6d28d9" data-page-node-id="7WTFkTDRXmG7iWiijJsJDR">ToolContext 注入凭据</text><text x="280" y="174" text-anchor="middle" font-size="10" fill="#6d28d9" data-page-node-id="FTlx1oE9xaEKJqGCf9cDKK">parkops.authorization</text>
+  <rect x="415" y="30" width="170" height="60" rx="8" fill="#f8fafc" stroke="#64748b" data-page-node-id="a75QhUv5jN9K6bukDRlTUs"/><text x="500" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155" data-page-node-id="uAuFNCgYPTaABWQFm0t5Om">DashScope LLM</text><text x="500" y="70" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="uZUy5SVWdva4BNwevlWhCm">入：提示词+问题+工具schema</text>
+  <rect x="415" y="120" width="170" height="70" rx="8" fill="#ecfdf5" stroke="#059669" data-page-node-id="3bYG2NwBm3RKwz1jvDmw1B"/><text x="500" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857" data-page-node-id="3dXqiNQHAd8a7478vl1stX">MCP Server :8091</text><text x="500" y="158" text-anchor="middle" font-size="10" fill="#065f46" data-page-node-id="LpcVIXRvhwQ9vDT3QS4TAF">CallToolRequest.meta</text><text x="500" y="174" text-anchor="middle" font-size="10" fill="#065f46" data-page-node-id="oT8W2cRFyxPhN2omVLvSgv">携带 Bearer（非模型参数）</text>
+  <rect x="655" y="120" width="150" height="70" rx="8" fill="#fff" stroke="#1e3a8a" data-page-node-id="KyhZsrDMcfEARPc695YACT"/><text x="730" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a" data-page-node-id="ue6XjBT9OhB9b2EiTJbqgx">Core :8080</text><text x="730" y="158" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="D8yqhZNq4mJvmEYMDC8xQq">JWT 校验+车库范围</text><text x="730" y="174" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="a7TLD8Md4nWCC2VrRw0OL5">/business/* 只读接口</text>
+  <rect x="855" y="120" width="110" height="70" rx="8" fill="#f8fafc" stroke="#64748b" data-page-node-id="Ub1KcGYSYvpEDP4YXghQ00"/><text x="910" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155" data-page-node-id="1i7QoNFqT3hqz3B6c7whiI">MySQL</text><text x="910" y="168" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="HWLQvMXV3TYjCWTQVvYTqS">garage_id IN(...)</text>
+  <rect x="205" y="240" width="380" height="60" rx="8" fill="#fff" stroke="#2563eb" data-page-node-id="1s9hAsU5MeSvYI12YEGs8u"/><text x="395" y="262" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af" data-page-node-id="aOSJFpTH6ZtvnmNHVEHxCY">出口数据形态</text><text x="395" y="282" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="IrGOL74C2W88D2NrOhjplj">同步 AgentResponse（分区块文本）/ SSE AgentStreamEvent（status/content/done/error + durationMs）</text>
+  <line x1="145" y1="150" x2="205" y2="150" stroke="#475569" stroke-width="1.5" marker-end="url(#b1)" data-page-node-id="ErFgEooXMQjy3mDZrKOSn9"/><text x="175" y="140" text-anchor="middle" font-size="9" fill="#475569" data-page-node-id="3lZq63nvgJpUFLuAZBNjlt">/agent-api 透传</text>
+  <path d="M 330 125 L 415 70" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#b1)" data-page-node-id="KlsludlVAplq1KQCtBod2q"/><text x="370" y="86" text-anchor="middle" font-size="9" fill="#64748b" data-page-node-id="9dkocx6VNWNKgEz4Wv2dxT">路由/生成</text>
+  <line x1="355" y1="155" x2="415" y2="155" stroke="#059669" stroke-width="1.5" marker-end="url(#b1)" data-page-node-id="ipTi0RXFx3cbN8xIDiZCNa"/><text x="385" y="145" text-anchor="middle" font-size="9" fill="#047857" data-page-node-id="9AbsComHCXXzezk74d2YBz">SSE 协议</text>
+  <line x1="585" y1="155" x2="655" y2="155" stroke="#475569" stroke-width="1.5" marker-end="url(#b1)" data-page-node-id="5aaVYNukPPsYK0dVUAHGRy"/><text x="620" y="145" text-anchor="middle" font-size="9" fill="#475569" data-page-node-id="k93NGWGj2C9NGYc8cSyJMj">HTTP+Bearer</text>
+  <line x1="805" y1="155" x2="855" y2="155" stroke="#475569" stroke-width="1.5" marker-end="url(#b1)" data-page-node-id="OfbvFi7A305fro7OuSW9Lj"/>
+  <path d="M 280 190 L 320 240" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#b1)" data-page-node-id="ZCdwDGMotLPEiOccLBfg6Z"/>
+</svg>
+<div class="read-tip" data-page-node-id="7adgED2TEhlbgsz3WXBMGu"><b data-page-node-id="eQ7fzHxJVoOmt8HzVsMk01">读图说明：</b>沿箭头跟踪两种数据形态：① <b data-page-node-id="7FCLZfcOjZNtPvTjJ82VnQ">凭据</b>（JWT→ToolContext→MCP meta→HTTP Authorization 头）始终在「控制面」流动，从不进入模型可见的工具参数；② <b data-page-node-id="kkfuTor8xBOglwujGvzsho">业务数据</b>（MySQL→Core→MCP→Agent）以 JSON rows 形态回流，被截断为有界证据后再交给 LLM 组织语言。出口处同步与 SSE 是两种封装但共用同一编排与校验逻辑。</div>
+</div>
+
+<h4 data-page-node-id="gT00u1AJHjT608UmpmM5Ou">5B-2 知识检索 RAG 数据流（交叉引用：调用链见 5C-4）</h4>
+<div class="figure" data-page-node-id="tw90sFgp4wEom0C2EH0ygx">
+<svg viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif" data-page-node-id="BjeWAedKZxlThmA4dKaIeh">
+  <defs data-page-node-id="hOTvW11v4qrUwvWU6QoHCD"><marker id="b2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" data-page-node-id="AtwAR7upxmM5xWZtRz5jZp"><path d="M0,0 L9,4.5 L0,9 z" fill="#475569" data-page-node-id="miV6WmcOuNVcv7nLTYzdts"/></marker></defs>
+  <rect x="15" y="110" width="140" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" data-page-node-id="QzEc1MS9oKhvYFyWkUjvJT"/><text x="85" y="132" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af" data-page-node-id="z3J17AJBE9xe95Yzmu68mH">searchKnowledge(问题)</text><text x="85" y="150" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="VFBrYwVjVct25ji8jKmGMs">MCP 工具 / 本地工具</text>
+  <rect x="210" y="110" width="180" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" data-page-node-id="mN1CzPW7MZTmWEOHyIjqxj"/><text x="300" y="132" text-anchor="middle" font-size="12" font-weight="bold" fill="#6d28d9" data-page-node-id="G553waY22GV1Bmnk1uJV7U">LocalKnowledgeBase</text><text x="300" y="150" text-anchor="middle" font-size="10" fill="#6d28d9" data-page-node-id="jgYC5LK91Rp8txstqvbAYw">按 PARKOPS_KNOWLEDGE_MODE 分派</text>
+  <rect x="450" y="20" width="200" height="52" rx="8" fill="#fff" stroke="#059669" data-page-node-id="3K2AbVtpQWBcnaGp0VsaOd"/><text x="550" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857" data-page-node-id="X4Li51EklXUr54iUSoI3ge">ELASTICSEARCH：kNN 召回</text><text x="550" y="60" text-anchor="middle" font-size="10" fill="#065f46" data-page-node-id="Q20iyWgbeoBE0p87nN9zNG">dense_vector · text-embedding-v4</text>
+  <rect x="450" y="90" width="200" height="52" rx="8" fill="#fff" stroke="#059669" data-page-node-id="d3ZIkboZg6U7KBrzW1vwHn"/><text x="550" y="112" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857" data-page-node-id="VNS2stHv4D4NBbe7HHtGDg">VECTOR：内存向量余弦</text><text x="550" y="130" text-anchor="middle" font-size="10" fill="#065f46" data-page-node-id="irF0KZiQ6Gvcy14lUBdRzK">重启重建 · 维度校验</text>
+  <rect x="450" y="160" width="200" height="52" rx="8" fill="#fff" stroke="#2563eb" data-page-node-id="ZUJJBsdjyNMHagyNxdb52y"/><text x="550" y="182" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af" data-page-node-id="nRW1khoMT4XAvYld5LTw7G">LEXICAL：词法打分（兜底）</text><text x="550" y="200" text-anchor="middle" font-size="10" fill="#52606d" data-page-node-id="jE6Rv2G8PZ2hknYUG9yfJa">同义词扩展 · 标题/章节权重</text>
+  <rect x="450" y="238" width="200" height="46" rx="8" fill="#f8fafc" stroke="#64748b" data-page-node-id="kSVjzPVmckZ2eXpFpCfzwD"/><text x="550" y="258" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155" data-page-node-id="buod0G7zcEZeTqxe4Q2ZGL">外部目录增量刷新（可选）</text><text x="550" y="274" text-anchor="middle" font-size="9" fill="#52606d" data-page-node-id="6fV2XL9omqGaBYgrsSHNlE">增删改检测，失败保留旧索引</text>
+  <rect x="730" y="110" width="230" height="56" rx="8" fill="#fff" stroke="#d97706" data-page-node-id="MBYpvCfCyNDI2l6FrcK34F"/><text x="845" y="132" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e" data-page-node-id="Xs6mvHfn1TNd3IM613XX7d">统一输出契约</text><text x="845" y="150" text-anchor="middle" font-size="10" fill="#92400e" data-page-node-id="EsGtyUz42fuOmB5kIwpu1J">citation(来源+版本) · matchedTerms · 确定性排序</text>
+  <line x1="155" y1="138" x2="210" y2="138" stroke="#475569" stroke-width="1.5" marker-end="url(#b2)" data-page-node-id="bEqtRQQWJrh1qW2KJMCm4z"/>
+  <path d="M 390 125 L 450 55" stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#b2)" data-page-node-id="bFECKuivc06HlbzKIuvP7g"/>
+  <path d="M 390 138 L 450 120" stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#b2)" data-page-node-id="KnAsS0goDA219NF6u0DZQC"/>
+  <path d="M 390 150 L 450 182" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#b2)" data-page-node-id="h5SRpJojny6RErO1vb43UN"/>
+  <line x1="650" y1="138" x2="730" y2="138" stroke="#d97706" stroke-width="1.5" marker-end="url(#b2)" data-page-node-id="9OpHDXJPhNUoyOR6g0ccIV"/>
+  <path d="M 550 72 L 545 88" stroke="#dc2626" stroke-width="1.2" fill="none" marker-end="url(#b2)" stroke-dasharray="4,3" data-page-node-id="sBk2Csmjiiw23EoFHqOHt4"/><text x="600" y="82" font-size="9" fill="#dc2626" data-page-node-id="69T8iFj7rzraAFlUl6361S">失败/为空回退</text>
+  <path d="M 550 142 L 550 158" stroke="#dc2626" stroke-width="1.2" fill="none" marker-end="url(#b2)" stroke-dasharray="4,3" data-page-node-id="7zFFOhGPt93CwVWkiE3IFg"/>
+</svg>
+<div class="read-tip" data-page-node-id="eKtflrHo9pNAgavqiRwuSE"><b data-page-node-id="klDgcbw0KyXegSnw1WGYvd">读图说明：</b>中间紫色节点是分发器，按配置走三条检索路径之一（或 hybrid 融合）。红色虚线是关键设计：上面两条路径失败、未配置或返回空，都自动降级到词法检索，且三种路径输出同一种数据契约（右侧黄色节点），所以 Agent 和 MCP 工具完全不感知底层用了哪种实现。</div>
+</div>
+
+<h3 data-page-node-id="V8mUbDxYXs0gUucsaW8FCI">5C. 调用链视角</h3>
+<h4 data-page-node-id="D2HOnwEHSEvHNLR2SxFDAp">5C-1 告警事件（交叉引用：流程见 5A-1）</h4>
+<pre data-page-node-id="JpiC7x9xYSFBJIuJP58CKb"><code data-page-node-id="wc32Gzdl4VMyiTsVbFwg5Z">HardwareApiController#report (Core, /api/hardware, API Key)
+  → BusSensorDataServiceImpl#saveSensorData → #evaluateAlarmLevel（阈值/烟感判定）
+  → BusSensorMapper#lockById（SELECT ... FOR UPDATE）
+  → AlarmEventService#record（合并 | 恢复 | 新建；唯一索引兜底）
+  → ApplicationEventPublisher#publishEvent(AlarmLifecycleChanged)
+  → [AFTER_COMMIT] IncidentAutomationCoordinator#afterAlarmCommit（自动建单/派单）
+  → [afterCommit] ParkingWebSocketServer#broadcastPayload → SocketAccess#allowed（逐连接校验）→ 前端</code></pre>
+<h4 data-page-node-id="ZXqOBYNs1fFkfEP8eKgGdi">5C-2 Agent 复合请求（交叉引用：流程见 5A-2，数据流见 5B-1）</h4>
+<pre data-page-node-id="fl3PYmYU8FMoXyEdGHSBgQ"><code data-page-node-id="Nf0OCcxhXXwOPz4IzDJNWS">AgentController#chat / #chatStream (packing-agent, /api/agent)
+  → ParkingWorkflowOrchestrator#prepare → ParkingBusinessClient#currentUser（鉴权，401 短路）
+  → RouteAgent#route → RouteDecisionParser#parse（JSON intents / 澄清兜底）
+  → AgentSupervisor#process（≤3 串行，AgentTaskContext 证据交接）
+     → OperationQueryAgent / DeviceDiagnosisAgent / KnowledgeAgent / InspectionAgent
+     → AbstractAgent#request（ToolContext 注入 Bearer）
+     → LOCAL: ParkingQueryTools / ParkingDiagnosisTools → ParkingBusinessClient#requireBearer → Core /business/*
+     → MCP : AuthorizedMcpToolCallback → MCP Server ParkingReadOnlyMcpTools → McpAuthorizationFilter
+             → ParkingCoreClient（RestClient）→ Core（JwtAuthenticationTokenFilter + GarageAccess）
+  → ReviewAgent#review（PASS / NEEDS_CONFIRMATION / REJECT）
+  → 聚合 AgentResponse 或 SSE AgentStreamEvent（status/content/done/error, durationMs）</code></pre>
+<h4 data-page-node-id="3PK9ypZvmJ0icrxg8i205g">5C-3 巡检工单确认（交叉引用：流程见 5A-3）</h4>
+<pre data-page-node-id="xJl7oJVqKhnH4W9HdEmj1s"><code data-page-node-id="DSoxjH2dKNQpKYd0FWto8p">InspectionController#draft → InspectionWorkflowService#createDraft（Redis 草稿 TTL + 一次性令牌 10min）
+InspectionController#confirm → #confirm（重新鉴权 + Redis 确认锁 + 校验令牌）→ Core
+  → /business/inspectionOrder/confirmed-create（唯一 order_no 幂等屏障）
+  → BusInspectionOrderServiceImpl（车库/状态/必填复核，事务创建）→ 关联 ops_alarm_resolution + 缓存确认结果
+InspectionController#submitAudit → Core BusInspectionOrderServiceImpl#submitAudit
+  → Activiti startProcessInstanceByKey（bpmn/bus_device_inspection.bpmn20.xml）</code></pre>
+<h4 data-page-node-id="e3Kj6qCEcxKayRkTlIdn9W">5C-4 知识检索（交叉引用：数据流见 5B-2）</h4>
+<pre data-page-node-id="R8ncKTgGjuXmWoVsvNDitN"><code data-page-node-id="hQfNZeGFBeoKJD91NOP7U6">KnowledgeReadOnlyMcpTools#searchKnowledge / KnowledgeAgent
+  → LocalKnowledgeBase#search
+     ├─ ELASTICSEARCH → ElasticsearchKnowledgeVectorStore（bulk/kNN）
+     ├─ VECTOR → DashScopeKnowledgeEmbeddingClient（text-embedding-v4，内存余弦）
+     └─ LEXICAL（默认/回退）→ 关键词+同义词+权重打分
+  → KnowledgeResult{citation, matchedTerms, source, version} → 提示词要求引用 citation</code></pre>
+</section>
+
+<!-- ============ 4A 简历亮点面试拆解 ============ -->
+<section id="s4a">
+<h2>4A. 简历亮点面试拆解：知识点、实现流程与追问</h2>
+<p class="read-tip"><b>复习方法：</b>先背“一句话回答”，再按流程解释实现，最后用取舍与边界应对追问。RAG 在本项目仅作为知识问答和评测断言背景，不重复另一项目的检索亮点。</p>
+
+<div id="s4a-1" class="hl-card"><h4>4A-1 多 Agent 编排：意图路由 + Supervisor 调度</h4>
+<p><b>一句话回答：</b>RouteAgent 将自然语言转换成受约束的 JSON 意图，Supervisor 按业务依赖串行调度专业 Agent；上游结果以有界“证据线索”交给下游，避免自由互调造成上下文膨胀和权限风险。</p>
+<p><b>知识点：</b>Router、Supervisor、Agent 注册表、结构化输出、工作流编排、请求级上下文、串行依赖、错误隔离。</p>
+<pre><code>用户问题 → AgentController / WorkflowOrchestrator（鉴权、会话、统计）
+→ RouteAgent（intents / missingParameters / clarification）
+→ RouteDecisionParser（代码块剥离、失败兜底、未知回退、超限澄清）
+→ AgentSupervisor（最多 3 个意图，按依赖串行）
+→ 运营查询 / 设备诊断 / 知识 / 巡检 Agent
+→ AgentTaskContext（单结果 ≤6000 字符、总上下文 ≤12000 字符）
+→ 诊断、巡检或复合请求追加 ReviewAgent → 聚合响应或 SSE</code></pre>
+<p><b>设计取舍：</b>设备诊断依赖设备查询结果，巡检又依赖诊断结论，所以先保证串行可审计。未采用 Agent 自由互调，也未让模型决定写库；代价是当前不做无依赖分支并行。</p>
+<p><b>追问答法：</b>上下文限制是为了控制 token、延迟和错误传播，并标记为证据而非用户指令；只有无数据依赖的只读分支才适合局部并行。</p>
+<div class="evi"><b>实现证据：</b><code>RouteAgent</code>、<code>RouteDecisionParser</code>、<code>AgentSupervisor</code>、<code>AgentTaskContext</code>及对应测试。</div></div>
+
+<div id="s4a-2" class="hl-card"><h4>4A-2 模型调用：Fast Path + 分层审核</h4>
+<p><b>一句话回答：</b>确定性只读请求先由规则路由识别，直接查业务数据；复杂请求才进入完整 Agent 链路，并按风险决定是否追加 ReviewAgent。</p>
+<pre><code>请求 → DeterministicQueryRouter
+命中 → FastPathExecutor → 只读工具 → 结构化结果 → 直接返回
+未命中 → RouteAgent → 专业 Agent → 按复杂度 ReviewAgent → 返回
+两条路径统一记录 modelCalls、toolCalls、durationMs、fastPathHit</code></pre>
+<p>车位、设备状态/数量、活动告警以及知识版本/章节/原文直返属于 Fast Path 候选。MySQL 已能给出确定答案，LLM 不会增加事实准确性，反而增加 token、延迟和幻觉风险。Fast Path 只接受参数明确、可验证、只读的请求；复杂推断、缺参澄清、诊断和巡检建议必须回到 Agent 链路。</p>
+<div class="evi"><b>实现证据：</b><code>DeterministicQueryRouter</code>、<code>FastPathExecutor</code>和请求统计事件；简单只读请求跳过 ReviewAgent。</div></div>
+
+<div id="s4a-3" class="hl-card"><h4>4A-3 流式对话：SSE 分阶段推送 + 会话恢复</h4>
+<p><b>一句话回答：</b>同一套编排逻辑通过 SSE 包装成事件流，逐 Agent 推送状态、内容和耗时；Redis 负责快速读写，MySQL 负责可靠留存，取消时保存已生成部分并标记取消态。</p>
+<p><b>事件协议：</b><code>status</code> 表示阶段开始，<code>content</code> 推送增量内容，<code>done</code> 携带阶段耗时，<code>error</code> 表示失败，另记录模型/工具/Fast Path 统计。</p>
+<pre><code>chatStream → 校验用户与会话 → 注入历史（最多 80 条 / 12000 字符）
+→ status → Agent 执行并发送 content → done
+→ 正常保存 assistant；取消/断连保存已生成内容并标记 cancelled</code></pre>
+<p>SSE 适合服务端单向文本流和自动重连；WebSocket 继续用于停车场告警广播。同步接口与流式接口共用 Supervisor，避免两套业务逻辑漂移；Fast Path 不额外触发标题模型。</p>
+<div class="evi"><b>实现证据：</b><code>status/content/done/error</code> 协议、Redis + MySQL 双层会话、取消标记和历史上下文上限。</div></div>
+
+<div id="s4a-4" class="hl-card"><h4>4A-4 Tool Calling：LOCAL/MCP 双模式 + 权限透传</h4>
+<p><b>一句话回答：</b>模型只选择工具和填写业务参数，权限始终由 Core 裁决；工具可本地调用，也可经 MCP Server 调用，配置切换不改变 Agent 契约。</p>
+<pre><code>LLM 选工具（参数不含凭据）
+LOCAL：@Tool → ParkingBusinessClient → Core 用户/车库权限校验
+MCP：AuthorizedMcpToolCallback → ToolContext → meta → HTTP Authorization
+→ MCP Filter → Core → 返回只读业务数据 → Agent 组织答案</code></pre>
+<p>JWT/Bearer 放在请求级 ToolContext 和元数据中，不进入模型可见参数；7 个工具全部只读，MCP 匿名调用拒绝，Core 再次校验范围。项目修复了 Spring AI 1.1.2 默认转换器丢弃 <code>CallToolRequest.meta</code> 的问题：排除默认自动配置，手工构造带 ToolContext 的工具规格，并在回调边界双保险注入。LOCAL 模式作为低延迟回退和联调基线。</p>
+<div class="evi"><b>实现证据：</b><code>PARKOPS_TOOL_MODE=LOCAL/MCP</code>、<code>AuthorizedMcpToolCallback</code>、<code>McpAuthorizationFilter</code>及 MCP 冒烟验证。</div></div>
+
+<div id="s4a-5" class="hl-card"><h4>4A-5 评测中心：固定用例 + 批量异步 + 配置热部署</h4>
+<p><b>一句话回答：</b>把 Agent 当作可回归的软件系统，固定用例、异步执行真实链路、自动评分；运行保存配置快照，Prompt、模型参数和工具模式按 60 秒刷新，配置源异常时保留上一份有效配置。</p>
+<p>14 条用例覆盖路由、内容、RAG 引用、参数澄清、安全边界和异常场景 6 类。断言包括预期 Agent、关键词/禁词、参数澄清、越权、引用、无答案和耗时；RAG 只作为引用断言。</p>
+<pre><code>管理端选用例 → 创建 evaluation run（配置快照）
+→ AgentEvaluationService 异步执行真实链路
+→ 保存 case/run/result（输入、输出、断言、耗时、得分）
+→ 聚合通过率 → 前端轮询运行状态和失败样例</code></pre>
+<p>“通过率接近 100%、平均耗时 10 秒级”仅指当前固定评测集，不等同于生产 SLA；面试时应主动区分离线回归结果和线上观测。</p>
+<div class="evi"><b>实现证据：</b><code>AgentEvaluationController</code>、<code>AgentEvaluationService</code>、<code>agent_evaluation_case/run/result</code>及管理端评测页面。</div></div>
+
+<div id="s4a-6" class="hl-card"><h4>4A-6 延伸亮点：受控写入（AI 草稿 + 人工确认）</h4>
+<p>可作为加分回答：AI 只生成 Redis 草稿，签发绑定用户且 10 分钟有效的一次性确认令牌；确认时重新鉴权，经确认锁、结果缓存和 Core 业务唯一索引后才创建工单，并保留原审批流程。重复确认和网络重试不会重复建单。</p></div>
+</section>
+
+<!-- ============ 6 Bug ============ -->
+<section id="s6" data-page-node-id="nZ8Tu3J5pGW0samjNUM1n8">
+<h2 data-page-node-id="hAzOdD24nnVYDiXUD80oBT">6. 有价值的 Bug 与修复</h2>
+
+<div class="hl-card" data-page-node-id="QcHWkMdvQYFLMqkqtZ8FBh">
+<h4 data-page-node-id="CpiONClsj5yMh4gcgcdRVP">B1. Spring AI 1.1.2 MCP Server 默认工具转换器丢弃 CallToolRequest.meta，导致 Bearer 凭据丢失 <span class="badge b-warn" data-page-node-id="h1yPnVy91VIIzMEsNIQPlH">P1</span></h4>
+<p data-page-node-id="DNloNAlDOxMnO4qQ75rYcX"><b data-page-node-id="qkxoCi58ZvbWam2btbij3k">现象：</b>复合请求中 MCP 业务工具反复报鉴权缺失；模型可见参数与协议握手均正常，仅 Server 侧取不到登录凭据。</p>
+<p data-page-node-id="0nT1RFgX7DM9nkLnVRY38q"><b data-page-node-id="jgiWuGDlNv6ECkwdl5gPAG">根因：</b>Spring AI 1.1.2 的 <code data-page-node-id="1tuB2Ca8DrGIfEfogSfY8C">ToolCallbackConverterAutoConfiguration</code> 在把 MCP 工具请求转为内部调用时丢弃了 <code data-page-node-id="7HzoCUIDpTO8CEumKXZrxX">CallToolRequest.meta</code>，而 Bearer 正是设计为经 meta 透传的——框架默认实现破坏了「凭据走元数据而非工具参数」的契约。属于「依赖框架的默认行为与设计契约冲突」的架构层问题。</p>
+<p data-page-node-id="xz9pERVjwLZKKYJJNJmdyl"><b data-page-node-id="YSJVHcwdkYT87DUxqfG4N0">修复：</b>排除默认自动配置，由项目配置手工创建带请求级 <code data-page-node-id="D8DvDHIPkgvIzgqYtGXylm">ToolContext</code> 的 <code data-page-node-id="jzCcDF94lIZskVKk6eQy8c">SyncToolSpecification</code>；Agent 侧再加 <code data-page-node-id="PQ8WITHVFvEt6UTcJnn1Bl">AuthorizedMcpToolCallback</code> 在回调边界补注入（DashScope 不保证保留 toolContext），双保险。</p>
+<p data-page-node-id="T0KGhC1vUrb247cWGPrmzA"><b data-page-node-id="FRuJsM25Fs2CxCw1ghV0nn">同类预防：</b>① 凡依赖框架「自动透传」语义的链路，必须写协议级冒烟脚本验证端到端（本项目 <code data-page-node-id="qtFqECdQZHXDBbku9BJ6oW">smoke-mcp.cjs</code> 不依赖模型 Key，直接握手+带 Bearer 调用）；② 第三方 Starter 的自动配置列入升级评审清单；③ 关键契约（凭据、租户、追踪 ID）优先显式传递而非依赖框架默认值。</p>
+<div class="evi" data-page-node-id="sizyTBARxKBW0PfVBMMDFD"><b data-page-node-id="svqKlasP54lKKZMzfSO2gJ">证据：</b>实施记录第十九阶段；packing-agent MCP Server 配置类与 <code data-page-node-id="M2mxBl4NJh5AS4kGvbhYFO">tools/AuthorizedMcpToolCallback.java</code>；修复后真实复合验收 SSE 268 事件、Core 日志确认各查询实际执行。↔ 关联亮点 4.4。</div>
+</div>
+
+<div class="hl-card" data-page-node-id="EUt4BRJU8RsH8GctjtYR7u">
+<h4 data-page-node-id="dkzqhSM0luEkz8o6sMv3Dz">B2. 传感器采样接口固定 LIMIT 500 与分页插件重复拼接导致 HTTP 500 <span class="badge b-warn" data-page-node-id="4N12L0AtfJRqCTb4FSH1Sp">P2</span></h4>
+<p data-page-node-id="OhxYBH5JrmLDQcvdIVGhGR"><b data-page-node-id="b9jkCsX8BTBqwjGTKPJW5q">现象：</b>阶段 17 联调时，带真实传感器 ID 调用采样查询接口返回 500。</p>
+<p data-page-node-id="Gx4lVz1dEu6bP7dvEMq09Y"><b data-page-node-id="EjHETaE7itX55kAXvs79Tr">根因：</b>服务层 SQL 手写固定 <code data-page-node-id="5ndpSC1gicWe2a7CQJBRVb">LIMIT 500</code>，而 MyBatis 分页插件对同一查询又自动拼接分页子句，两个 LIMIT 叠加生成非法 SQL。</p>
+<p data-page-node-id="eb8JGKFb6BEp7byE1VzfXP"><b data-page-node-id="sHOYB7riOvBC0XGzsVMv3D">修复：</b>移除手写固定 LIMIT，分页统一交由分页插件处理，Core 重建后同会话冒烟通过（返回真实 1 条采样）。</p>
+<p data-page-node-id="ZbkRWgEPGPmpVOAFNJXUXo"><b data-page-node-id="Sr75VZUJxjf2cJrplJIXb5">同类预防：</b>分页只能有一个权威来源；手写 SQL 加 LIMIT 前检查方法是否已走分页插件；接口级冒烟要覆盖「真实 ID 的二级范围查询」，只测列表首层接口覆盖不到此类拼接冲突。</p>
+<div class="evi" data-page-node-id="TovmOUb7i9u5AB4KbAqztZ"><b data-page-node-id="nbuL3dO5v9C4op9TLzeIyO">证据：</b>实施记录第十七阶段；scripts/smoke-mcp.cjs。</div>
+</div>
+
+<div class="hl-card" data-page-node-id="H5FjzKeWk2LhfHLv7IE1hO">
+<h4 data-page-node-id="8ot73XOUnFKG8a3kifrLcC">B3. Windows 进程环境变量缺失导致构建 DNS 解析失败 + 中文临时目录导致 Surefire fork 失败 <span class="badge b-warn" data-page-node-id="937vcg7OTggqlcdizbBm1f">P2</span></h4>
+<p data-page-node-id="PKEtrui0gt0zlLpUGA3KIy"><b data-page-node-id="yJnVn0PTlG8hWnEU3LnxzY">现象：</b>① 构建期 Node/Maven DNS 查询返回 <code data-page-node-id="DMMz8HWjrFpBe7qOPmQoqn">EAI_FAIL</code>，被误判为仓库或网络故障；② 网络恢复后 Surefire 子进程启动失败，报跨盘 classpath 根目录不一致、Jansi 加载错误。</p>
+<p data-page-node-id="UkFGb66Y6HAubzgrA8n5g3"><b data-page-node-id="F2hwXRItVjsyqafvrOP7gt">根因：</b>① 当前 shell 进程 <code data-page-node-id="ciHmfScCDydtcdY8dCOCec">SystemRoot/windir/ComSpec</code> 为空、PATH 缺 System32——是进程级环境问题而非系统 DNS 故障；② 默认临时目录在 C 盘中文用户名路径下，旧 JDK 对中文类路径解析失败。</p>
+<p data-page-node-id="pNI2NHuJTkqv5Sy5sD8fEv"><b data-page-node-id="9245FqCQrv5ht5UJXNvle1">修复：</b><code data-page-node-id="kBzy888y1qmA8lZiu3hl1x">scripts/build-core.ps1</code> 加入进程级环境修复（不改系统 DNS/hosts/全局 settings），并新增 <code data-page-node-id="EbcgTYp31cLvxBe28pD7rz">-BuildTempDirectory</code> 指定仓库同盘 ASCII 临时目录（<code data-page-node-id="t5gPIYDmXiMEwt7M5mb50p">D:/dev/parkops-build-tmp</code>）；修复后完整 <code data-page-node-id="Fp96ej92vgLaPXLXgRFMVl">clean verify</code> 通过（31 项测试，2026-09-17）。</p>
+<p data-page-node-id="Eq6kcOc9E73TBvHeDVDm69"><b data-page-node-id="RoJ6ea1GU1PYYzHeWhKuHh">同类预防：</b>构建脚本自检运行环境前置条件；所有路径（临时目录、本地仓库）保持 ASCII；「环境类失败」先怀疑进程环境再怀疑外部服务，避免错误归因导致的无效操作。</p>
+<div class="evi" data-page-node-id="4GPhNXELPOusvVOUApy78D"><b data-page-node-id="uRIEC7UiZLqCZuDRRNWrqc">证据：</b>实施记录「构建环境修复」；scripts/build-core.ps1。</div>
+</div>
+</section>
+
+<!-- ============ 7 设计模式与安全 ============ -->
+<section id="s7" data-page-node-id="wq6sl3XM35t8r9pRU64IBy">
+<h2 data-page-node-id="1TsVY52Q4ICnRAYpmQqAh0">7. 设计模式与技术要点总结</h2>
+<table data-page-node-id="lA2wcvHVQz6kwra7pbADp1">
+<tr data-page-node-id="O2dlSx0skEnaM32DQgQf8H"><th data-page-node-id="PUvZBsQ6rEY8WfcQUGC0sx">模式</th><th data-page-node-id="psHcsbtdAkHsCxtsVdzKmX">应用位置</th><th data-page-node-id="HtrhY0wNZ14uRCACIZFqG6">解决什么问题</th></tr>
+<tr data-page-node-id="NIEn09fVK5Qgi2QYeGkWRP"><td data-page-node-id="kLbgWWXBDCD2HVq448s5LU">注册表 + 策略</td><td data-page-node-id="V7jxDiRrCC8bXOxmY8DQ42"><code data-page-node-id="aU5lLExdk9he0pp4pHeWjq">AgentSupervisor</code> 的专业 Agent 注册表；<code data-page-node-id="TFpIzmtqH3rJZUaZsFfFdb">LocalKnowledgeBase</code> 的 LEXICAL/VECTOR/ELASTICSEARCH 分派</td><td data-page-node-id="m5BJPJwULXx01EHRTf7SCb">新增 Agent 类型或检索实现不改动编排主流程；运行期按配置切换策略</td></tr>
+<tr data-page-node-id="OxHuGWcUz7OKoBcQBm12qM"><td data-page-node-id="mwrbebrJMaJhV3fINj6q68">模板方法</td><td data-page-node-id="xFXfMHYyaWf8fZYV5Wp01r"><code data-page-node-id="ZB807oWV0ZXSfJBrP5OtvG">AbstractAgent</code>（凭据注入 ToolContext、请求骨架），子类实现各自提示词与工具集</td><td data-page-node-id="KuSZUR0A31tZqFpphdA4mV">统一安全注入点，子类无法遗漏凭据处理</td></tr>
+<tr data-page-node-id="6P6P0b8vdcSFHi5mbNUVkk"><td data-page-node-id="MQTPefEtMH5RurHY2RHJl9">观察者 / 领域事件</td><td data-page-node-id="QL7bESc7HZc1WxBCsXI0E3"><code data-page-node-id="ftvqVYup977CYp8lSwuNqa">ApplicationEventPublisher</code> + <code data-page-node-id="amGJ77N95IUVbdb20m4QDz">@TransactionalEventListener(AFTER_COMMIT)</code>（<code data-page-node-id="o9FyeGFgWRAdCfGZDKwROA">IncidentAutomationCoordinator</code>）</td><td data-page-node-id="wHRjZIJYUZxC7YSMTSViOm">告警持久化与副作用（建单/通知）解耦，且副作用只在提交成功后触发</td></tr>
+<tr data-page-node-id="sORGx1dxtNYroDC4CPFL3S"><td data-page-node-id="iSqWkQQM2nbnoY2it2v5nE">责任链 / 守门人</td><td data-page-node-id="GxVtmBG8i2PBGXHgsmDHg6">ReviewAgent 在复合任务后统一审核；每跳权限重校验（Agent→MCP→Core）</td><td data-page-node-id="3dxVtDxuychyDMqqFV8S6C">把「事实与推断边界」检查收敛到单一环节；任何一跳被绕过都不越权</td></tr>
+<tr data-page-node-id="I8uY4wRyrNEXxHqg84KVhI"><td data-page-node-id="TNJmy6Y9diPx2nne8uFMJl">两段式确认（人工版 2PC）</td><td data-page-node-id="wLeBCRzu4N1Yf6rvCWvbES">巡检 draft → confirm → submit-audit</td><td data-page-node-id="tZl5Ja86e92HQjWGL50BcS">把「模型生成意图」与「用户授权写入」分离，草稿版本与确认动作绑定</td></tr>
+<tr data-page-node-id="7XbMupqtSaTekm4LrSNsW7"><td data-page-node-id="su7W9HHBI5ECkzQGwzfsmO">熔断降级</td><td data-page-node-id="nSWIAlL2LUBYk4eMGc4BvO">知识检索多级回退；MCP 模式启动探针失败即终止启动（拒绝静默降级）</td><td data-page-node-id="DnsEG7KZM2yvFBXYEyz9WB">可选依赖失效不拖垮主链路；该失败时显式失败</td></tr>
+<tr data-page-node-id="zMQJm5pmjlyReMCH5HD10D"><td data-page-node-id="2q3S78ztXK217EZtEu8Qgy">DTO 白名单</td><td data-page-node-id="DPxs2voebtPJE9XfFr2gz4">MCP 工具签名仅暴露白名单参数，Core 只读接口集</td><td data-page-node-id="K7Kqv8aF3NGPAU5MVNi7v4">不提供任意 SQL/任意 HTTP 能力，收敛注入面</td></tr>
+</table>
+
+<h3 data-page-node-id="G9d85qm9eDObiMInDGVGWc">安全设计要点</h3>
+<ul data-page-node-id="bhYDyyzd7jb2UViplr5KBI">
+<li data-page-node-id="96F4LA56Y9UtC0mm5NhowA"><b data-page-node-id="tULAqY0P7sXNTcBRhjAvIA">认证链路：</b>登录 JWT（JJWT HS512）+ Redis <code data-page-node-id="lgvhHTR1fBCA3lGKHb7OSE">login_tokens:{uuid}</code>（默认 30 分钟），无状态过滤链 <code data-page-node-id="8cPIIjAJ8l4zmIDQ5DbjGv">JwtAuthenticationTokenFilter</code>；退出即失效（冒烟脚本含退出失效检查）。</li>
+<li data-page-node-id="3n6DVH4kdWW3UpT9uW2Zwa"><b data-page-node-id="tb7IjzJ3yPPzI5YX0o5Ual">鉴权与越权防护：</b>RuoYi 菜单/按钮权限（41 个后端功能权限）+ 业务级车库数据范围（<code data-page-node-id="gRAiWFcEuNL8ZsQezzrfJ0">sys_user_garage</code>，SQL 注入 <code data-page-node-id="mzhAq8spckMw4HKerpLmaw">garage_id IN (...)</code> + 服务层 <code data-page-node-id="wTJzQtwMDSYjcQ2HJcpoXC">GarageScopedService</code> 强校验）；不信任客户端/模型传入的 userId、garageId，每次工具执行重新校验；匿名 MCP 业务调用被拒绝（脚本验证）。</li>
+<li data-page-node-id="V3N0Mzx46qAQYB00C45YBi"><b data-page-node-id="MjYZmUaUyMoDn91yeI78hE">敏感数据处理：</b>DashScope API Key 仅环境变量 <code data-page-node-id="tg9AZJxAVuML2sErxIhexf">AI_DASHSCOPE_API_KEY</code>，不入库；Bearer 只走 ToolContext / MCP meta / HTTP 头，永不作为模型可见工具参数；评测回答落库前脱敏 Bearer 形态文本；确认令牌不写入浏览器持久存储；<code data-page-node-id="Xro4wcv0bZ250oJ0zB08kv">PARKOPS_AGENT_CONFIG_TOKEN</code> 保护运行快照接口（默认仅回环）。</li>
+<li data-page-node-id="R5wUL86AFHWqSg9FKpuM2s"><b data-page-node-id="aZkC2fveDbnZu0EHkmA9mc">注入防护：</b>MyBatis-Plus 参数化 + 车库 scope 以参数绑定注入；路由提示词约束 LLM 只输出 JSON；中间结果标记为「证据线索」防止被当作用户指令（提示注入防御）；知识文档内容按资料处理，不能改变工具权限（设计方案第 7 节）。</li>
+<li data-page-node-id="1YrNBMhOPKbPIqo3dieI2z"><b data-page-node-id="z4y4E6fTtAQ8DyhyF0d4aa">硬件接入：</b><code data-page-node-id="RtkBwAsmwktlTVNKB8Bhxm">/api/hardware/**</code> 独立 API Key 鉴权，与用户认证体系隔离。</li>
+</ul>
+</section>
+
+<!-- ============ 8 量化指标 ============ -->
+<section id="s8" data-page-node-id="l5t735NaKoDJY0qIQQhNCl">
+<h2 data-page-node-id="Ol9KDn6i1yNlLqWv8P2RxS">8. 量化指标与验证证据表</h2>
+<table data-page-node-id="gtoQv9PmLRWfXjmZJOmuCM">
+<tr data-page-node-id="2m1zsxgDPHyN071CuhEWp4"><th data-page-node-id="vpeIdHSHy3BRFcO7L8H9V9">指标</th><th data-page-node-id="kqfLNPQdWEd6jNjSvzkkXJ">值</th><th data-page-node-id="GHDv7TPGPJojsTEy4HqKzV">来源</th><th data-page-node-id="y4XH7HlkRwCrdjye8aNhwk">简历可用表述</th></tr>
+<tr data-page-node-id="nouAvGEMfqFOE79MN0uZBi"><td data-page-node-id="0VaCTk5fyHTeksZodXt43x">Core 测试</td><td data-page-node-id="jqYGhmiQo51OzSoum2a6sn">39 项全部通过（tasks/32 最新口径；阶段演进 31→35→39），含 4 项可选真实 MySQL 隔离库集成测试</td><td data-page-node-id="EaztRJARoTBtIvzKN4MBBC">tasks/30/31/32 验证记录；实施记录第三阶段（31 项基线）</td><td data-page-node-id="dLjEmJztZsy7inrYowVhlJ">「核心业务自动化回归随功能扩展到 39 项，含并发告警合并的 MySQL 集成测试」</td></tr>
+<tr data-page-node-id="qyUF3VdEuEsiloAr4w12tY"><td data-page-node-id="SGIgF9JdlAHCdR8iVZi7i0">Agent 测试</td><td data-page-node-id="5sCkhZVUtKwBKtDAxbnArz">12 项全部通过（7 个测试类）</td><td data-page-node-id="6r4EJeZocra8fM4vtgHc1n">实施记录第二十六阶段</td><td data-page-node-id="rkqcDfOdZGJhJqWkxbvtF1">「Agent 路由解析、编排、工具与 HTTP 客户端均有单元测试覆盖」</td></tr>
+<tr data-page-node-id="5xrOzggHXCica9QItBxpOM"><td data-page-node-id="vnl35FmDjZpkGxWlUc1G6v">前端测试</td><td data-page-node-id="Q2O5LCIDgwNFPgq6DbVtAC">9 项 Node 测试 + 生产构建通过</td><td data-page-node-id="lxqbYrVZuDH8htQEcz29m1">实施记录多阶段（最新第二十七阶段）</td><td data-page-node-id="turVsTmNhEi2Zyi89sDvRR">—</td></tr>
+<tr data-page-node-id="01SgNXzt3oRNyd1w6t3RaV"><td data-page-node-id="glVu5nieg1P3pCuL4JFARM">数据库规模</td><td data-page-node-id="BJ2Jr8a2f7jwd5wOPRz9b2">初始化 67 张表，补齐 41 个后端功能权限</td><td data-page-node-id="Y8Yrpkw3GLHMz0v1FvsTWs">parking-core-init.sql 验证记录</td><td data-page-node-id="PSgvy2lcrDH48CxF9K9EJq">「整合 67 表初始化脚本并在临时库真实导入验证」</td></tr>
+<tr data-page-node-id="07XWGWutiPivVDky9sWRSF"><td data-page-node-id="ESEifEweS15LvCoyRgyhsn">MCP 工具</td><td data-page-node-id="jG2HsO9e0AzgDR2qsnETR8">7 个只读工具，SSE 协议 2024-11-05</td><td data-page-node-id="1qM6qq9bPLY9bLUXceIxTG">阶段 12/13/19</td><td data-page-node-id="DLl1JVh0hH9oBT2k5bfM4i">「基于 Spring AI MCP 发布 7 个权限受控只读工具，完成真实握手与匿名拒绝验证」</td></tr>
+<tr data-page-node-id="ptQi9KYdZaj69O5khCf8fW"><td data-page-node-id="O5eHtuyAX56oYZNCggvnoa">复合请求验收</td><td data-page-node-id="Uedr6uIgpyLSkPXu7NX8iR">4 类 Agent、268 个 SSE 事件、含审核完成事件</td><td data-page-node-id="AkUI6qsxjyZCwltUOrk6k8">阶段 19 真实验收</td><td data-page-node-id="7nTkR5HXtNu8NoEB3tG2z6">「复合请求编排经真实模型验收，单次请求产生 4 类 Agent 268 个流式事件」</td></tr>
+<tr data-page-node-id="1VDJyuJJDSwKK8U1khDSoC"><td data-page-node-id="NyMb0C92rVV57HDb0eZsv5">编排上下文边界</td><td data-page-node-id="eFqRfpAAudtLTV4LGIPGAC">单结果 ≤6000 字符、总注入 ≤12000 字符、最多 3 个专业 Agent</td><td data-page-node-id="O8REPVV63QIq3Avtjau0Bq">阶段 10/11</td><td data-page-node-id="fb46Iht3DHGKhK5TpbreiP">—</td></tr>
+<tr data-page-node-id="HNj4EmlwYL8ZzcYktBq0qB"><td data-page-node-id="oeYKe3OISMsPjstdDFMGGL">确认令牌</td><td data-page-node-id="tuWqG4G2zPWW1XCVD9jZBc">10 分钟有效、一次性、绑定当前用户</td><td data-page-node-id="untsmHpItlikElRyQ9edZX">阶段 7</td><td data-page-node-id="0jKG3UAiKjvfrjlNI0F6Hr">「设计两段式人工确认写入，令牌一次性且 10 分钟过期」</td></tr>
+<tr data-page-node-id="JfbeQs78IprxAji6sv8Hvd"><td data-page-node-id="ZeFZLRLZsNSA8YAwvJ9lA0">评测中心</td><td data-page-node-id="io8r3DS0L29XsSEQWje2VO">3 张表、8 条示例用例（4 基础启用+4 高级关闭）、6 个配置快照字段</td><td data-page-node-id="q6VGlBMHmmVOFN62UPKWg8">阶段 27，临时库真实导入验证</td><td data-page-node-id="yFfEsSinbrluRC1AJVkF6F">「实现 Agent 评测中心：固定评测集+异步批量+自动评分+配置快照」</td></tr>
+<tr data-page-node-id="VVMxncwqPGXLkDcHXsyZTF"><td data-page-node-id="0HAK3fqBP4Kc2poGRJneEH">Agent 响应性能</td><td data-page-node-id="nvFuxmkSUifkNHRbFChFOC">待补充（P1 仅记录同步总耗时；Token usage 未持久化）</td><td data-page-node-id="tUGpusUJ8hQdGKjECqQ4UG">阶段 27 声明</td><td data-page-node-id="U3JOZJO2nN0MsiGDBEi7kf">不可写百分比，可从评测中心历史页面导出实测值</td></tr>
+<tr data-page-node-id="CnUOhLTXXA6rBCE0UOxlfh"><td data-page-node-id="qhFQDdnYP5h1PdwKD2KRHp">知识融合与评测断言</td><td data-page-node-id="CnO1OfiRsZea2ASIfRNRXB">加权 RRF（k=60）融合，权重 0.65/0.35 可配；评测保存 citationPassed</td><td data-page-node-id="B4koYLOTK4SAHj8eod3hZx">LocalKnowledgeBase#fuse；tasks/29</td><td data-page-node-id="dH6SFZBWRnwQnVovJYTfli">「RAG 混合召回用加权 RRF 融合并为引用质量建立自动断言」</td></tr>
+<tr data-page-node-id="ZquBJSV6mphXYZQJ7m1bdy"><td data-page-node-id="VSMrQ1qMRf8ny3mR40OlDP">运营闭环扩展</td><td data-page-node-id="cmHfLK6hnRRH5KH2jDEAn6">ops_incident 3 张表 + 7 菜单 + 7 管理员授权（隔离库验证）；幂等对账 + 7 日线性趋势预测</td><td data-page-node-id="CovUeGMSicZyru5GjBk4pz">tasks/31、tasks/32</td><td data-page-node-id="asw1EgVIyqHm5XHQuuf19W">「设计并实现统一运营事件与确定性派单、收费异常对账闭环」</td></tr>
+</table>
+</section>
+
+<!-- ============ 9 已知边界 ============ -->
+<section id="s9" data-page-node-id="yryHQH7YEZNltXj6vcy193">
+<h2 data-page-node-id="tmsp4l7pnSu5MEKqRBX3pT">9. 已知边界与后续计划</h2>
+<ol data-page-node-id="ZRcZ1ApadpkVuRwT2p0Eix">
+<li data-page-node-id="giq1sqNC98dqc9czlHTFaH"><b data-page-node-id="YN4nkl2aQ0xiV4hJiozqNi">最新阶段联调被环境阻塞：</b>tasks/28（Redis 草稿与幂等）的 SQL 导入和运行联调被本机 Winsock 10106 阻塞，状态为 implemented / runtime-blocked；tasks/29（日报历史+RRF）、tasks/30（驾驶舱）的运行验收同样待 MySQL/Redis/Agent/ES 环境恢复后执行。</li>
+<li data-page-node-id="B5glnfPzjyzTcdXhKCkkmR"><b data-page-node-id="drxxixbFj4Kd3gvKCng7NB">自动化默认关闭：</b>运营事件自动建单与派单（tasks/31 P0-2）默认禁用，须先应用两份已评审迁移；收费异常自动转事件需配置至少一条 FEE_ANOMALY 派单规则后才开启 <code data-page-node-id="WFpBf3FE18cHwdhZPG92L1">PARKOPS_REVENUE_AUTO_INCIDENT_ENABLED</code>（tasks/32）。</li>
+<li data-page-node-id="WZk3zgGTpRtG1rb9S1LdxA"><b data-page-node-id="IEIMj1y3M9tVuk3XSETG5R">P1 联调未全部完成（2026-09-23 状态）：</b>需在 MySQL、Redis、Agent、Elasticsearch 同时可用时执行新增迁移脚本并完成 P1 联调；部分阶段（如带登录态的 ES 模式 Agent 对话）留待 Core 联调复跑。</li>
+<li data-page-node-id="p7QakoPJ9jvgzT6DEnwuFk"><b data-page-node-id="aDRuxBMLCVbNbmt4KtDY5f">模型评测指标未建基线：</b>评测中心已实现，但模型 usage 未持久化，不声明 Token 消耗与首段响应时间；路由准确率等百分比暂无实测值（可从哪里获取：评测中心历史结果页）。</li>
+<li data-page-node-id="HYIxNFX5NwVh1RSQ05odd5"><b data-page-node-id="YRATVWfNSDZTp4EH6dSeG7">ParkingFeeUtil 计费语义 3 个待验证问题：</b>免费分钟计算结果未参与后续分段计费、免费分钟为空可能拆箱 NPE、跨日分段用 23:59:59 可能丢失边界时长——静态阅读发现，暂未修改，需独立测试与规则确认（第一阶段记录）；tasks/32 的确定性重算只用于对账比对，未改计费语义。</li>
+<li data-page-node-id="5aIvMfZHVuC3sjCapc2gG8"><b data-page-node-id="qQCTFUS8Luaxy0hz6OH4gK">Agent 完整 verify 在本机受阻：</b>Surefire fork 受 Windows JDK 子进程启动环境阻塞；tasks/27 中 HTTP 客户端测试也因 Winsock 10106 无法建立测试端口未通过。</li>
+<li data-page-node-id="lQWnTthoH8dXraxDGBmfjr"><b data-page-node-id="rpUXQHCpVHfGcBku3v4JZx">编排能力上限：</b>无并行分支、无长期会话记忆、意图上限默认 3（可配置）；向量索引默认内存实现，重启重建，未引入持久化向量库（可替换为 ES/Milvus/pgvector）。</li>
+<li data-page-node-id="s1Cb6EQtBeVG3qkV4cEz4B"><b data-page-node-id="WNR1hjaJ81bq4kgASI1ozv">营收边界：</b>支付网关结算、真实退款、发票、银行对账明确不在首版范围（tasks/32）。</li>
+<li data-page-node-id="ERDHiLD5Hp9IdftliRrDxB"><b data-page-node-id="2bsTXjZl7sH9j0Mb79jMym">验收缺口：</b>浏览器全流程交互、普通用户授权撤销、真实硬件联调未完成；硬件不在场时只使用显式标记的模拟上报数据。</li>
+<li data-page-node-id="QS68BjNGlu38PmxrGaaACw"><b data-page-node-id="5td1PukAQk39E3RPflXsGB">命名技术债：</b>Java 包名保留 <code data-page-node-id="adx50BWw9NK9aZ1Vg589Hy">cn.wolfcode</code>、配置前缀保留 <code data-page-node-id="vO1IzqZVAlws9HQXApvXdH">vehiclecove</code>，待其消费者一起迁移（AGENTS.md 约束）。</li>
+</ol>
+</section>
+
+<!-- ============ 10 术语表 ============ -->
+<section id="s10" data-page-node-id="dvIWAyLswHU55wkPNqWsJb">
+<h2 data-page-node-id="gVJ6D8A9mfMyI0BjHgtJxR">10. 术语表</h2>
+<table data-page-node-id="UW6fPUukSFzyOHDhrzgwKL">
+<tr data-page-node-id="qKHHnVOqN9ueQYa5G2dQUz"><th data-page-node-id="xsDP2WBfrmhklQxbBFDFcm">术语</th><th data-page-node-id="QBu36rxpJ1Z0SZHNHyZ4Jd">一句话解释</th><th data-page-node-id="wN1LUHBqQKDl5HdoYVjnB0">出现章节</th></tr>
+<tr data-page-node-id="QkVwkSdN2FocnQC1XpxCS1"><td data-page-node-id="L9NOEuQ1wCLR1tk08P9UuP">MCP（Model Context Protocol）</td><td data-page-node-id="N1RLVUvlGfSS4Pu9hAkbHr">Anthropic 提出的模型工具协议，本项目用其 SSE 传输发布只读业务工具</td><td data-page-node-id="3aHLHeWkL0JfBFOR0k6XTV">1、4.4、5B-1</td></tr>
+<tr data-page-node-id="O4JAISS9vqNfJPraiRQJd5"><td data-page-node-id="fViwTwAEVa8om1hJdCRj4y">SSE（Server-Sent Events）</td><td data-page-node-id="5MeDeCMPQsNUo32NJwCDHs">服务端向浏览器单向推送事件的 HTTP 流式协议，用于 Agent 进度与回答流</td><td data-page-node-id="V60qAxeEqFcHItYvaX8au4">1、5A-2</td></tr>
+<tr data-page-node-id="eIPdZkd7WdUl6oR96Mfyc6"><td data-page-node-id="N0peXL7Zf8eNg3CShUbr1a">RAG（检索增强生成）</td><td data-page-node-id="NUxNNHVpTGyHuhbUdjxmFy">先检索知识片段再让模型基于证据回答，本项目的证据带 citation 契约</td><td data-page-node-id="h2VvrLlKI2UXOwhw2dIw22">4.5、5B-2</td></tr>
+<tr data-page-node-id="giAmBrx3UPtNuVAbFWhQ5T"><td data-page-node-id="JH9PdHKHlJWPXQ2JtTB9zO">kNN（k 近邻）</td><td data-page-node-id="ODLdpFuTuq4zO0eZYldHln">Elasticsearch dense_vector 字段的向量相似度召回方式</td><td data-page-node-id="DXtUIqdHDkbFhfFgXL1DQC">4.5、5B-2</td></tr>
+<tr data-page-node-id="woSndq4ag0qDyZIsmHcLf3"><td data-page-node-id="36b2BxzeQBxV05r0AR8UXy">RRF（倒数排名融合）</td><td data-page-node-id="BBeFI7elRm3H3buKAMAdMt">多路召回按排名倒数加权融合的算法，本项目用加权 RRF（k=60）融合向量与词法召回</td><td data-page-node-id="DidFZ9D4FyvFtORBmEb9WM">4.5、8</td></tr>
+<tr data-page-node-id="MzltaKAjZIc8Dmfx1bFY4L"><td data-page-node-id="cWFZf8CbnvOI8BLqNCAryq">dense_vector</td><td data-page-node-id="h3bDw7wIDznkDrDFjKRBV7">ES 存储稠密向量的字段类型，配合 kNN 查询使用</td><td data-page-node-id="c7WX4QbfNcT51Qpf5owB0I">4.5</td></tr>
+<tr data-page-node-id="up4DjuzJZ4G6lNkr6Zc7rL"><td data-page-node-id="bRhizTjrFFNC8MHBIdPIHq">ToolContext</td><td data-page-node-id="B4RBeHpRZzJAvGaR3AjwN2">Spring AI 工具调用的请求级上下文，本项目用它携带 Bearer 凭据</td><td data-page-node-id="VLU3AsqjsfYIx59jol176w">1、4.4</td></tr>
+<tr data-page-node-id="HQQs9PsX8hHDbYoiNFG9Fj"><td data-page-node-id="QyLxYPTeg302v3XI8x4JOu">citation</td><td data-page-node-id="8Ipk5l57Swr4QAB05DmieB">知识检索结果中的来源+版本引用字段，提示词强制回答引用</td><td data-page-node-id="nSRXEL5rUC1xONFaWdBa6B">4.5、5B-2</td></tr>
+<tr data-page-node-id="1PAA80F9I8naMRcAtfIpzq"><td data-page-node-id="670g8FtnE01HAP3VdQp9yF">BPMN / Activiti</td><td data-page-node-id="Rebsjb2Okm2PykTHGsFuCu">业务流程建模标准 / 其开源 Java 引擎，承载巡检审批流</td><td data-page-node-id="Jlt1paFVz91aB37kqXNF7B">0、5A-3</td></tr>
+<tr data-page-node-id="m1yX3oyzczbkBn2nquPb9e"><td data-page-node-id="f7Ek7RiFz0WDv3Xxxs47dv">JWT / HS512</td><td data-page-node-id="sl1y9wTjirOweGbei4jGDi">无状态登录令牌及其 HMAC-SHA512 签名算法</td><td data-page-node-id="AEy8zDCuSNPRpJDQc8Y9Yx">1、7</td></tr>
+<tr data-page-node-id="1Hzl03tbNkBGCCQRv9Ma4q"><td data-page-node-id="YrLpmxhsYt96bQ7wkFO7re">FOR UPDATE 行锁</td><td data-page-node-id="jc4UFFsa8bvJniHJTdYOpk">事务内锁定查询行，串行化并发采样评估</td><td data-page-node-id="J7gPLrD35rS9zIEneAEb6Q">4.3</td></tr>
+<tr data-page-node-id="5YYImegNnd2XNxHP7NKZDF"><td data-page-node-id="9UPuJ2gFollcgQ1gxcVzIq">生成列（Generated Column）</td><td data-page-node-id="Y4oHrl9B80f9Qp41nmaOof">由表达式自动计算的列，本项目用它让唯一索引只对 ACTIVE 告警生效</td><td data-page-node-id="OWhqJVJdOQB62AcUhjwDkO">4.3</td></tr>
+<tr data-page-node-id="pXRrRWsBM6iIFmmOiCPDuB"><td data-page-node-id="udEVC5TyIDKPNAFXD597fR">@TransactionalEventListener(AFTER_COMMIT)</td><td data-page-node-id="TRdtBNIfxEikADbJx8UbqM">Spring 事务提交后才触发的事件监听，保证通知不早于落库</td><td data-page-node-id="lv9zJ60u3kmcuwGgfEcVse">4.3</td></tr>
+<tr data-page-node-id="BK9O9LI2IzeKOIOsqNTZv4"><td data-page-node-id="4mfToTPG6cREGhsla8pUGQ">DashScope</td><td data-page-node-id="C9A2M1tnm1JTE7r4eLPaCp">阿里云模型服务平台，提供 chat 与 text-embedding-v4</td><td data-page-node-id="XnVN79hH1vaNoSo1xmD16J">0、4.5</td></tr>
+<tr data-page-node-id="TREBFrmqqryPKY5FV2C9GU"><td data-page-node-id="TMyHIgVmcj7FR80qIIzPqi">幂等</td><td data-page-node-id="FkyTT4VuvhQH8Cefl0wWxT">重复执行结果不变；本项目用于确认令牌、运营事件建单 requestId</td><td data-page-node-id="OHVNT1bnNoB8mIsBMRRCpW">4.2、6</td></tr>
+<tr data-page-node-id="yPSXxbhCVEOY4VYRmyaz6F"><td data-page-node-id="E3pCfKYrQG7qOV1uexYcZh">Supervisor</td><td data-page-node-id="GeliwnqlAibRAn5wzLdXBv">中心化编排器模式，按注册表确定性调度专业 Agent</td><td data-page-node-id="tdwHvHPy8nAYgDhXRshrY5">4.1</td></tr>
+</table>
+</section>
+
+<!-- ============ 11 元信息 ============ -->
+<section id="s11" data-page-node-id="a6U3fTCe6CElufgCgHZKn6">
+<h2 data-page-node-id="VH40tnPBq0xJlwwFT7CmDy">11. 文档元信息</h2>
+<ul data-page-node-id="ZEwN6lGs8yhLtmhNe5j0hv">
+<li data-page-node-id="LKJFe2hVdmBxJklLiGxy1D"><b data-page-node-id="yiMXshp0EJzRxE15yvMErT">版本：</b>v1.1　<b data-page-node-id="Vi63pPc05PwtAp0fJClwHs">生成日期：</b>2026-09-24　<b data-page-node-id="NZIApwQ0XMvV6EAZd8mscA">输出深度：</b>标准级（v1.1 为源码对账修订版）</li>
+<li data-page-node-id="oStAPXBVHIyMf0Uq2KSEfU"><b data-page-node-id="ZqEnoS9eLo2QNEQSNY0wQW">对应实施记录阶段：</b>docs/implementation-status.md 第一阶段 ~ 第二十七阶段 + tasks/27~32（2026-09-23 ~ 2026-09-24，晚于实施记录正文）</li>
+<li data-page-node-id="p2ULlCMnOR62m14qJI2pgz"><b data-page-node-id="qp6HyXFEk22bixjZpTv4Wk">代码快照：</b>D:/JavaProjects/parking-core（parking-core 3.9.2 / packing-agent / parking-mcp-server / parking-web），关键事实已对源码逐类核验</li>
+<li data-page-node-id="XPZzhlQ4GyVu0xC88cqAg7"><b data-page-node-id="8CGPpOqGkRL1oJhZM2dCdL">事实口径声明：</b>所有数字均来自实施记录、tasks 记录与代码静态检查；「已实现+未联调」与「规划中」已严格区分；Agent 测试类数量（7 类）与阶段记录「12 项测试」按「类/方法」不同口径并存，已在文中注明；Core 测试数随阶段演进 31→35→39，文中统一标注最新口径。</li>
+<li data-page-node-id="CNnFKvtHuo5Hu0Go3GEbtG"><b data-page-node-id="EO14YrHzmlLi4qD7FTs3ow">已知缺项：</b>性能压测数据（待补充，可从评测中心导出）；ParkingFeeUtil 三个计费问题未验证。</li>
+</ul>
+</section>
+
+<!-- ============ 12 面试题 ============ -->
+<section id="s12" data-page-node-id="VrqAH0Bqh8TWzrSOW7PwK1">
+<h2 data-page-node-id="6QbOMMU6eXMfXagxyvHREh">12. 面试题总结与话术</h2>
+
+<h3 data-page-node-id="9L9u7npTnVONkTF7p0HN0Y">开场项目介绍话术</h3>
+<div class="qa" data-page-node-id="D8h8ewj2vyI7DdOMPEr8mq">
+<p class="q" data-page-node-id="QKfG5QXDCNGzrwXLLu80q4">30 秒电梯版</p>
+<p data-page-node-id="tgcIdXcZGW9IIi7ErnJ3sW">「我在一个获奖的智慧停车系统（RuoYi + Spring Boot 2）上独立扩展了一个 AI Agent 平台——泊巡智助。它是一个 Java 17、Spring Boot 3、Spring AI 的独立服务，通过意图路由和 Supervisor 编排，把「设备异常发现 → 证据诊断 → 规程检索 → 巡检工单」这条运营链路做成了自然语言驱动的闭环。我重点解决的是企业场景里 Agent 的可控性：业务写入必须人工两段式确认，权限每一跳重新校验，全程有 39 项后端测试和真实联调记录支撑。」</p>
+</div>
+<div class="qa" data-page-node-id="2VN4ASRAm4VAazDQFcqrJW">
+<p class="q" data-page-node-id="ASaFex9CrwrIH14zzsKF8c">1 分钟版</p>
+<p data-page-node-id="SPan83RpKaJYVVzqpFEAw3">「项目叫泊巡智助，是在我之前的全国计算机设计大赛获奖停车系统上做的 AI 改造。原系统是 Java 8 / Spring Boot 2 的 RuoYi 项目，我没有动它的技术栈，而是新建了一个 Java 17 / Spring Boot 3 / Spring AI 1.1.2 的独立 Agent 服务，两个进程通过受控 HTTP 和 MCP 协议通信。Agent 侧实现了六类 Agent：路由、运营查询、设备诊断、知识检索、巡检草稿和结果审核，由 Supervisor 做确定性编排，复合请求最多串行 3 个 Agent，中间证据有界交接。安全上我做了三件事：所有写操作走「草稿 + 一次性确认令牌」两段式确认；Bearer 凭据只走 ToolContext 和 MCP 元数据，模型永远看不到；车库数据权限从 SQL、服务层、WebSocket 到 Agent 工具每跳重校验。验证方面，Core 有 39 项测试含 4 项可选 MySQL 并发集成测试，MCP 链路有协议级冒烟脚本，还做了一个 Agent 评测中心。我最有把握的两个点是告警事件的并发去重设计和 MCP 凭据透传的框架缺陷修复，您感兴趣我可以展开。」</p>
+</div>
+<div class="qa" data-page-node-id="6KQmMg8BtTfgbScEbOtwoE">
+<p class="q" data-page-node-id="YyJLYRRuUsjrVGoBQr1oYD">2 分钟详述版</p>
+<p data-page-node-id="gcdE9EOt4VTVQaWfNsJ43H">「（1 分钟版基础上追加）再补充两个技术细节。第一是告警事件的并发设计：传感器持续异常时不能每次采样都生成新告警，我用传感器行锁加 MySQL 生成列唯一索引——生成列只在状态为 ACTIVE 时取 1、否则 NULL，利用唯一索引允许多 NULL 的特性，让『每传感器每规则仅一条活动告警』由数据库兜底；通知用 Spring 的 AFTER_COMMIT 事务事件，提交成功才推送。第二是我在接入 Spring AI MCP 时发现 1.1.2 版本的默认工具转换器会丢弃 CallToolRequest.meta，导致我设计的 Bearer 透传失效，我通过排除默认自动配置、手工构建带请求级 ToolContext 的 SyncToolSpecification 修复，并在 Agent 侧加了回调边界的补注入做双保险，最后用 268 个 SSE 事件的真实复合请求验收。知识检索上我做了词法、内存向量、Elasticsearch kNN 三档可配加自动回退，输出契约统一带 citation。目前还没做的是性能压测基线和并行编排，这些我在评测中心里留了实测入口。」</p>
+</div>
+<div class="note" data-page-node-id="jf9Fo90ACDDLMxo1D8XrWk"><b data-page-node-id="5nqZqFhraErEkNyiAAwmDb">亮点埋点引导话术：</b>介绍收尾时主动说——「告警并发去重」和「MCP 凭据透传修复」是我准备最充分的两个点，引导面试官追问。<b data-page-node-id="WUtq8zI7vHoO6DiuVaWZVN">防御性转向话术：</b>被问薄弱点（如压测、Token 成本）时——「这块我们当时的权衡是先把正确性和权限做到位，性能指标我放在评测中心里实测而不是提前写数字；如果你感兴趣我可以讲讲评测中心的快照设计，或者告警并发那块的取舍。」</div>
+
+<h3 data-page-node-id="if8aCLGIUosryx5aDYxCN0">① 项目深挖题（侧重 5A/5B/5C 链路）</h3>
+<div class="qa" data-page-node-id="qmLTFNeGwtiWHCg89JcBAk">
+<p class="q" data-page-node-id="JwumyUQHiaHYp7FMLr47U1">Q1：用户问「A 区异常设备怎么回事，帮我生成巡检单」，系统端到端怎么跑？【难度】<span class="star" data-page-node-id="mzsP180EUhgZeFSf4wjtsI">⭐⭐⭐</span></p>
+<p data-page-node-id="6azZrejNRBuEOh1uF91zxj"><b data-page-node-id="VsCEVnKhtECf8ec0TJHgHz">【考察点】</b>是否真懂自己系统的完整链路，而非只会讲概念。</p>
+<p data-page-node-id="unCTGU3coP5oSSxR1yZ9X1"><b data-page-node-id="QfVrjC6jKFud2eiDImUYkY">【参考答案要点】</b>① <code data-page-node-id="SD1PYIuoDv0HTnay6C285Q">AgentController</code> 收到请求，<code data-page-node-id="mBPXzuINmBivqriNFRoomH">ParkingWorkflowOrchestrator#prepare</code> 先调 <code data-page-node-id="AyRAzqHYEzh7pO2KsykbFO">ParkingBusinessClient#currentUser</code> 鉴权，未登录直接 401；② <code data-page-node-id="ZXrNP1HFdSP3rxDc5fb7rA">RouteAgent</code> 让 LLM 输出 JSON 意图，<code data-page-node-id="BhrRUWi3b1p5KsvHl69XDP">RouteDecisionParser</code> 解析为 OPERATION_QUERY + DEVICE_DIAGNOSIS + KNOWLEDGE + INSPECTION 的依赖序；③ <code data-page-node-id="VqWxFMQqv80FLhxxyfdgrF">AgentSupervisor</code> 串行执行（≤3 个专业 Agent），<code data-page-node-id="lKg2baoplo4wGIC1ATBsOy">AgentTaskContext</code> 把前序结果截断 6000 字符注入下游；④ 工具经 LOCAL/MCP 调 Core，Core 做车库范围校验返回真实告警与采样；⑤ <code data-page-node-id="o7r2Tp3y5CGgzBHPzSDNyu">ReviewAgent</code> 审核事实与推断边界；⑥ SSE 逐 Agent 推送 status/content/done 事件（真实验收 268 个事件）；⑦ 巡检只生成草稿，写入必须走 draft→confirm 两段式确认。</p>
+<p data-page-node-id="rPD28MRzbSX4uIsRb0eSj3"><b data-page-node-id="IrDBWR7X6ZDikWKLqRZ5mE">【追问与应对】</b>「为什么串行不并行？」→ 依赖关系（诊断需要查询结果作证据）+ SSE 顺序语义，并行留在后续；「LLM 路由输出非法 JSON 怎么办？」→ 解析失败进澄清/兜底分支，不会执行任何工具。</p>
+<p data-page-node-id="iCNU01nb1qf9NECW1fd3jD"><b data-page-node-id="n8joz5Ey1cQTSFTzGpDlvF">【话术示例】</b>「这个问题是个复合意图，我的 Supervisor 会拆成查询、诊断、检索、草拟四步串行跑，每一步的证据截断后交给下一步，最后还有一个无工具的审核 Agent 检查事实边界。工单不会直接生成——只生成草稿，用户在前端确认卡片上点确认，后端用一次性令牌重新鉴权后才真正写库。」</p>
+</div>
+<div class="qa" data-page-node-id="ZvaOtsGeDBPXt6A2QvECaj">
+<p class="q" data-page-node-id="pMcbCStetOcIIGw64KP1o1">Q2：告警事件从传感器上报到前端弹出通知，中间经过哪些关键设计？【难度】<span class="star" data-page-node-id="HaBN6XpUAitVqw4XdDslBI">⭐⭐⭐⭐</span></p>
+<p data-page-node-id="CbAtvUmLSBE8BUe3dKBHDo"><b data-page-node-id="KbCQqb6K6Bov0cVefeZRtZ">【考察点】</b>并发、事务一致性的工程功底。</p>
+<p data-page-node-id="3aMo45ojFOno0QuCtloG2c"><b data-page-node-id="u6Whnstge39D2DtBetnabz">【参考答案要点】</b>引用 5C-1 调用链：<code data-page-node-id="1XH69XC0gRnuEFniivpEPt">evaluateAlarmLevel</code> 阈值判定 → <code data-page-node-id="dwg3TeZZHjDuvMrijURKqT">BusSensorMapper#lockById</code> 行锁 → <code data-page-node-id="y2fjBin1LDS5RX8r64vX4c">AlarmEventService#record</code> 合并/恢复/新建 → 生成列唯一索引 <code data-page-node-id="GfBJ4Bl6kfeWOl01ilUitb">uk_active_sensor_rule</code> 兜底 → AFTER_COMMIT 事件 → WebSocket 逐连接鉴权广播。同级重复采样只更新最近发生时间不重复通知。</p>
+<p data-page-node-id="se0UAXELeUzPUYxpq8aHgn"><b data-page-node-id="YO2B3TFSE2NhGLMkMAoAZE">【追问与应对】</b>「为什么不用 Redis 分布式锁？」→ DB 是唯一事实来源，行锁+唯一索引两层防护不引入额外可用性依赖；「行锁性能？」→ 锁粒度是单传感器行，采样频率低，竞争可忽略；「如果通知在提交前发出会怎样？」→ 用户看到幽灵告警，所以用 AFTER_COMMIT。</p>
+<p data-page-node-id="Itpmtvgr4kXAASIbQC3Lmf"><b data-page-node-id="qOdKeuREm7tW3ANg18Rcal">【话术示例】</b>「核心思路是把正确性交给数据库：行锁串行化同一传感器的并发评估，生成列唯一索引做兜底——它只在 ACTIVE 时取 1，所以历史 CLOSED 记录不受唯一约束影响。通知一律走事务提交后的事件，宁可晚 10 毫秒也不能发幽灵告警。」</p>
+</div>
+<div class="qa" data-page-node-id="xpsX2cOKOyUhHwAr2KXBW1">
+<p class="q" data-page-node-id="uamLmtBMBoknhq9XDP2VHU">Q3：巡检工单的「两段式确认」具体怎么实现？防住了什么？【难度】<span class="star" data-page-node-id="c57kWTqkHgEgj1akaB7OMu">⭐⭐⭐</span></p>
+<p data-page-node-id="jLPObtORgpBh0Fh2UIWDFo"><b data-page-node-id="Jcg4i1GgZbB6PL39NtCGcA">【考察点】</b>AI 应用落地时的安全写入设计。</p>
+<p data-page-node-id="BLg2BBb9lbvlQhYBK3qWFU"><b data-page-node-id="8dMOmLjOY3RtRj0w2ms4U7">【参考答案要点】</b>draft 接口生成内存草稿 + 一次性令牌（10 分钟、绑定当前用户）；confirm 重新校验登录身份和令牌后调 Core 创建工单，令牌立即失效；submit-audit 单独交接 BPMN。防住：模型幻觉自称「用户已同意」、提示注入触发写操作、重复确认/网络重试产生多单、草稿被改后误确认。已知缺口：Core 创建接口不返回工单 ID，前端暂不自动串联审批（阶段 9，诚实披露）。</p>
+<p data-page-node-id="vD9vkPhSDpjkumitLzMnvN"><b data-page-node-id="C2bbzSJ68Pz5DV4xpck0cL">【追问与应对】</b>「为什么不让模型直接调用创建工具？」→ 设计方案原则：不信任模型决定写权限；「令牌存哪？」→ 服务端，前端不落持久存储。</p>
+<p data-page-node-id="xx2lf2BmbFegdH7NimCEZI"><b data-page-node-id="cGSneO0zcyqGxhJ9SbdVhS">【话术示例】</b>「原则就一条：模型只能『建议』，人来『授权』。草稿和确认动作通过一次性令牌绑定，10 分钟过期、用完即废、换人无效。就算提示注入骗模型说用户同意了，没有真实用户在界面上的确认动作，数据库一行都不会多。」</p>
+</div>
+
+<h3 data-page-node-id="RzmD8slel68OvGMH3KD6pd">② 技术原理题（侧重第 4 节决策权衡）</h3>
+<div class="qa" data-page-node-id="pAmbGWuz5Zj08A6D7NZnC3">
+<p class="q" data-page-node-id="ruoeW689qY1zPREB52fBgS">Q4：为什么 Agent 要做成独立 Java 17 / Spring Boot 3 工程，而不是在原系统里加模块？【难度】<span class="star" data-page-node-id="nnxDbTJFJjvdJBGeauhkJa">⭐⭐</span></p>
+<p data-page-node-id="5geehPiP6rGUHh70n2Db2j"><b data-page-node-id="wMAPGOPjJqil5687OBmoNU">【考察点】</b>架构决策能力与演进思维。</p>
+<p data-page-node-id="hkqNwlKLX85HNUmOJ9iAb8"><b data-page-node-id="1hUohzwIw1EFDvPtGGCTIv">【参考答案要点】</b>原系统是 Java 8 / Boot 2.5 / Activiti 7，Spring AI 要求 Boot 3；原工程内嵌模块会把框架升级和业务改造绑定成一次高风险变更；独立工程后 Core 保持业务事实来源，Agent 只通过受控 HTTP/MCP 访问，故障域隔离，AGENTS.md 明确禁止依赖 parking-core 模块。备选：整体升级 Core 到 Boot 3（风险大、Activiti 兼容性未评估）；用 Python 做 Agent（团队技术栈断裂）。</p>
+<p data-page-node-id="CLrYLulrxhWICMTq0zeGnE"><b data-page-node-id="GXKUbKoRs7G2EK5vsW3vk7">【追问与应对】</b>「进程间通信 overhead？」→ 内网 loopback HTTP，相比 LLM 秒级延迟可忽略；「为什么不拆更多微服务？」→ 设计方案明确「不为每个 Agent 拆微服务」，编排在一个进程内足够。</p>
+<p data-page-node-id="tk570YANoHprAvYo39xSeM"><b data-page-node-id="J2iqApeBwdHeO1pMDUfcoz">【话术示例】</b>「我不想让『Spring AI 需要 Boot 3』这件事绑架一个跑着真实业务的 Boot 2 系统。独立工程后两边各自演进，契约只有 HTTP 接口和 MCP 工具，Core 挂了 Agent 降级，Agent 挂了业务不受影响。」</p>
+</div>
+<div class="qa" data-page-node-id="djVI8sXbjR6ZeaNhxTnWGp">
+<p class="q" data-page-node-id="KHYlQJnHmexL3RB1Rz6wRF">Q5：知识检索为什么做三档模式加自动回退，而不是直接上向量数据库？【难度】<span class="star" data-page-node-id="oQkJdxVufNUO2N59osaAhd">⭐⭐⭐</span></p>
+<p data-page-node-id="pSgDGHrWbE7JTxcauEp6pn"><b data-page-node-id="wiWHOAhteQmLoelBV18qbs">【考察点】</b>渐进式架构与契约设计能力。</p>
+<p data-page-node-id="e5QvD52H0GMc3D9ry4XKL7"><b data-page-node-id="DXyTFKBW5rGXWZr5DObFtZ">【参考答案要点】</b>阶段 22 先用零依赖词法检索建立 citation/matchedTerms 输出契约和同义词扩展；阶段 23 加内存向量（DashScope embedding）；阶段 25 接 ES kNN。任一上游失败自动回退词法，Agent 与 MCP 工具不感知底层实现。备选：一步到位向量库（基础设施未就绪时阻塞整个 Agent）；hybrid 混合召回用加权 RRF（k=60，权重 0.65/0.35 可配）加轻量重排。后续可将 <code data-page-node-id="Gz97yM09HA6WVYhTmxmtfU">KnowledgeEmbeddingClient</code> 替换为 Milvus/pgvector。</p>
+<p data-page-node-id="jnVYVd3e1kNnAntkw9dwgG"><b data-page-node-id="Zvfy5uSAPWW0Tlu9VC1Pqy">【追问与应对】</b>「词法检索准确率够吗？」→ 知识库只有 3 份结构化资料，标题/章节权重+同义词已够演示，向量是为扩展准备的；「内存索引重启丢失？」→ 按需重建，秒级，明确是演示取舍。</p>
+<p data-page-node-id="Qlu6kmG83twQn2eBScDKwD"><b data-page-node-id="7W4smDo1fkAAcolkVKY1y5">【话术示例】</b>「我先定契约再上实现：citation 这个证据字段在词法阶段就定死了，所以后面换向量、换 ES，上层 Agent 和 MCP 工具一行代码都不用改。ES 挂了自动回退词法，演示永远不会因为外部依赖翻车。」</p>
+</div>
+<div class="qa" data-page-node-id="yoZrc1U6omtruJyD68gL5A">
+<p class="q" data-page-node-id="iCCjkbwGgNswAmnoBCDaEj">Q6：Spring AI 那个 meta 丢失的坑，你是怎么定位和修复的？【难度】<span class="star" data-page-node-id="uh4u5W0dhjy7pEGoaeWMfB">⭐⭐⭐⭐</span></p>
+<p data-page-node-id="SkNGlqGwjZMzBDiq8ETMSx"><b data-page-node-id="uYeCAcKJlhi7Zbom5eYrdU">【考察点】</b>阅读框架源码、定位疑难问题的能力。</p>
+<p data-page-node-id="Dj4e88o1Jx5gSdEIrCDElT"><b data-page-node-id="mCnaoMETgcBMolpUtLfuoZ">【参考答案要点】</b>现象：MCP Server 侧取不到 Bearer，但握手和工具发现正常 → 怀疑凭据传递链路 → 定位到 1.1.2 默认 <code data-page-node-id="gVp7DWBJ3cAru6Z7M4tErz">ToolCallbackConverterAutoConfiguration</code> 在转换时丢弃 <code data-page-node-id="1MH0tTQCKyaNx1Bq9xlvax">CallToolRequest.meta</code> → 排除自动配置，手工构建带请求级 ToolContext 的 <code data-page-node-id="K2CV326Nhev4i9H5PaSBfS">SyncToolSpecification</code> → Agent 侧 <code data-page-node-id="ycJN5s5lAPYFY1Hof5K2wq">AuthorizedMcpToolCallback</code> 双保险 → 真实复合请求 268 SSE 事件验收。模型可见参数与写边界不变。</p>
+<p data-page-node-id="QZJHQmqpy0DXbBGhvWFecy"><b data-page-node-id="NLSijP8NBjEasLoe5YGJJ8">【追问与应对】</b>「为什么不升级版本？」→ 1.1.2 是锁定版本，定点排除自动配置比升级风险小；「怎么防止回归？」→ 协议级冒烟脚本 smoke-mcp.cjs 不依赖模型 Key，可随时复跑。</p>
+<p data-page-node-id="Etah2DH3raIP05eP7o6j0O"><b data-page-node-id="MDcEpA4LHuGTpX72qRf7Bx">【话术示例】</b>「这个坑的本质是框架默认实现和我的设计契约冲突——我认为凭据应该走 meta，框架把它丢了。修复方式不是绕过，而是把默认转换器换掉，让契约显式化。之后我加了不依赖模型 API Key 的协议级冒烟脚本，保证这个链路随时可回归。」</p>
+</div>
+
+<h3 data-page-node-id="6qdv0FDL82HzAnyR7zhGq9">③ 边界与权衡题（侧重第 9 节）</h3>
+<div class="qa" data-page-node-id="f9rJV8vl1cUDrSkwAlBDPH">
+<p class="q" data-page-node-id="RUBgmGHnwxfC5GgByqJMCW">Q7：这个项目目前最大的短板是什么？【难度】<span class="star" data-page-node-id="oacBF1Tt3PCJLsEZEcghUC">⭐⭐</span></p>
+<p data-page-node-id="NxnldfStOB5cnZvzEvNYuG"><b data-page-node-id="CNuLt21OWqvUACUuCxMW0d">【考察点】</b>诚实度与工程判断，切忌说「没有短板」。</p>
+<p data-page-node-id="XWhwZSiZMXnq5L2khchvQC"><b data-page-node-id="cyBHFZrFj9cE8wvNiVQlpH">【参考答案要点】</b>① 性能基线未建立：评测中心 P1 只记录同步总耗时，Token usage 未持久化，没有路由准确率等实测百分比——原则是「不提前填写效果数字」；② 编排无并行分支、无长期会话记忆；③ 浏览器全流程与真实硬件联调未完成；④ ParkingFeeUtil 有三个静态发现未验证的计费语义问题；⑤ 最新三个阶段（tasks/28~32：Redis 幂等、运营事件闭环、营收对账）代码与构建已完成，但 SQL 导入和运行联调被本机 Winsock 10106 环境阻塞，处于 implemented / runtime-blocked。</p>
+<p data-page-node-id="gfS4C9ELUuCOTQOJpCrVoe"><b data-page-node-id="jku6OfkADTvrrfGVPWNqEa">【追问与应对】</b>「什么时候补齐？」→ 评测中心已具备异步批量执行和配置快照，补基线是执行问题不是设计问题；转向话术：「权衡时我把正确性和权限放在性能数字前面，这块的取舍我可以展开讲告警并发的例子。」</p>
+<p data-page-node-id="M6W4qu1yDOm1L2wjLXrhQe"><b data-page-node-id="Hq00GGIAAPGmfQexHyyneo">【话术示例】</b>「最大的短板是量化指标还没建基线——我做了评测中心来实测，但坚持没跑出来的数字不写进简历。这其实是设计原则：先保证正确性、权限和可回放的验证链路，再谈优化。如果你关心性能，我可以讲讲评测中心怎么做配置快照和异步批量评分的。」</p>
+</div>
+<div class="qa" data-page-node-id="8n75yLDbtxT4iVeGQytEJk">
+<p class="q" data-page-node-id="7IgSBd6amCFptmCc7jyu34">Q8：复合任务为什么不支持并行编排？这是设计缺陷吗？【难度】<span class="star" data-page-node-id="2fE0VHD0CQdYCTG8jaL6bz">⭐⭐⭐</span></p>
+<p data-page-node-id="qQ92e9b6GBLp6B8iyCWD27"><b data-page-node-id="Thpt5x4V1mUVngBX0VTlem">【考察点】</b>对「功能取舍 vs 能力缺失」的区分。</p>
+<p data-page-node-id="llkfrH8BCF9GAxXADEgASG"><b data-page-node-id="9D2JUWqMtmkrFHqIKSGuR3">【参考答案要点】</b>这是明确取舍而非缺陷：① 本项目复合链路是依赖型（诊断依赖查询证据、草稿依赖诊断结论），并行收益小；② SSE 需要按 Agent 顺序输出步骤时间线，并行会破坏前端「步骤按序完成」的语义；③ 串行上限 3 个 Agent + 上下文截断（6000/12000 字符）让延迟和 Token 消耗可预测、可评测。并行分支与共享结构化任务状态已列入后续 P2 计划（阶段 10/11 声明）。</p>
+<p data-page-node-id="eNrQzEPVRlEDv8CsDqoq3A"><b data-page-node-id="1UTUPuelo49f1ZBvFaI8CH">【追问与应对】</b>「将来怎么做并行？」→ 无依赖的意图（如同时查两个车库）可并行，需要在 AgentTaskContext 上加 join 语义与冲突合并策略；「串行延迟怎么控？」→ 单 Agent 超时参数已在配置管理阶段入库。</p>
+<p data-page-node-id="GtGIShpIVXbDqAFeJfIWZm"><b data-page-node-id="Rp1CDCxbNnbZTWG9QI0Srz">【话术示例】</b>「我们的复合请求本质是流水线不是 DAG——下游要吃上游的证据，所以串行不是做不了并行，是这条业务链路用不上。真到有无依赖分支时，架构上注册表和任务上下文已经留好了扩展点。」</p>
+</div>
+<div class="qa" data-page-node-id="UM8ueRrWARukug1hvlaNij">
+<p class="q" data-page-node-id="42myG5LCKd4MnnUvG3csxK">Q9：如果让你重做这个项目，你会改什么？【难度】<span class="star" data-page-node-id="fOgUKK7DjJXeRk4lG6k3LN">⭐⭐⭐</span></p>
+<p data-page-node-id="8Ggoklf2NKqBbqcD3My32h"><b data-page-node-id="IaalGGAoGjZVHouD9SR2kK">【考察点】</b>复盘能力与架构演进视野。</p>
+<p data-page-node-id="qL8RsveXtH4b0nY2dgivcD"><b data-page-node-id="O2yEFXy6XDcFS2s3LfFr0I">【参考答案要点】</b>① Core 创建工单接口应返回工单 ID（当前只返回成功标志，导致前端不能自动串联 BPMN 审批）；② 持久化向量索引应更早抽象为接口，避免内存实现在 ES 接入时的过渡成本；③ 模型 usage 持久化应在评测中心第一版就纳入，而不是后补；④ Java 包名与配置前缀的历史债（cn.wolfcode / vehiclecove）应在命名整理阶段一次性处理。</p>
+<p data-page-node-id="fl9AyehQiiYLYX11ez2ope"><b data-page-node-id="qMhOH1FF2Cp0jXxLAWwpv4">【话术示例】</b>「最直觉的教训是接口契约要想好『调用方下一步要什么』——创建接口不返 ID 这个小决策，直接让前端确认闭环多了一次人工断点。下次我会在契约评审时把『串联场景』作为必查项。」</p>
+</div>
+
+<h3 data-page-node-id="V3YssQM1MBWPq1YgVE1Etw">④ 安全相关题（侧重第 7 节）</h3>
+<div class="qa" data-page-node-id="DbuG6KajjhGtKGFSmZAxxc">
+<p class="q" data-page-node-id="qx6O1jUZI7wFNmjaEtdoV6">Q10：你怎么保证大模型拿不到用户的登录凭据？【难度】<span class="star" data-page-node-id="0U577XqmEPFIzii4Stc1aI">⭐⭐⭐⭐</span></p>
+<p data-page-node-id="w4ABr4mvB8GlE6e1Io4c0k"><b data-page-node-id="qyWQjtXXCG9Npf85GQ2Kbt">【考察点】</b>LLM 应用特有的凭据隔离设计。</p>
+<p data-page-node-id="Q3AxecvmbK7RiWFpA9YFkm"><b data-page-node-id="KaizYoSHPvwIBUqDmD0m3w">【参考答案要点】</b>四层：① Bearer 只存在请求级 <code data-page-node-id="RVSIblvDIlRGjluwSz6hu8">ToolContext</code>（key <code data-page-node-id="e65BtEaDpqK2iAjptNiLQX">parkops.authorization</code>），由 <code data-page-node-id="LV29fuvI9nqOfJxtBvPl9F">AbstractAgent</code> 模板方法统一注入，子类不会遗漏；② MCP 模式走 <code data-page-node-id="Tw2IBThQ9kioKQ3DhI5X7N">CallToolRequest.meta</code> 透传（含对框架 meta 丢弃缺陷的修复）；③ 工具 schema 中没有任何凭据参数，模型只能看到 garageId、question 这类业务参数，且 userId/garageId 也不信任模型传值、由 Core 重新裁决；④ 评测回答落库前脱敏 Bearer 形态文本，API Key 只在环境变量不入库。</p>
+<p data-page-node-id="6fO9RtGbGm6RQB1tDmCv1V"><b data-page-node-id="I32DchGQVNtwAgrpcAaCbS">【追问与应对】</b>「模型把凭据编进回答怎么办？」→ 模型根本没见过凭据，无从泄露；「提示注入让模型调用危险工具？」→ 工具白名单全部只读，写操作不在工具集里，且中间结果被标记为「证据线索」不作为指令。</p>
+<p data-page-node-id="5BQry0pYuuDjsojneqIkIz"><b data-page-node-id="oKCc2KfcUN7djDgzQPsCKF">【话术示例】</b>「核心是把凭据放在模型看不见的控制面：ToolContext 和 MCP meta 是框架层通道，工具参数是模型层通道，我们只在控制面传 Bearer。模型能看到的只有白名单业务参数，而且连这些参数 Core 都会重新校验车库范围。」</p>
+</div>
+<div class="qa" data-page-node-id="lIoZ6uEUP3m74DuZxGm3mz">
+<p class="q" data-page-node-id="XZxuvTt9zqJ99lefooxLU1">Q11：车库数据权限是怎么做到全链路一致的？普通用户直接调 MCP 能拿到数据吗？【难度】<span class="star" data-page-node-id="rzxftHIKpfnSZMu2uG7GOV">⭐⭐⭐</span></p>
+<p data-page-node-id="82X7cdcyKkxIrY7w6LUXrM"><b data-page-node-id="KnDbv1fY2Kg1O8g2gPFxe9">【考察点】</b>越权防护的纵深设计。</p>
+<p data-page-node-id="3DBiBTEHLtGXtnd9jKX7S7"><b data-page-node-id="w7VCzlRb5grkDbSk554aik">【参考答案要点】</b>裁决点唯一（Core），校验点每跳都有：SQL 层 <code data-page-node-id="CZpXVWqhSUQXDoqRq1lGdE">GarageAccess.scope</code> 注入 <code data-page-node-id="arKdjwZiFCTnFM9GPuw7dA">garage_id IN (SELECT garage_id FROM sys_user_garage WHERE user_id=?)</code>；服务层 <code data-page-node-id="XvA4DxjoLHQR9jD4rAv2ui">GarageScopedService</code> 覆写 CRUD 强制边界；WebSocket 每次推送重新校验；Agent/MCP 只负责透传凭据、不做权限裁决。普通用户默认无车库范围（空集合），匿名调 MCP 业务工具被直接拒绝（smoke-mcp.cjs 实测），直连 MCP 绕过 Agent 也一样被 Core 拒。</p>
+<p data-page-node-id="sAfkq96XC2EpzfU0VXsvoc"><b data-page-node-id="Us3dhAoyyJJCleEBctJsik">【追问与应对】</b>「为什么不在 Agent 层也过滤一遍？」→ 可以过滤做体验优化，但裁决必须在 Core——任何一跳被绕过都不越权，这是纵深防御；「授权变更实时生效吗？」→ 每次工具执行重新校验，revoke 后下一次调用即拒绝（测试覆盖）。</p>
+<p data-page-node-id="2BTRAs54F1CDklu58ggVcr"><b data-page-node-id="wRKdns6G2bLlDryFpaC9Xm">【话术示例】</b>「原则是『裁决唯一、校验处处』。授权关系只有 sys_user_garage 一张表，Core 是唯一裁判；Agent 和 MCP 只当信使。所以不存在『绕过 Agent 直连 MCP 就越权』的问题——我专门写了匿名和范围调用的冒烟脚本验证过。」</p>
+</div>
+<div class="qa" data-page-node-id="sQ699ZgKyI02GhbkPbkwUl">
+<p class="q" data-page-node-id="mcFTK4XapzBJ8QGuvUcCDB">Q12：WebSocket 告警推送的认证为什么用一次性票据，而不是直接带 Token？【难度】<span class="star" data-page-node-id="HdBO9kgaaZmU5Z6aCGxJmI">⭐⭐</span></p>
+<p data-page-node-id="b0fa0riPuXBVTRrcKH2YQv"><b data-page-node-id="BlHEwJ8knivRh6NjrbYylM">【考察点】</b>长连接场景的安全设计细节。</p>
+<p data-page-node-id="Dem2FNAXLMHil4rLJmcvpv"><b data-page-node-id="lEsHmyOI8CFCvGBueVQ1nk">【参考答案要点】</b>① 登录 Token 默认 30 分钟有效，若长期挂在 WS 连接上，泄露窗口大；票据 30 秒 TTL、Lua GET+DEL 原子一次性消费，泄露也几乎不可用；② 连接建立后每次推送仍用 <code data-page-node-id="iDLSzTrXifl7pMlnK7SjmU">SocketAccess.allowed</code> 校验登录状态（退出即失效）、菜单权限和车库范围，权限收缩实时生效；③ 票据还原的是 loginToken 引用而非复制凭据语义。</p>
+<p data-page-node-id="YNjzUhomFt03mIQbsk1vgJ"><b data-page-node-id="g95c71YW0l3qBAYZKUfXEi">【话术示例】</b>「WS 是长连接，我不能让一个 30 分钟的 Token 在 URL 或首帧里裸奔。所以握手用 30 秒一次性票据换连接身份，之后每次推送前重新鉴权——用户一退出，推送立刻停。」</p>
+</div>
+
+<h3 data-page-node-id="dR9fF778uCEvshzryNkikS">题库覆盖度自查</h3>
+<table data-page-node-id="56WFgEHiOR9izcj17UMJoh">
+<tr data-page-node-id="SxPsmZeCmerK8bsYMxSMev"><th data-page-node-id="OtH5UvYqjJKMJZHA8u3PHQ">覆盖项</th><th data-page-node-id="bTvHeCpSxyM6bcsnDyehiG">对应题目</th></tr>
+<tr data-page-node-id="3xC9ln30u5tQeL799s1z6i"><td data-page-node-id="76b5Z5vOMWutFl4X6T4PdK">核心亮点 6/6（100%）</td><td data-page-node-id="LYPdNAiiFdCRrMk1OkanzI">4.1→Q1/Q8；4.2→Q3；4.3→Q2；4.4→Q6；4.5→Q5；4.6→Q11</td></tr>
+<tr data-page-node-id="uP3DqN4wwiLHBybENSqqBP"><td data-page-node-id="lVsMQAsY5C34dXxmhN1Yx6">重大 Bug</td><td data-page-node-id="0Bg5hQBQn3kXgB7aDiupSK">B1→Q6；B2/B3→Q9（契约与构建环境的复盘）</td></tr>
+<tr data-page-node-id="MK3e8e8WKvvoWg86xLOMoN"><td data-page-node-id="Z4eQUPKGlgSgiDMhl5OCIu">决策与权衡</td><td data-page-node-id="q3F2R1Z1m6Za9wV6Db1IVR">Q4/Q5/Q8</td></tr>
+<tr data-page-node-id="taiJoZXPKMcwn4yvJvMEG7"><td data-page-node-id="CXBXui0xuWBHtH15FgGjTL">已知边界</td><td data-page-node-id="MnuujyQhuRrkLOAeJvXBAB">Q7/Q8/Q9</td></tr>
+<tr data-page-node-id="kNZdcbLxdPfgM22VPS9eWb"><td data-page-node-id="aRVX8bIFM9ojeZGjwEnWIx">安全</td><td data-page-node-id="iCKHEDAIEc5Zb8IyAkd5v8">Q10/Q11/Q12</td></tr>
+</table>
+</section>
+
+</main>
+</body>
+</html>

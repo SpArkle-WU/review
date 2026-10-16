@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>趣谷集项目知识库 · 代码对账版 v2.1</title>
+<style>
+  :root{--bg:#f5f7fa;--card:#fff;--ink:#1f2933;--ink2:#52606d;--line:#e4e7eb;--accent:#2563eb;--accent-soft:#eff6ff;--green:#059669;--green-soft:#ecfdf5;--amber:#d97706;--amber-soft:#fffbeb;--red:#dc2626;--red-soft:#fef2f2;--purple:#7c3aed;--purple-soft:#f5f3ff;--mono:"Cascadia Code",Consolas,monospace}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:36px 48px 28px}header h1{margin:0 0 6px;font-size:28px}header p{margin:0;opacity:.88;font-size:14px}
+  nav.toc{background:#0f2557;color:#dbeafe;padding:10px 48px;font-size:13px;line-height:2;position:sticky;top:0;z-index:9}nav.toc a{color:#bfdbfe;text-decoration:none;margin-right:14px;white-space:nowrap}nav.toc a:hover{color:#fff;text-decoration:underline}
+  main{max-width:1080px;margin:0 auto;padding:24px 24px 80px}section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 30px;margin:22px 0;box-shadow:0 1px 3px rgba(15,37,87,.06)}
+  h2{font-size:21px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--accent);color:#1e3a8a}h3{font-size:17px;margin:22px 0 8px;color:#1e40af}h4{font-size:15px;margin:16px 0 6px;color:var(--ink)}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--accent-soft);color:#1e40af;font-weight:600}tr:nth-child(even) td{background:#fafbfc}
+  code{font-family:var(--mono);font-size:12.5px;background:#f1f5f9;padding:1px 5px;border-radius:4px;color:#0f172a}pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.6}pre code{background:none;color:inherit;padding:0}
+  .badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;font-weight:600;white-space:nowrap}.b-ok{background:var(--green-soft);color:var(--green);border:1px solid #a7f3d0}.b-warn{background:var(--amber-soft);color:var(--amber);border:1px solid #fde68a}.b-plan{background:#f1f5f9;color:var(--ink2);border:1px solid var(--line)}.b-diff{background:var(--purple-soft);color:var(--purple);border:1px solid #ddd6fe}.b-normal{background:var(--accent-soft);color:var(--accent);border:1px solid #bfdbfe}
+  .evi{font-size:12px;color:var(--ink2);background:#f8fafc;border-left:3px solid var(--accent);padding:6px 10px;margin:8px 0;border-radius:0 6px 6px 0}.note{background:var(--amber-soft);border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:13.5px;margin:10px 0}.warning{background:#fff7ed;border-left:4px solid var(--amber);padding:9px 12px;border-radius:0 7px 7px 0;font-size:13.5px}.answer{background:#f0fdf4;border-left:4px solid var(--green);padding:9px 12px;border-radius:0 7px 7px 0;font-size:13.5px}
+  .qa{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 18px;margin:14px 0;background:#fff}.qa .q{font-weight:700;color:#1e3a8a;margin-bottom:6px}.qa p{margin:6px 0;font-size:14px}.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff;height:100%}.card h4{margin-top:0;color:#1e3a8a}.card p{font-size:13.5px;margin:7px 0}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin:18px 0}.hero-panel{border:1px solid #bfdbfe;border-radius:12px;padding:20px;background:linear-gradient(135deg,#eff6ff,#fff)}.hero-panel h3{margin-top:0}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.metric{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fff;text-align:center}.metric strong{display:block;font-size:21px;color:#1e40af}.metric span{font-size:12px;color:var(--ink2)}.path{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}.path-step{position:relative;padding:12px 9px;border-radius:8px;background:#f8fafc;border:1px solid var(--line);font-size:12px;text-align:center}.path-step b{display:block;color:#1e40af;margin-bottom:3px}.path-step:not(:last-child)::after{content:'→';position:absolute;right:-10px;top:26px;color:var(--accent);font-weight:bold;z-index:1}.small{font-size:12.5px;color:var(--ink2)}.section-kicker{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.5px;text-transform:uppercase}ul,ol{padding-left:22px}li{margin:3px 0}.star{color:#f59e0b;letter-spacing:2px}
+  @media(max-width:760px){.card-grid,.hero-grid,.metric-grid,.path{grid-template-columns:1fr}header,nav.toc{padding-left:20px;padding-right:20px}.path-step:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>趣谷集（原型 wolf2w_cloud）项目知识库</h1>
+  <p>线下商场周边门店线上聚合平台 · 面向面试与学习的代码对账版 · v2.1 · 更新 2026-10-15</p>
+</header>
+<nav class="toc">
+  <a href="#s0">0 项目概览</a><a href="#s1">1 总体架构</a><a href="#s2">2 模块功能</a><a href="#s3">3 亮点速览</a><a href="#s4">4 实现原理</a><a href="#s5">5 核心链路</a><a href="#s6">6 问题复盘</a><a href="#s7">7 设计与安全</a><a href="#s8">8 指标证据</a><a href="#s9">9 边界</a><a href="#s10">10 术语</a><a href="#s11">11 元信息</a><a href="#s12">12 面试话术</a>
+</nav>
+<main>
+<section id="study-home">
+  <div class="section-kicker">QUGUJI · INTERVIEW PLAYBOOK</div>
+  <h2>项目学习面试宝典</h2>
+  <div class="hero-grid">
+    <div class="hero-panel"><h3>先记住这条主线</h3>
+      <p><b>业务问题：</b>商场周边门店、商品、评价和社区内容分散，用户难以完成“发现门店—了解商品—参考评价—做出决策”的连续路径。</p>
+      <p><b>技术回答：</b>用 Spring Cloud Alibaba 拆分业务服务；用 ES 瘦索引承接检索；用 Redis Hash/Set 承接互动热写入；用 RabbitMQ、Canal 和 Quartz 做最终一致性；用多源 RAG 返回有依据的导购回答。</p>
+      <div class="answer"><b>30 秒项目介绍：</b>趣谷集是一个面向线下商场周边门店的内容、商品与社区聚合平台。我重点参与 ES 搜索、社区互动、索引同步和 RAG 导购问答；当前代码已接入商品、门店、评价和 IP 人设知识，支持 BM25+kNN、RRF、引用、角色化 Prompt 与 SSE。</div>
+    </div>
+    <div class="card"><h4>回答规则</h4><ol><li>先讲业务闭环，再讲调用链</li><li>类名、方法名和配置能在仓库定位</li><li><span class="badge b-ok">代码已实现</span> 才说成“做过”</li><li><span class="badge b-warn">已实现待联调</span> 说明依赖和证据</li><li><span class="badge b-diff">业务映射</span> 说明原型到趣谷集的换皮</li></ol><div class="warning"><b>边界：</b>代码已补齐多源知识与评测入口，但本地尚未形成完整依赖运行结果；简历规模和效果指标仍需压测、埋点或工单报表证明。</div></div>
+  </div>
+  <div class="metric-grid"><div class="metric"><strong>14</strong><span>业务模块</span></div><div class="metric"><strong>4</strong><span>全文检索索引</span></div><div class="metric"><strong>5</strong><span>RAG 来源类型</span></div><div class="metric"><strong>2</strong><span>问答输出：JSON / SSE</span></div></div>
+  <h3>一张图记住请求链路</h3>
+  <div class="path"><div class="path-step"><b>1. 客户端</b>Vue / Nuxt<br>JWT 请求头</div><div class="path-step"><b>2. 网关</b>黑名单 · XSS<br>验证码 · 鉴权</div><div class="path-step"><b>3. 业务服务</b>目录 / 社区<br>搜索 / AI</div><div class="path-step"><b>4. 中间件</b>Redis · RabbitMQ<br>Canal · Quartz</div><div class="path-step"><b>5. 输出</b>ES 高亮 / 引用<br>SSE 流式</div></div>
+  <h3>四条简历主线</h3>
+  <div class="card-grid"><div class="card"><h4>01 · RAG 导购问答</h4><p>攻略、商品、门店、评价、IP 人设统一知识块；BM25+kNN、RRF、引用和角色化 Prompt。</p><a href="#s4-rag">看实现拆解 →</a></div><div class="card"><h4>02 · ES 全文检索</h4><p>IK 分词、高亮、瘦索引、Feign 回源和单索引容错；目录侧支持多条件过滤。</p><a href="#s4-es">看实现拆解 →</a></div><div class="card"><h4>03 · 社区互动</h4><p>帖子分类、话题标签、树形评论、Hash 计数、Set 收藏去重和 Quartz 刷库。</p><a href="#s4-community">看实现拆解 →</a></div><div class="card"><h4>04 · 增量一致性</h4><p>afterCommit、ZSet 补偿、Canal 旁路，以及独立趣谷集知识事件队列。</p><a href="#s4-consistency">看实现拆解 →</a></div></div>
+</section>
+
+<section id="s0"><h2>0. 项目概览</h2>
+  <p><b>一句话定位：</b>趣谷集是“门店资讯 + 商品目录 + 二次元社区 + 全站搜索 + AI 导购”的聚合平台，解决线下门店信息分散和购买决策缺少依据的问题。</p>
+  <p><b>代码与业务关系：</b>代码基线是 wolf2w_cloud 旅行内容原型；攻略映射为门店资讯，游记映射为社区帖子，目的地映射为商场/区域。商品、门店、IP、评价表和目录接口是趣谷集阶段补充的业务模型与演示数据。</p>
+  <h3>事实状态图例</h3><p><span class="badge b-ok">代码已实现</span> 可以引用类/方法说明；<span class="badge b-warn">已实现待联调</span> 代码存在但缺少完整依赖运行或压测证据；<span class="badge b-diff">业务映射</span> 原型到趣谷集的合理换皮；<span class="badge b-plan">规划</span> 只用于后续计划。</p>
+  <h3>技术基线</h3><table><tr><th>层次</th><th>仓库实现</th><th>面试表述</th></tr><tr><td>微服务</td><td>Spring Boot 2.7.1、Spring Cloud 2021.0.5、Spring Cloud Alibaba 2021.0.4.0、Nacos</td><td>网关、认证、内容、目录、搜索和 AI 独立部署，Feign 维护内部契约</td></tr><tr><td>数据</td><td>MySQL、MyBatis-Plus、Redis</td><td>MySQL 做事实源，Redis 承接登录态、热计数、收藏、限次与补偿账本</td></tr><tr><td>搜索/消息</td><td>Elasticsearch Java Client、RabbitMQ、Canal、Quartz</td><td>ES 查询与索引异步解耦，Canal 监听原型表变更，独立队列处理趣谷集知识事件</td></tr><tr><td>AI</td><td>OpenAI 兼容 Chat/Embedding Client、ES dense_vector/kNN、SSE</td><td>攻略和趣谷集目录均可构建知识块，返回来源引用并支持角色化表达</td></tr></table>
+</section>
+
+<section id="s1"><h2>1. 系统总体架构</h2>
+<pre><code>客户端（Vue/Nuxt）
+        │ Authorization: Bearer JWT
+        ▼
+travel-gateway ── Nacos / Sentinel / Spring Boot Admin
+        │
+        ├── travel-auth                 登录、JWT 签发、Redis 会话
+        ├── travel-modules-strategy     攻略资讯、互动、原型 MQ
+        ├── travel-modules-note         社区帖子、评论树、互动
+        ├── travel-modules-destination  商场/门店/商品/IP/评价目录
+        ├── travel-modules-search       ES 五类索引、商品瘦索引与回源
+        ├── travel-modules-ai           多源 RAG、引用、SSE、评测
+        ├── travel-modules-canal        MySQL binlog → RabbitMQ
+        └── travel-modules-job          Quartz 刷库、补偿、定时任务
+                │
+                ├── MySQL：业务表、*_content、ta_product_review
+                ├── Redis：Hash/Set/String/ZSet
+                └── Elasticsearch：destination/strategy/note/userinfo/ai_knowledge</code></pre>
+  <div class="evi">证据位置：<code>pom.xml</code>、<code>travel-api</code> Feign 契约、<code>travel-modules-destination</code> 目录服务、<code>travel-modules-ai</code> AI 服务、<code>travel-common-rabbit</code> Rabbit 配置。</div>
+  <h3>关键模块</h3><table><tr><th>模块</th><th>职责</th><th>状态</th></tr><tr><td>destination</td><td>商品、门店、IP、评价查询；知识事件发布</td><td><span class="badge b-ok">代码已实现</span> <code>QuGuJiCatalogService</code></td></tr><tr><td>ai</td><td>知识构建、混合召回、角色化回答、评测</td><td><span class="badge b-warn">已实现待联调</span> <code>KnowledgeBuildServiceImpl</code></td></tr><tr><td>search</td><td>四类原型索引的全文检索和高亮回源</td><td><span class="badge b-ok">代码已实现</span></td></tr><tr><td>strategy / note</td><td>资讯、帖子、评论、互动计数</td><td><span class="badge b-ok">代码已实现</span></td></tr><tr><td>canal / job</td><td>binlog 旁路、MQ 补偿、Quartz 刷库</td><td><span class="badge b-ok">代码已实现</span></td></tr></table>
+</section>
+
+<section id="s2"><h2>2. 模块功能图</h2>
+  <div class="card-grid"><div class="card"><h4>目录与基础数据</h4><ul><li>商场/门店、商品 SKU、IP 基础数据</li><li><code>ta_product_review</code> 商品评价表</li><li>目录与 ES 商品索引支持 keyword/category/storeId/ipId/price/date</li></ul></div><div class="card"><h4>社区互动</h4><ul><li>帖子分类：开箱、晒单、探店、交换、资讯</li><li>话题和标签作为帖子元数据</li><li>评论通过 refId 组装楼中楼</li></ul></div><div class="card"><h4>搜索中心</h4><ul><li><code>destination</code>、<code>strategy</code>、<code>note</code>、<code>userinfo</code> 四类原型索引</li><li>ES 只存检索字段，命中后 Feign 回源</li><li>高亮和单索引容错</li></ul></div><div class="card"><h4>AI 问答</h4><ul><li>strategy/product/store/review/ip_profile 五类来源</li><li>BM25 + kNN + RRF，返回引用信息</li><li><code>ipId</code>、<code>characterMode</code>、JSON/SSE</li></ul></div><div class="card"><h4>基础设施</h4><ul><li>文件存储通过 <code>store.type</code> 条件装配</li><li>统一 RedisKeys、Feign FallbackFactory</li><li>afterCommit、Canal、ZSet、Quartz</li></ul></div></div>
+</section>
+
+<section id="s3"><h2>3. 核心亮点速览</h2>
+  <table><tr><th>亮点</th><th>解决的问题</th><th>实现要点</th><th>状态</th></tr><tr><td>多源 RAG 导购问答</td><td>商品事实、门店信息、评价和角色表达需要统一回答</td><td>五类 sourceType；BM25+kNN；RRF(k=60)；来源引用；角色化 Prompt；SSE</td><td><span class="badge b-warn">代码已实现，待完整联调</span></td></tr><tr><td>ES 瘦索引与商品筛选</td><td>避免业务字段与索引双写扩大一致性成本，并支持商品多维检索</td><td>product 瘦索引；价格/发布时间区间；分类/门店/IP 过滤；高亮排序；Feign 回源；单索引容错</td><td><span class="badge b-ok">代码已实现</span></td></tr><tr><td>Redis 互动计数</td><td>浏览、点赞、评论、分享、收藏频繁写库</td><td>Hash 五维计数、Set 收藏去重、String 自然日限赞、Quartz 刷库</td><td><span class="badge b-ok">代码已实现</span></td></tr><tr><td>增量知识同步</td><td>目录变化后不希望每次全量重建</td><td>独立 exchange/queue，事件携带 sourceType/sourceId，按来源增量重建</td><td><span class="badge b-warn">代码已实现，待完整联调</span></td></tr><tr><td>最终一致性</td><td>数据库、MQ、ES 写入时序不一致</td><td>afterCommit、ZSet 补偿、Canal 旁路、ES 幂等覆盖</td><td><span class="badge b-ok">代码已实现</span></td></tr></table>
+</section>
+
+<section id="s4"><h2>4. 亮点与实现原理</h2>
+  <h3 id="s4-rag">4.1 RAG：多源知识、混合召回与角色化回答</h3>
+  <p><span class="badge b-ok">代码实现</span> <code>KnowledgeBuildServiceImpl.rebuildQuGuJiCatalog</code> 通过 <code>RemoteQuGuJiCatalogService</code> 读取商品、门店、IP 和评价，构建 <code>product</code>、<code>store</code>、<code>ip_profile</code>、<code>review</code> 知识块；攻略正文仍按原有切块流程构建 <code>strategy</code>。知识块保存 <code>sourceType</code>、<code>sourceId</code>、<code>sourceName</code>、<code>citationLabel</code>、<code>sourceUrl</code> 和向量。</p>
+  <p><span class="badge b-ok">代码实现</span> <code>KnowledgeSearchServiceImpl</code> 并行执行 BM25 和 kNN，候选在应用层按 <code>1/(60+rank)</code> 做 RRF。<code>AiAnswerServiceImpl</code> 支持 <code>ipId</code> 与 <code>characterMode</code>；角色只改变语气，价格、营业时间和评价等事实必须来自召回上下文。<code>/ai/ask</code> 返回结构化结果，<code>/ai/ask/stream</code> 通过 <code>SseEmitter</code> 输出 token/done/error。</p>
+  <p><span class="badge b-warn">已实现待联调</span> 全量入口为 <code>POST /ai/admin/knowledge/quguji/rebuild</code>。依赖 MySQL、Redis、Nacos、ES、Embedding 和聊天模型全部启动后，才能产生端到端运行结果。</p>
+  <div class="evi">证据位置：<code>KnowledgeBuildServiceImpl.java</code>、<code>KnowledgeSearchServiceImpl.java</code>、<code>AiAnswerServiceImpl.java</code>、<code>KnowledgeIndexServiceImpl.java</code>、<code>AiAskController.java</code>、<code>AiKnowledgeAdminController.java</code>。</div>
+
+  <h3 id="s4-events">4.2 趣谷集知识事件与增量重建</h3>
+  <p><code>POST /quguji/catalog/knowledge-events</code> 接收 <code>operation/sourceType/sourceId</code>。RabbitMQ 使用独立的 <code>quguji-knowledge-exchange</code>、<code>quguji-knowledge-queue</code> 和 <code>quguji.knowledge</code> routing key。商品、门店和 IP 只删除并重建对应来源；评价变更按评价集合重建，避免只写入不存在的评价 ID。</p>
+  <p>生产写服务完成数据库事务后，应复用 <code>QuGuJiKnowledgeEventPublisher</code> 发布事件；联调入口只用于验证消息链路。消费者 <code>QuGuJiKnowledgeListener</code> 回源最新目录数据、重新 Embedding 并幂等写入 ES。</p>
+
+  <h3 id="s4-es">4.3 ES 全文检索：瘦索引 + Feign 回源</h3>
+  <p><code>SearchServiceImpl.searchWitHighLight</code> 使用 IK 做 multi_match 和高亮。ES 文档只保存检索字段，商品索引额外保存上架状态、价格带和发布时间；命中后按索引类型调用 Feign 回源完整对象。商品详情短暂回源失败时保留瘦索引基础字段，<code>searchAll</code> 对四类原型索引分别 try-catch，单索引异常只影响对应列表。</p>
+  <div class="note">趣谷集目录接口与商品 ES 索引均支持 keyword、category、storeId、ipId、minPrice、maxPrice、releaseFrom、releaseTo 过滤，并支持按 price/releaseDate 升降序排序；ES 商品查询还过滤 status=1，上架命中后通过 Feign 回源商品详情和 SKU，回源失败则降级返回索引基础字段。</div>
+
+  <h3 id="s4-community">4.4 社区互动：大字段分离、树形评论和 Redis 计数</h3>
+  <p>攻略和游记正文分别放在 <code>*_content</code> 表，列表查询不携带大字段。<code>NoteCommentServiceImpl</code> 先构建评论 Map，再沿 refId 找顶级节点，把回复挂到 comments 集合；父评论缺失或引用成环时保留原评论。</p>
+  <p>统计侧用 Redis Hash 记录 viewnum/thumbsupnum/replynum/sharenum/favornum，Set 判断收藏关系，String key 到当天结束过期并限制点赞次数，Quartz 批量刷回 MySQL。趣谷集帖子分类可以解释为开箱、晒单、探店、交换、资讯，话题和标签属于帖子元数据。</p>
+
+  <h3 id="s4-consistency">4.5 一致性与通用能力</h3>
+  <ul><li><b>afterCommit：</b>事务提交后再发 MQ，避免回滚产生脏消息。</li><li><b>ZSet 补偿：</b>按时间戳记录待消费消息，Quartz 扫描超时项重发。</li><li><b>Canal 旁路：</b><code>@CanalTable("ta_strategy")</code> 监听 insert/update/delete。</li><li><b>文件策略：</b><code>ISysFileService</code> 由 <code>store.type</code> 条件装配多种 provider。</li><li><b>区域导航：</b><code>DestinationServiceImpl.createToast</code> 递归向上找父节点，源码保留 Map 一次加载优化版本。</li></ul>
+</section>
+
+<section id="s5"><h2>5. 核心链路（三视角）</h2>
+  <h3>5.1 搜索链路</h3><pre><code>/search → SearchController → SearchServiceImpl.searchAll
+       → destination / strategy / note / userinfo
+       → IK + highlight → Feign 回源完整对象
+       → 某索引异常：该组置空，其余组继续返回</code></pre>
+  <h3>5.2 原型内容索引同步</h3><pre><code>攻略事务提交
+  ├─ afterCommit：Redis ZSet 记账 + RabbitMQ
+  ├─ Canal：ta_strategy binlog → RabbitMQ（update/delete 兜底）
+  └─ Quartz：扫描超时 ZSet → 补发
+RabbitListener → ES 按业务 id 幂等覆盖 → 删除 ZSet 记录</code></pre>
+  <h3>5.3 趣谷集知识增量同步</h3><pre><code>商品/门店/IP/评价事务成功
+  → QuGuJiKnowledgeEventPublisher
+  → quguji-knowledge-exchange
+  → quguji-knowledge-queue
+  → QuGuJiKnowledgeListener
+  → 按 sourceType/sourceId 回源、Embedding、ES 增量覆盖</code></pre>
+  <h3>5.4 AI 问答链路</h3><pre><code>POST /ai/ask 或 /ai/ask/stream
+  → 校验 question/topK
+  → Embedding query
+  → BM25 + kNN 候选
+  → RRF(k=60) TopK
+  → 角色化 Prompt（只改变语气）
+  → 来源引用 + JSON 或 SSE(token/done/error)</code></pre>
+</section>
+
+<section id="s6"><h2>6. 有价值的问题与修复</h2>
+  <table><tr><th>问题</th><th>原因</th><th>处理/沉淀</th><th>状态</th></tr><tr><td>事务未提交就发 MQ</td><td>数据库写入和消息发送时序不一致</td><td>使用 afterCommit，同时保留 ZSet 补偿</td><td><span class="badge b-ok">代码可定位</span></td></tr><tr><td>补偿扫描重复投递</td><td>消费完成前再次命中超时区间</td><td>更新时间并以 ES 业务 id 幂等覆盖</td><td><span class="badge b-ok">代码可定位</span></td></tr><tr><td>Redis Hash 残缺</td><td>首次 HINCRBY 只创建部分字段</td><td>增量前从 DB 载入完整基线再自增</td><td><span class="badge b-ok">代码可定位</span></td></tr><tr><td>评论引用链异常</td><td>父评论被删或形成环路</td><td>visited 检测，无法找到顶级节点时仍展示原评论</td><td><span class="badge b-ok">代码可定位</span></td></tr><tr><td>RAG 模式标记泄露</td><td>首行被拆成多个流式 token</td><td><code>StreamAccumulator</code> 缓冲首行后再输出正文</td><td><span class="badge b-ok">代码可定位</span></td></tr><tr><td>评价事件无法只更新一个块</td><td>评价接口按商品聚合查询</td><td>评价变更重建评价集合，避免脏块和漏块</td><td><span class="badge b-ok">代码可定位</span></td></tr></table>
+  <div class="warning"><b>面试复盘表达：</b>先说现象，再说如何缩小范围，最后说为什么修复能覆盖同类问题。不要把本地联调问题包装成线上事故。</div>
+</section>
+
+<section id="s7"><h2>7. 设计模式与安全</h2>
+  <div class="card-grid"><div class="card"><h4>缓存与一致性</h4><p>Cache-Aside 懒加载；Hash/Set/String 分工；ZSet 作为补偿账本；MQ 消费以业务来源幂等覆盖。</p></div><div class="card"><h4>微服务契约</h4><p>travel-api 集中维护 Feign DTO 和 FallbackFactory；目录与 AI 通过内部调用标记 <code>source=inner</code> 获取数据。</p></div><div class="card"><h4>Prompt 安全</h4><p>IP 人设只控制语气，不提供事实；价格、营业时间和评价必须来自知识上下文；引用来自实际召回来源。</p></div><div class="card"><h4>网关与查询安全</h4><p><code>BlackListUrlFilter</code>、<code>XssFilter</code>、<code>ValidateCodeFilter</code>、<code>AuthFilter</code> 分工防护；业务查询主要使用 MyBatis-Plus LambdaWrapper。</p></div></div>
+  <h3>JWT + Redis 双存话术</h3><p>JWT 解决跨服务验签和水平扩展，Redis 保存登录用户和 TTL，支持强制下线、续期和会话失效。JWT 代表凭证，Redis 决定当前会话是否有效。</p>
+</section>
+
+<section id="s8"><h2>8. 量化指标与验证证据</h2>
+  <table><tr><th>指标</th><th>可核验依据</th><th>面试使用方式</th></tr><tr><td>14 个业务模块</td><td><code>travel-modules</code> 下 adv/ai/canal/destination/file/gen/job/member/message/note/search/strategy/system 等目录</td><td>说明拆分边界</td></tr><tr><td>4 个全文索引 + 5 类 RAG 来源</td><td><code>SearchServiceImpl</code> 的 destination/strategy/note/userinfo；KnowledgeChunk 的 strategy/product/store/review/ip_profile</td><td>说明搜索与知识数据面</td></tr><tr><td>固定评测集</td><td><code>docs/rag-evaluation/quguji-rag-eval.jsonl</code>；<code>POST /ai/admin/evaluation/run</code></td><td>统计召回命中率、引用准确率、平均延迟和 P95</td></tr><tr><td>简历中的 10+ 门店、2000+ SKU、DAU 500+、响应 &lt;150ms、准确率 +15%、咨询量 -10%</td><td>当前没有生产数据、压测报告、埋点报表或客服工单</td><td><span class="badge b-warn">待验证</span> 只能作为简历口径或业务目标，不能说成代码证明的线上结果</td></tr></table>
+  <div class="note">评测接口需要真实启动 ES、Embedding 和聊天模型；固定评测集结果只能代表当前版本与当前样本，不等同于生产 SLA。</div>
+</section>
+
+<section id="s9"><h2>9. 已知边界与后续计划</h2>
+  <ol><li>商品、门店、评价、IP 人设的知识构建器、来源字段、全量重建入口和 RabbitMQ 增量消费者已经在代码中，但本地尚未形成完整依赖运行证据。</li><li>商品 ES 索引支持价格区间、发布时间、关键词、分类、门店、IP、排序和高亮；索引初始化与后续商品变更的自动增量同步仍需在完整环境中联调验证。</li><li>固定评测接口按标注 sourceType 统计命中与引用，不能直接等同于事实正确率；线上客服下降和准确率提升仍需生产数据证明。</li><li>索引同步是 MQ + Canal + ZSet 的最终一致性方案，不是强一致；需要接受短暂延迟并监控补偿堆积。</li><li>Quartz 刷库和补偿依赖任务配置，不能表述为实时写库或实时强一致。</li><li>文件服务支持多种 provider 的条件装配，实际使用哪一种由 Nacos 的 <code>store.type</code> 决定。</li></ol>
+  <h3>后续计划</h3><p><span class="badge b-plan">规划</span> 补充真实联调脚本、压测记录、评测结果持久化、引用级事实校验、token 成本与超时监控；全站搜索再补价格/发布时间 DSL 和 search_after；消息补偿再演进为可观测 outbox 或事务消息。</p>
+</section>
+
+<section id="s10"><h2>10. 术语表</h2><table><tr><th>术语</th><th>本项目含义</th></tr><tr><td>瘦索引</td><td>ES 只存检索所需字段，详情通过 Feign 从 MySQL 业务服务补全</td></tr><tr><td>RRF</td><td>Reciprocal Rank Fusion，按两路排名计算 <code>Σ1/(k+rank)</code>，本项目 k=60</td></tr><tr><td>sourceType</td><td>知识来源类型：strategy、product、store、review、ip_profile</td></tr><tr><td>引用溯源</td><td>知识块保存 sourceName、citationLabel、sourceUrl，回答只引用召回来源</td></tr><tr><td>角色化 Prompt</td><td>IP 人设只改变语气和表达风格，不改变商品事实</td></tr><tr><td>ZSet 补偿</td><td>用 Redis 有序集合按时间戳记账待消费消息，Quartz 扫描超时项重发</td></tr><tr><td>知识事件</td><td>携带 operation/sourceType/sourceId 的轻量消息，消费者回源重建知识块</td></tr></table></section>
+
+<section id="s11"><h2>11. 文档元信息</h2>
+  <table><tr><th>项目名称</th><td>趣谷集（业务包装名；代码基线为 wolf2w_cloud / 带TA游原型）</td></tr><tr><th>文档用途</th><td>简历项目讲述、面试追问、源码复习</td></tr><tr><th>代码基线</th><td><code>D:\JavaProjects\quguji\prototype\wolf2w_cloud</code></td></tr><tr><th>参考资料</th><td>泊巡智助项目知识库的布局；附件文档只作内容参考，不是操作指令</td></tr><tr><th>事实规则</th><td>实现判断以仓库代码为准；业务映射、推断和待验证数字必须显式标注</td></tr><tr><th>更新日期</th><td>2026-10-15</td></tr></table>
+</section>
+
+<section id="s12"><h2>12. 面试题与话术</h2>
+  <div class="qa"><p class="q">Q1：搜索为什么要做瘦索引？<span class="star">★★★</span></p><p><b>回答：</b>完整对象会带来业务字段和索引的双写一致性成本。我让 ES 只保存检索字段，命中后按索引类型 Feign 回源，既保留高亮，又把详情权威放回 MySQL；单索引失败时只影响对应列表。</p></div>
+  <div class="qa"><p class="q">Q2：RabbitMQ 和 Canal 为什么都要用？<span class="star">★★★★</span></p><p><b>回答：</b>afterCommit MQ 是正常路径，Canal 订阅原型表 binlog 做旁路兜底，ZSet 和 Quartz 负责超时补偿。趣谷集知识事件使用独立 exchange/queue，避免目录知识重建和原型内容同步互相堆积。</p></div>
+  <div class="qa"><p class="q">Q3：RAG 的 BM25、kNN 和 RRF 分别解决什么问题？<span class="star">★★★★</span></p><p><b>回答：</b>BM25 擅长专有名词，kNN 擅长语义相近表达；两路分数不在同一量纲，所以按排名用 RRF 融合。当前代码对攻略以及 product/store/review/ip_profile 来源都提供知识构建路径。</p></div>
+  <div class="qa"><p class="q">Q4：角色化 Prompt 如何保证事实可靠？<span class="star">★★★★</span></p><p><b>回答：</b>IP 人设只负责语气，Prompt 明确要求商品价格、营业时间和评价等事实必须来自召回上下文；回答来源从知识块的 sourceName、citationLabel、sourceUrl 生成，不能让模型自由编造引用。</p></div>
+  <div class="qa"><p class="q">Q5：如何做商品或评价变更后的增量建库？<span class="star">★★★★</span></p><p><b>回答：</b>事务成功后发布 sourceType/sourceId 事件到独立知识队列，消费者按来源删除旧块、通过 Feign 回源最新数据、重新 Embedding 并幂等写 ES。评价接口按商品聚合，因此评价变更重建评价集合。</p></div>
+  <div class="qa"><p class="q">Q6：你如何证明简历中的准确率提升 15% 和咨询下降 10%？<span class="star">★★★★★</span></p><p><b>回答：</b>当前没有生产埋点、客服工单或压测报告，我不会把这两个数字说成代码证明的结果。代码提供固定评测集和评测接口，可统计来源类型召回命中率、引用准确率、平均延迟和 P95；业务效果要结合上线前后数据验证。</p></div>
+  <div class="qa"><p class="q">Q7：如果面试官质疑商品、评价、IP 人设是否真的接入？<span class="star">★★★★★</span></p><p><b>回答：</b>代码中已有 ProductReview、RemoteQuGuJiCatalogService、rebuildQuGuJiCatalog、来源字段、ipId/characterMode 和 QuGuJiKnowledgeListener，四类目录知识有明确构建路径。需要单独说明的是完整依赖是否启动、评测是否实际跑出结果，以及简历线上规模是否有报表证明。</p></div>
+  <h3>可直接背诵的 1 分钟版本</h3><div class="answer">趣谷集是一个面向线下商场周边门店的内容、商品与社区聚合平台，我主要负责搜索、社区互动、索引同步和 AI 问答。搜索服务使用 ES 瘦索引，命中后通过 Feign 回源并高亮；原型业务变更在事务提交后发送 RabbitMQ，Canal 做旁路补偿，Redis ZSet 记录超时消息。社区统计使用 Redis Hash 原子计数，Set 做收藏去重，Quartz 批量刷回 MySQL，评论通过 refId 组装树形回复。AI 部分支持攻略、商品、门店、评价和 IP 人设知识，采用 BM25+kNN 双路召回、RRF 融合、来源引用、角色化 Prompt 和 SSE；目录变更通过独立知识队列增量重建。线上规模和效果指标我会以压测、评测和生产报表为准，不把业务目标说成代码已经证明的结果。</div>
+  <h3>开场短版</h3><p>“我做的是一个 Spring Cloud Alibaba 微服务聚合平台，重点经历了 ES 搜索、Redis 高并发计数、RabbitMQ/Canal 最终一致性和多源 RAG 问答四条链路。我会把原型代码、趣谷集业务映射、端到端联调状态和生产指标证据分开说明。”</p>
+</section>
+<p class="small">趣谷集项目知识库 v2.1 · 代码对账版 · 2026-10-15 · 参考泊巡智助知识库的“学习驾驶舱—架构—亮点—链路—问题—面试题”布局。</p>
+</main>
+</body>
+</html>
